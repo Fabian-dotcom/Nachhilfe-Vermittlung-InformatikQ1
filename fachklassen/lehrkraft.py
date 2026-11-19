@@ -1,5 +1,5 @@
 """
-Dateiname: nachhilfesuchender.py
+Dateiname: lehrkraft.py
 Autor: Fabian Bormeister
 Version: 1.0
 
