@@ -88,7 +88,7 @@ class schüler:
     def setzeEmail(self,e ):
         self.Email =e
 
-    def holeArtBenachrichtigung(self)
+    def holeArtBenachrichtigung(self):
         return self.ArtBenachrichtigung
 
     def setzeArtBenachrichtigung(self,b):
