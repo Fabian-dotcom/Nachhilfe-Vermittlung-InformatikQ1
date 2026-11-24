@@ -8,7 +8,7 @@ class schüler:
         self.Addresse = ""
         self.Telefonnummer = ""
         self.Email = ""
-        self.Art_der_Benachrichtigung = 0               # 1 = email, 2 = telefon, 3 = post (gui dropdown)
+        self.ArtBenachrichtigung = 0               # 1 = email, 2 = telefon, 3 = post (gui dropdown)
         self.Schulname = ""
         # zu vergleichende nachhilfe daten vom schüler:
         self.Fach = ""
@@ -87,3 +87,10 @@ class schüler:
 
     def setzeEmail(self,e ):
         self.Email =e
+
+    def holeArtBenachrichtigung(self)
+        return self.ArtBenachrichtigung
+
+    def setzeArtBenachrichtigung(self,b):
+        self.ArtBenachrichtigung =b
+        
