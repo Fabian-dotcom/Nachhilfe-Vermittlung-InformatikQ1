@@ -9,6 +9,42 @@ class schüler:
         self.Telefonnummer = ""
         self.Email = ""
         self.Art_der_Benachrichtigung = 0               # 1 = email, 2 = telefon, 3 = post (gui dropdown)
+        self.Schulname = ""
+        # zu vergleichende nachhilfe daten vom schüler:
+        self.Fach = ""
+        self.Klassenstufe = ""
+        self.Zeitraum = ""
+        self.Preis = ""
+
+    def holeSchulname(self):
+        return self.Schulname
+
+    def setzeSchulname(self,s):
+        self.Schulname = s
+
+    def holeFach(self):
+        return self.Fach
+
+    def setzeFach(self, f):
+        self.Fach = f
+
+    def holeKlassenstufe(self):
+        return self.Klassenstufe
+
+    def setzeKlassenstufe(self, k):
+        self.Klassenstufe = k
+
+    def holeZeitraum(self):
+        return self.Zeitraum
+
+    def setzeZeitraum(self, z):
+        self.Zeitraum = z
+        
+    def holePreis(self):
+        return self.Preis
+
+    def setzePreis(self, p):
+        self.Preis = p
 
     def holeName(self):
         return self.Name
