@@ -13,7 +13,8 @@ class Schüler:
         # zu vergleichende nachhilfe daten vom schüler:
         self.Fach = ""
         self.Klassenstufe = ""
-        self.Zeitraum = ""
+        self.Startdatum = ""
+        self.Enddatum =  ""
         self.Preis = ""
 
     def holeSchulname(self):
@@ -34,11 +35,17 @@ class Schüler:
     def setzeKlassenstufe(self, k):
         self.Klassenstufe = k
 
-    def holeZeitraum(self):
-        return self.Zeitraum
+    def holeStartatum(self):
+        return self.Startdatum
 
-    def setzeZeitraum(self, z):
-        self.Zeitraum = z
+    def setzeStartdatum(self, s):
+        self.Startdatum = s
+        
+    def holeEnddatum(self):
+        return self.Enddatum
+
+    def setzeEnddatum(self, e):
+        self.Enddatum = e
         
     def holePreis(self):
         return self.Preis
