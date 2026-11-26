@@ -1,5 +1,5 @@
 
-class schüler:
+class Schüler:
     def __init__(self):
         self.Name = ""
         self.Vorname = ""
