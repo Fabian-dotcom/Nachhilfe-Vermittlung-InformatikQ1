@@ -17,6 +17,16 @@ class Vergleich:
         else:
             return False
 
+    def Benachrichtigung(self, Schüler):
+        if Schüler.holeArtBenachrichtigung() == 1:
+            #emailSenden
+
+        elif Schüler.holeArtBenachrichtigung() == 2:
+           #telefonieren
+
+        elif Schüler.holeArtBenachrichtigung() == 3:
+            #briefErstellen
+
 
             
         
