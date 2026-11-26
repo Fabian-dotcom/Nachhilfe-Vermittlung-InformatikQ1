@@ -1,0 +1,26 @@
+{
+    "id": "001",
+    "person": {
+        "name": "Mustermann",
+        "vorname": "Max",
+        "geburtsdatum": "2009-05-12",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Musterstraße",
+            "hausnummer": "12",
+            "plz": "12345",
+            "ort": "Berlin"
+        },
+        "telefonnummer": "0123456789",
+        "email": "max@example.de"
+    },
+    "benachrichtigungsart": "E-Mail",
+    "suchprofil": {
+        "klassenstufe": 9,
+        "schultyp": "Gymnasium",
+        "schulname": "Muster-Gymnasium",
+        "faecher": ["Mathematik", "Englisch"],
+        "preisVon": 10,
+        "preisBis": 20
+    }
+}
