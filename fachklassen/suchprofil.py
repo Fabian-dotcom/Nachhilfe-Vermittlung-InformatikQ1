@@ -1,13 +1,13 @@
 class Vergleich:
 
     def vergleichen(self, Schüler, Lehrkraft):
-        
+        passendeLehrer = []
         if Schüler.holeFach() == Lehrkraft.holeFach():
             
             if Schüler.holeKlassenstufe() == Lehrkraft.holeKlassenstufe():
                 
                 if self.zeitraumvergleich(Schüler, Lehrkraft):
-                      return True
+                      passendeLehrer.append(Lehrkraft)
 
         return False
 
@@ -16,3 +16,7 @@ class Vergleich:
             return True
         else:
             return False
+
+
+            
+        
