@@ -29,5 +29,34 @@
             "preisVon": 10,
             "preisBis": 20
         }
+    },
+    "anne": {
+        "id": "002",
+        "passwort": "77646f5a4f3166637627abe998e7a1470fe72d8b430f067dafa86263f1f23f94",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "frank",
+            "vorname": "anne",
+            "geburtsdatum": "1939-01-11",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "wkjngjinvjn",
+                "hausnummer": "12",
+                "plz": "125385",
+                "ort": "jknkjnfewofn"
+            },
+            "telefonnummer": "12834",
+            "email": "test2@gmail.com"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "angebotsprofile": [
+            {
+                "fach": "Mathe",
+                "klassenstufe": [],
+                "schultyp": "Gymnasium",
+                "honorarVon": 15,
+                "honorarBis": 25
+            }
+        ]
     }
 }
