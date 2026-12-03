@@ -1,26 +1,738 @@
 {
-    "id": "001",
-    "person": {
-        "name": "Mustermann",
-        "vorname": "Max",
-        "geburtsdatum": "2009-05-12",
+    "lmueller": {
+        "id": "001",
+        "passwort": "ecbd50e7023d1e4524750485ae7612a052b9b14a9591a15430f1503c302813d2",
+        "rolle": "schueler",
+        "name": "Mueller",
+        "vorname": "Lena",
+        "geburtsdatum": "2009-03-14",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Ahornweg",
+            "hausnummer": "7",
+            "plz": "50667",
+            "ort": "Koeln"
+        },
+        "telefonnummer": "0221 123456",
+        "email": "lena.mueller@test.de",
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 9,
+            "schultyp": "Gymnasium",
+            "schulname": "Gymnasium Kreuzgasse",
+            "faecher": [
+                "Mathematik",
+                "Englisch"
+            ],
+            "preisVon": 10,
+            "preisBis": 25,
+            "wunschStatus": "beliebig",
+            "wunschGeschlecht": "beliebig"
+        },
+        "ergebnisliste": [
+            {
+                "name": "Anna Krueger",
+                "status": "Student",
+                "fach": "Mathematik",
+                "honorarVon": 12,
+                "honorarBis": 20,
+                "kontaktart": "E-Mail",
+                "kontakt": "anna.krueger@test.de"
+            },
+            {
+                "name": "Mark Fisher",
+                "status": "Lehrkraft",
+                "fach": "Mathematik",
+                "honorarVon": 15,
+                "honorarBis": 30,
+                "kontaktart": "Telefon",
+                "kontakt": "0231 444555"
+            }
+        ],
+        "vermittlungBezahlt": true
+    },
+    "tschmidt": {
+        "id": "002",
+        "passwort": "c7311d4137b8a37bc1218bec360eba3db8a7a297a82b25f063547054036838e3",
+        "rolle": "schueler",
+        "name": "Schmidt",
+        "vorname": "Tim",
+        "geburtsdatum": "2008-11-02",
         "geschlecht": "m",
         "adresse": {
-            "strasse": "Musterstraße",
-            "hausnummer": "12",
-            "plz": "12345",
-            "ort": "Berlin"
+            "strasse": "Ringstrasse",
+            "hausnummer": "42",
+            "plz": "44135",
+            "ort": "Dortmund"
         },
-        "telefonnummer": "0123456789",
-        "email": "max@example.de"
+        "telefonnummer": "0231 987654",
+        "email": "tim.schmidt@test.de",
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 7,
+            "schultyp": "Gymnasium",
+            "schulname": "Stadtgymnasium",
+            "faecher": [
+                "Mathematik"
+            ],
+            "preisVon": 10,
+            "preisBis": 18,
+            "wunschStatus": "Student",
+            "wunschGeschlecht": "beliebig"
+        }
     },
-    "benachrichtigungsart": "E-Mail",
-    "suchprofil": {
-        "klassenstufe": 9,
-        "schultyp": "Gymnasium",
-        "schulname": "Muster-Gymnasium",
-        "faecher": ["Mathematik", "Englisch"],
-        "preisVon": 10,
-        "preisBis": 20
+    "jweber": {
+        "id": "003",
+        "passwort": "42258bfc34d01f0078c5c25148b235ea9f7a67fbd6ab5ac4efdacaf310825022",
+        "rolle": "schueler",
+        "name": "Weber",
+        "vorname": "Julia",
+        "geburtsdatum": "2011-06-21",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Lindenallee",
+            "hausnummer": "3",
+            "plz": "30159",
+            "ort": "Hannover"
+        },
+        "telefonnummer": "0511 555123",
+        "email": "julia.weber@test.de",
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 5,
+            "schultyp": "Gymnasium",
+            "schulname": "Ratsgymnasium",
+            "faecher": [
+                "Englisch"
+            ],
+            "preisVon": 10,
+            "preisBis": 20,
+            "wunschStatus": "beliebig",
+            "wunschGeschlecht": "w"
+        }
+    },
+    "akrueger": {
+        "id": "004",
+        "passwort": "076a9376ea364881611180d8d0d3bdf913c7b0a1a465123a26b7ac8ba2c55fe2",
+        "rolle": "lehrkraft",
+        "name": "Krueger",
+        "vorname": "Anna",
+        "geburtsdatum": "1995-01-30",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Bahnhofstrasse",
+            "hausnummer": "15",
+            "plz": "50667",
+            "ort": "Koeln"
+        },
+        "telefonnummer": "0221 888777",
+        "email": "anna.krueger@test.de",
+        "kontaktart": "E-Mail",
+        "status": "Student",
+        "angebotsprofile": [
+            {
+                "fach": "Mathematik",
+                "klassenstufen": [
+                    5,
+                    6,
+                    7,
+                    8,
+                    9
+                ],
+                "schultypen": [
+                    "Gymnasium"
+                ],
+                "honorarVon": 12,
+                "honorarBis": 20
+            }
+        ],
+        "registrierungBezahlt": true,
+        "datumLetzteZahlung": "2026-12-03"
+    },
+    "mfisher": {
+        "id": "005",
+        "passwort": "827961b48d1f730d74322a1d42a04e86b75dd19aa2e7c76061d7d1ea03397964",
+        "rolle": "lehrkraft",
+        "name": "Fisher",
+        "vorname": "Mark",
+        "geburtsdatum": "1980-09-12",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Gartenstrasse",
+            "hausnummer": "22",
+            "plz": "44135",
+            "ort": "Dortmund"
+        },
+        "telefonnummer": "0231 444555",
+        "email": "mark.fisher@test.de",
+        "kontaktart": "Telefon",
+        "status": "Lehrkraft",
+        "angebotsprofile": [
+            {
+                "fach": "Mathematik",
+                "klassenstufen": [
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "schultypen": [
+                    "Gymnasium"
+                ],
+                "honorarVon": 15,
+                "honorarBis": 30
+            },
+            {
+                "fach": "Physik",
+                "klassenstufen": [
+                    9,
+                    10
+                ],
+                "schultypen": [
+                    "Gymnasium"
+                ],
+                "honorarVon": 20.0,
+                "honorarBis": 30.0
+            }
+        ],
+        "registrierungBezahlt": true,
+        "datumLetzteZahlung": "2026-12-03"
+    },
+    "swagner": {
+        "id": "006",
+        "passwort": "e96e35a376f8bb39cd7cb24e11f9efbfbe372aba9477a9e90bd094915c71fa9c",
+        "rolle": "lehrkraft",
+        "name": "Wagner",
+        "vorname": "Sophie",
+        "geburtsdatum": "1998-04-05",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Kirchplatz",
+            "hausnummer": "1",
+            "plz": "30159",
+            "ort": "Hannover"
+        },
+        "telefonnummer": "0511 222333",
+        "email": "sophie.wagner@test.de",
+        "kontaktart": "E-Mail",
+        "status": "Schueler",
+        "angebotsprofile": [
+            {
+                "fach": "Englisch",
+                "klassenstufen": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "schultypen": [
+                    "Gymnasium"
+                ],
+                "honorarVon": 10,
+                "honorarBis": 15
+            }
+        ]
+    },
+    "dbecker": {
+        "id": "007",
+        "passwort": "23635671b14ff3f69e01d9f32f74ae309de09a953f6b49385b3a81b3239237db",
+        "rolle": "lehrkraft",
+        "name": "Becker",
+        "vorname": "Daniel",
+        "geburtsdatum": "1990-12-01",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Wiesenpfad",
+            "hausnummer": "9",
+            "plz": "70173",
+            "ort": "Stuttgart"
+        },
+        "telefonnummer": "0711 101010",
+        "email": "daniel.becker@test.de",
+        "kontaktart": "E-Mail",
+        "status": "Andere",
+        "angebotsprofile": [
+            {
+                "fach": "Englisch",
+                "klassenstufen": [
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "schultypen": [
+                    "Gymnasium"
+                ],
+                "honorarVon": 18,
+                "honorarBis": 35
+            }
+        ]
+    },
+    "nfischer": {
+        "id": "008",
+        "passwort": "9fdd214866bef9474efca4ceee036966cb509e8fe657d9d8bed562064cd5363a",
+        "rolle": "schueler",
+        "name": "Fischer",
+        "vorname": "Nico",
+        "geburtsdatum": "2009-07-07",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Seestrasse",
+            "hausnummer": "5",
+            "plz": "20095",
+            "ort": "Hamburg"
+        },
+        "telefonnummer": "040 123456",
+        "email": "nico.fischer@test.de",
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 8,
+            "schultyp": "Grundschule",
+            "schulname": "Gymnasium Osterfeld",
+            "faecher": [
+                "Mathematik"
+            ],
+            "preisVon": 10,
+            "preisBis": 22,
+            "wunschStatus": "beliebig",
+            "wunschGeschlecht": "beliebig"
+        }
+    },
+    "jbecker": {
+        "id": "009",
+        "passwort": "23635671b14ff3f69e01d9f32f74ae309de09a953f6b49385b3a81b3239237db",
+        "rolle": "schueler",
+        "name": "Becker",
+        "vorname": "Jonas",
+        "geburtsdatum": "2008-09-30",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Musterstrasse",
+            "hausnummer": "6",
+            "plz": "44787",
+            "ort": "Bochum"
+        },
+        "telefonnummer": "0201 111006",
+        "email": "jonas.becker@demo.de",
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 10,
+            "schultyp": "Gymnasium",
+            "schulname": "Bochum Gesamtschule 6",
+            "faecher": [
+                "Englisch",
+                "Mathematik"
+            ],
+            "preisVon": 14,
+            "preisBis": 26,
+            "wunschStatus": "Student",
+            "wunschGeschlecht": "beliebig"
+        }
+    },
+    "mhoffmann": {
+        "id": "010",
+        "passwort": "63bab5bdceeae07f0dac93dc98e8af67546942e07895de74be58a9ed3249c31e",
+        "rolle": "schueler",
+        "name": "Hoffmann",
+        "vorname": "Marie",
+        "geburtsdatum": "2011-02-11",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Musterstrasse",
+            "hausnummer": "7",
+            "plz": "50667",
+            "ort": "Koeln"
+        },
+        "telefonnummer": "0234 111007",
+        "email": "marie.hoffmann@demo.de",
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 11,
+            "schultyp": "Sekundarschule",
+            "schulname": "Koeln Gesamtschule 7",
+            "faecher": [
+                "Mathematik",
+                "Englisch"
+            ],
+            "preisVon": 10,
+            "preisBis": 22,
+            "wunschStatus": "Lehrkraft",
+            "wunschGeschlecht": "w"
+        }
+    },
+    "fschulz": {
+        "id": "011",
+        "passwort": "385590bfc3f81a78bf3a7588e53bb162ff4a0cbf6c7f3267f83c675596da9a46",
+        "rolle": "schueler",
+        "name": "Schulz",
+        "vorname": "Felix",
+        "geburtsdatum": "2009-12-05",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Musterstrasse",
+            "hausnummer": "8",
+            "plz": "44135",
+            "ort": "Dortmund"
+        },
+        "telefonnummer": "0208 111008",
+        "email": "felix.schulz@demo.de",
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 12,
+            "schultyp": "Andere",
+            "schulname": "Dortmund Gesamtschule 8",
+            "faecher": [
+                "Englisch",
+                "Mathematik"
+            ],
+            "preisVon": 12,
+            "preisBis": 24,
+            "wunschStatus": "beliebig",
+            "wunschGeschlecht": "m"
+        }
+    },
+    "ekrause": {
+        "id": "012",
+        "passwort": "25fe55d1ddd96912bdfc7754ae264ccaf9633847b25cc95c094d3a0c048c61b3",
+        "rolle": "schueler",
+        "name": "Krause",
+        "vorname": "Emma",
+        "geburtsdatum": "2010-05-23",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Musterstrasse",
+            "hausnummer": "9",
+            "plz": "30159",
+            "ort": "Hannover"
+        },
+        "telefonnummer": "0231 111009",
+        "email": "emma.krause@demo.de",
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 5,
+            "schultyp": "Grundschule",
+            "schulname": "Hannover Gesamtschule 9",
+            "faecher": [
+                "Mathematik",
+                "Englisch"
+            ],
+            "preisVon": 14,
+            "preisBis": 26,
+            "wunschStatus": "beliebig",
+            "wunschGeschlecht": "beliebig"
+        }
+    },
+    "lbraun": {
+        "id": "013",
+        "passwort": "95b048a8eca0fe7440b7018aaa2db1dff7a4f13777cd83e926f9d5fa36ff4628",
+        "rolle": "schueler",
+        "name": "Braun",
+        "vorname": "Luca",
+        "geburtsdatum": "2008-08-08",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Musterstrasse",
+            "hausnummer": "10",
+            "plz": "70173",
+            "ort": "Stuttgart"
+        },
+        "telefonnummer": "0511 111010",
+        "email": "luca.braun@demo.de",
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 6,
+            "schultyp": "Gymnasium",
+            "schulname": "Stuttgart Gesamtschule 10",
+            "faecher": [
+                "Englisch",
+                "Mathematik"
+            ],
+            "preisVon": 10,
+            "preisBis": 22,
+            "wunschStatus": "Student",
+            "wunschGeschlecht": "beliebig"
+        }
+    },
+    "klehmann": {
+        "id": "014",
+        "passwort": "bd8fa67ee09bcc6e369bb68832c597b821750d89181103056955061a0bfc8716",
+        "rolle": "lehrkraft",
+        "name": "Lehmann",
+        "vorname": "Katrin",
+        "geburtsdatum": "1992-03-17",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Lehrweg",
+            "hausnummer": "15",
+            "plz": "30159",
+            "ort": "Hannover"
+        },
+        "telefonnummer": "0201 222005",
+        "email": "katrin.lehmann@demo.de",
+        "kontaktart": "E-Mail",
+        "status": "Lehrkraft",
+        "angebotsprofile": [
+            {
+                "fach": "Chemie",
+                "klassenstufen": [
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "schultypen": [
+                    "Sekundarschule"
+                ],
+                "honorarVon": 20,
+                "honorarBis": 30
+            }
+        ]
+    },
+    "trichter": {
+        "id": "015",
+        "passwort": "95f8a74bf066fa7336034caae6ce5dd8afa2926b572db00019844fc041f24859",
+        "rolle": "lehrkraft",
+        "name": "Richter",
+        "vorname": "Tobias",
+        "geburtsdatum": "1988-06-26",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Lehrweg",
+            "hausnummer": "16",
+            "plz": "70173",
+            "ort": "Stuttgart"
+        },
+        "telefonnummer": "0234 222006",
+        "email": "tobias.richter@demo.de",
+        "kontaktart": "Telefon",
+        "status": "Andere",
+        "angebotsprofile": [
+            {
+                "fach": "Mathematik",
+                "klassenstufen": [
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "schultypen": [
+                    "Andere"
+                ],
+                "honorarVon": 12,
+                "honorarBis": 22
+            }
+        ]
+    },
+    "mneumann": {
+        "id": "016",
+        "passwort": "282f8f55fc677f237c05eb4b7d6620ce35139a49681083ae438d24dd40437771",
+        "rolle": "lehrkraft",
+        "name": "Neumann",
+        "vorname": "Miriam",
+        "geburtsdatum": "2001-10-09",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Lehrweg",
+            "hausnummer": "17",
+            "plz": "45127",
+            "ort": "Essen"
+        },
+        "telefonnummer": "0208 222007",
+        "email": "miriam.neumann@demo.de",
+        "kontaktart": "E-Mail",
+        "status": "Schueler",
+        "angebotsprofile": [
+            {
+                "fach": "Englisch",
+                "klassenstufen": [
+                    6,
+                    7,
+                    8,
+                    9
+                ],
+                "schultypen": [
+                    "Grundschule"
+                ],
+                "honorarVon": 14,
+                "honorarBis": 24
+            }
+        ]
+    },
+    "pwolf": {
+        "id": "017",
+        "passwort": "f76b61b962db075bb76ad6f3fab10f7bd546f92f1b89f18c513d4122575c18ac",
+        "rolle": "lehrkraft",
+        "name": "Wolf",
+        "vorname": "Patrick",
+        "geburtsdatum": "1996-02-14",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Lehrweg",
+            "hausnummer": "18",
+            "plz": "44787",
+            "ort": "Bochum"
+        },
+        "telefonnummer": "0231 222008",
+        "email": "patrick.wolf@demo.de",
+        "kontaktart": "Telefon",
+        "status": "Student",
+        "angebotsprofile": [
+            {
+                "fach": "Physik",
+                "klassenstufen": [
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "schultypen": [
+                    "Gymnasium"
+                ],
+                "honorarVon": 16,
+                "honorarBis": 26
+            }
+        ]
+    },
+    "csommer": {
+        "id": "018",
+        "passwort": "3749ad2680c15aade0095cc3072736e551fc5ba89ace5bcbb61549db931bee26",
+        "rolle": "lehrkraft",
+        "name": "Sommer",
+        "vorname": "Christina",
+        "geburtsdatum": "1994-07-28",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Lehrweg",
+            "hausnummer": "19",
+            "plz": "50667",
+            "ort": "Koeln"
+        },
+        "telefonnummer": "040 222009",
+        "email": "christina.sommer@demo.de",
+        "kontaktart": "E-Mail",
+        "status": "Lehrkraft",
+        "angebotsprofile": [
+            {
+                "fach": "Deutsch",
+                "klassenstufen": [
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "schultypen": [
+                    "Sekundarschule"
+                ],
+                "honorarVon": 18,
+                "honorarBis": 28
+            }
+        ]
+    },
+    "hzimmermann": {
+        "id": "019",
+        "passwort": "509b5e55be7058d6f33b9848a8b5f7d2c8f2adc8e5de4dd3d32ec7803e94c8d9",
+        "rolle": "lehrkraft",
+        "name": "Zimmermann",
+        "vorname": "Heiko",
+        "geburtsdatum": "1975-11-11",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Lehrweg",
+            "hausnummer": "20",
+            "plz": "44135",
+            "ort": "Dortmund"
+        },
+        "telefonnummer": "0511 222010",
+        "email": "heiko.zimmermann@demo.de",
+        "kontaktart": "Telefon",
+        "status": "Andere",
+        "angebotsprofile": [
+            {
+                "fach": "Chemie",
+                "klassenstufen": [
+                    6,
+                    7,
+                    8,
+                    9
+                ],
+                "schultypen": [
+                    "Andere"
+                ],
+                "honorarVon": 20,
+                "honorarBis": 30
+            }
+        ]
+    },
+    "vlange": {
+        "id": "020",
+        "passwort": "24e714d3444cfdc5b4bd2b192c3664cb3809e2e8d8340fec0a2191e73875e1e3",
+        "rolle": "lehrkraft",
+        "name": "Lange",
+        "vorname": "Vanessa",
+        "geburtsdatum": "2000-05-02",
+        "geschlecht": "w",
+        "adresse": {
+            "strasse": "Lehrweg",
+            "hausnummer": "21",
+            "plz": "30159",
+            "ort": "Hannover"
+        },
+        "telefonnummer": "0221 222011",
+        "email": "vanessa.lange@demo.de",
+        "kontaktart": "E-Mail",
+        "status": "Schueler",
+        "angebotsprofile": [
+            {
+                "fach": "Mathematik",
+                "klassenstufen": [
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "schultypen": [
+                    "Grundschule"
+                ],
+                "honorarVon": 12,
+                "honorarBis": 22
+            }
+        ]
+    },
+    "rfuchs": {
+        "id": "021",
+        "passwort": "0d58b31998267f61455706238ccec58e492e1c65a14c9722b9c4ea883be035c5",
+        "rolle": "lehrkraft",
+        "name": "Fuchs",
+        "vorname": "Robert",
+        "geburtsdatum": "1985-08-19",
+        "geschlecht": "m",
+        "adresse": {
+            "strasse": "Lehrweg",
+            "hausnummer": "22",
+            "plz": "70173",
+            "ort": "Stuttgart"
+        },
+        "telefonnummer": "0231 222012",
+        "email": "robert.fuchs@demo.de",
+        "kontaktart": "Telefon",
+        "status": "Student",
+        "angebotsprofile": [
+            {
+                "fach": "Englisch",
+                "klassenstufen": [
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "schultypen": [
+                    "Gymnasium"
+                ],
+                "honorarVon": 14,
+                "honorarBis": 24
+            }
+        ]
     }
 }
