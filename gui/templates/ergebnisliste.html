@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% block content %}
+<div class="kasten kasten-breit">
+  <h2>Ergebnisliste der Vermittlung</h2>
+  <p class="hinweis-text">
+    Potenzielle Lehrkr&auml;fte f&uuml;r Ihre Suchanfrage, nach Fach und
+    Kontaktaufnahme.
+  </p>
+
+  {% if liste %}
+  <table class="ergebnis-tabelle">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Fach</th>
+        <th>Honorar</th>
+        <th>Kontaktaufnahme</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for eintrag in liste %}
+      <tr>
+        <td>{{ eintrag.name }}</td>
+        <td>{{ eintrag.status }}</td>
+        <td>{{ eintrag.fach }}</td>
+        <td>{{ eintrag.honorarVon }} - {{ eintrag.honorarBis }} EUR/h</td>
+        <td>{{ eintrag.kontaktart }}: {{ eintrag.kontakt }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="hinweis-text">Keine Lehrkr&auml;fte gefunden.</p>
+  {% endif %}
+
+  <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck zum Dashboard</a>
+</div>
+{% endblock %}

@@ -1,92 +1,217 @@
-{% extends "base.html" %}
+{% extends "base.html" %} {% block content %}
+<div class="kasten kasten-ganzbreit">
+  <div class="dash-kopf">
+    <div>
+      <h2>Angemeldet als {{ benutzername }}</h2>
+      <span class="rollen-stempel">
+        {% if rolle == 'schueler' %}Rolle: Nachhilfesuchender{% else %}Rolle:
+        Lehrkraft{% endif %}
+      </span>
+    </div>
+    <a href="/logout" class="btn btn-gefahr">Abmelden</a>
+  </div>
 
-<!-- Macht das Fenster im Dashboard etwas breiter -->
-{% block container_class %}dashboard-wide{% endblock %}
+  {% if suchmeldung %}
+  <div
+    class="meldung {{ 'meldung-erfolg' if sucherfolg else 'meldung-hinweis' }}"
+  >
+    {{ suchmeldung }}
+  </div>
+  {% endif %}
 
-{% block content %}
-    <!-- Kopfbereich mit Begruessung & Logout-Button -->
-    <div class="dash-header">
-        <div>
-            <h2>Hallo, {{ username }}!</h2>
-            <span style="font-size: 0.85rem; color: var(--text-muted);">
-                {% if rolle == 'schueler' %}&#127979; Nachhilfesuchender{% elif rolle == 'lehrkraft' %}&#128218; Lehrkraft{% endif %}
-            </span>
+  <div class="dash-raster">
+    <!-- Linke Spalte -->
+    <div class="karte">
+      {% if rolle == 'schueler' %}
+
+      <h3>Mein Suchprofil</h3>
+      <ul class="daten-liste">
+        <li>
+          <span>Klassenstufe</span
+          ><strong>{{ profil.suchprofil.klassenstufe or '-' }}</strong>
+        </li>
+        <li>
+          <span>Schultyp</span
+          ><strong>{{ profil.suchprofil.schultyp or '-' }}</strong>
+        </li>
+        <li>
+          <span>Schule</span
+          ><strong>{{ profil.suchprofil.schulname or '-' }}</strong>
+        </li>
+        <li>
+          <span>F&auml;cher</span
+          ><strong>{{ profil.suchprofil.faecher | join(', ') or '-' }}</strong>
+        </li>
+        <li>
+          <span>Kostenrahmen</span
+          ><strong
+            >{{ profil.suchprofil.preisVon }} - {{ profil.suchprofil.preisBis }}
+            EUR/h</strong
+          >
+        </li>
+        <li>
+          <span>Status der Lehrkraft</span
+          ><strong>{{ profil.suchprofil.wunschStatus or 'beliebig' }}</strong>
+        </li>
+        <li>
+          <span>Geschlecht der Lehrkraft</span
+          ><strong
+            >{{ profil.suchprofil.wunschGeschlecht or 'beliebig' }}</strong
+          >
+        </li>
+      </ul>
+
+      <h3 class="abschnitt-abstand">Vermittlung</h3>
+      <p class="hinweis-text">
+        Die Zuordnungsfunktion liefert eine Liste mit potenziellen
+        Lehrkr&auml;ften. Die Vermittlung kostet 10 EUR.
+      </p>
+      <form action="/suche" method="POST">
+        <button type="submit" class="btn btn-primary">Suche starten</button>
+      </form>
+
+      {% if profil.get('ergebnisliste') %} {% if
+      profil.get('vermittlungBezahlt') %}
+      <a href="/ergebnisliste" class="btn btn-outline"
+        >Ergebnisliste anzeigen</a
+      >
+      {% else %}
+      <form action="/zahlung-vermittlung" method="POST">
+        <button type="submit" class="btn btn-outline">
+          Vermittlungsgeb&uuml;hr (10 EUR) bezahlen
+        </button>
+      </form>
+      {% endif %} {% endif %} {% elif rolle == 'lehrkraft' %}
+
+      <h3>Registrierungsgeb&uuml;hr</h3>
+      {% if aktiv %}
+      <p class="hinweis-text status-aktiv">
+        Registrierung bezahlt – Ihre Angebote sind sichtbar.
+      </p>
+      {% else %}
+      <p class="hinweis-text">
+        Die Registrierung als Lehrkraft kostet 10 EUR. Ohne Zahlungseingang
+        werden Sie bei Suchanfragen nicht gefunden.
+      </p>
+      <form action="/zahlung-registrierung" method="POST">
+        <button type="submit" class="btn btn-primary">
+          Registrierungsgeb&uuml;hr (10 EUR) bezahlen
+        </button>
+      </form>
+      {% endif %}
+
+      <h3 class="abschnitt-abstand">Meine Angebotsprofile</h3>
+      {% for angebot in profil.get('angebotsprofile', []) %}
+      <div class="angebot-karte">
+        <strong>{{ angebot.fach or 'ohne Fach' }}</strong>
+        <span>
+          Klasse {{ angebot.klassenstufen | join(', ') or '-' }} | {{
+          angebot.schultypen | join(', ') or '-' }} | {{ angebot.honorarVon }} -
+          {{ angebot.honorarBis }} EUR/h
+        </span>
+      </div>
+      {% else %}
+      <p class="hinweis-text">Noch keine Angebotsprofile vorhanden.</p>
+      {% endfor %}
+
+      <h3 class="abschnitt-abstand">Angebotsprofil hinzufuegen</h3>
+      <p class="hinweis-text">
+        Klassenstufe und Schultyp sind fachbezogen. Pro Fach kann ein eigenes
+        Angebotsprofil angelegt werden.
+      </p>
+      <form action="/angebot-hinzufuegen" method="POST">
+        <div class="form-gruppe">
+          <label for="fach">Fach</label>
+          <input
+            type="text"
+            id="fach"
+            name="fach"
+            placeholder="z. B. Englisch"
+            required
+          />
         </div>
-        <a href="/logout" class="btn btn-danger">Ausloggen</a>
+        <div class="form-zeile">
+          <div class="form-gruppe">
+            <label for="klassenstufen">Klassenstufen</label>
+            <input
+              type="text"
+              id="klassenstufen"
+              name="klassenstufen"
+              placeholder="z. B. 7, 8, 9"
+            />
+          </div>
+          <div class="form-gruppe">
+            <label for="schultypen">Schultypen</label>
+            <input
+              type="text"
+              id="schultypen"
+              name="schultypen"
+              placeholder="z. B. Gymnasium"
+            />
+          </div>
+        </div>
+        <div class="form-zeile">
+          <div class="form-gruppe">
+            <label for="honorarVon">Honorar von (EUR/h)</label>
+            <input
+              type="number"
+              id="honorarVon"
+              name="honorarVon"
+              min="0"
+              value="15"
+            />
+          </div>
+          <div class="form-gruppe">
+            <label for="honorarBis">Honorar bis (EUR/h)</label>
+            <input
+              type="number"
+              id="honorarBis"
+              name="honorarBis"
+              min="0"
+              value="25"
+            />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-outline">Angebot speichern</button>
+      </form>
+
+      {% endif %}
     </div>
 
-    <div class="dash-grid">
-        <!-- Linke Spalte: Rollenspezifisches Profil -->
-        <div class="card">
-            {% if rolle == 'schueler' %}
-                <h3>Mein Suchprofil</h3>
-                <ul class="profil-liste">
-                    <li><span>Klassenstufe:</span><strong>{{ profil.suchprofil.klassenstufe or '-' }}</strong></li>
-                    <li><span>Schultyp:</span><strong>{{ profil.suchprofil.schultyp or '-' }}</strong></li>
-                    <li><span>Schule:</span><strong>{{ profil.suchprofil.schulname or '-' }}</strong></li>
-                    <li><span>F&auml;cher:</span><strong>{{ profil.suchprofil.faecher | join(', ') or '-' }}</strong></li>
-                    <li><span>Preis:</span><strong>{{ profil.suchprofil.preisVon }} - {{ profil.suchprofil.preisBis }} &euro;/h</strong></li>
-                </ul>
-
-                <h3 style="margin-top: 1.2rem;">Meine Nachhilfe-Gesuche</h3>
-                <form action="/add_task" method="POST">
-                    <div class="form-group">
-                        <input type="text" name="fach" required placeholder="z.B. Mathe: Quadratische Funktionen">
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="padding: 0.6rem;">Anfrage speichern</button>
-                </form>
-            {% elif rolle == 'lehrkraft' %}
-                <h3>Mein Angebotsprofil</h3>
-                {% for angebot in profil.angebotsprofile %}
-                <ul class="profil-liste">
-                    <li><span>Fach:</span><strong>{{ angebot.fach or '-' }}</strong></li>
-                    <li><span>Klassenstufen:</span><strong>{{ angebot.klassenstufe | join(', ') or '-' }}</strong></li>
-                    <li><span>Schultyp:</span><strong>{{ angebot.schultyp or '-' }}</strong></li>
-                    <li><span>Honorar:</span><strong>{{ angebot.honorarVon }} - {{ angebot.honorarBis }} &euro;/h</strong></li>
-                </ul>
-                {% endfor %}
-
-                <h3 style="margin-top: 1.2rem;">Meine Angebote</h3>
-                <form action="/add_task" method="POST">
-                    <div class="form-group">
-                        <input type="text" name="fach" required placeholder="z.B. Mathe f&uuml;r Klasse 9">
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="padding: 0.6rem;">Angebot speichern</button>
-                </form>
-            {% endif %}
-
-            <ul class="task-list">
-                {% if aufgaben %}
-                    {% for aufgabe in aufgaben %}
-                        <li>
-                            <span>{{ aufgabe }}</span>
-                            <a href="/delete_task/{{ loop.index0 }}" style="color: var(--danger); text-decoration: none; font-weight: bold;">&#10005;</a>
-                        </li>
-                    {% endfor %}
-                {% else %}
-                    <li style="color: var(--text-muted); justify-content: center;">Noch keine Eintr&auml;ge vorhanden.</li>
-                {% endif %}
-            </ul>
-        </div>
-
-        <!-- Rechte Spalte: Kontaktdaten & Passwort aendern -->
-        <div class="card">
-            <h3>Meine Daten</h3>
-            <ul class="profil-liste">
-                <li><span>Name:</span><strong>{{ profil.person.vorname }} {{ profil.person.name }}</strong></li>
-                <li><span>E-Mail:</span><strong>{{ profil.person.email or '-' }}</strong></li>
-                <li><span>Telefon:</span><strong>{{ profil.person.telefonnummer or '-' }}</strong></li>
-                <li><span>Adresse:</span><strong>{{ profil.person.adresse.strasse }} {{ profil.person.adresse.hausnummer }}, {{ profil.person.adresse.plz }} {{ profil.person.adresse.ort }}</strong></li>
-                <li><span>Benachrichtigung:</span><strong>{{ profil.benachrichtigungsart }}</strong></li>
-            </ul>
-
-            <h3 style="margin-top: 1.2rem;">Passwort &auml;ndern</h3>
-            <form action="/change_password" method="POST">
-                <div class="form-group">
-                    <input type="password" name="new_password" required placeholder="Neues Passwort eingeben">
-                </div>
-                <button type="submit" class="btn btn-outline" style="padding: 0.6rem;">Passwort aktualisieren</button>
-            </form>
-        </div>
+    <!-- Rechte Spalte: Stammdaten -->
+    <div class="karte">
+      <h3>Meine Stammdaten</h3>
+      <ul class="daten-liste">
+        <li>
+          <span>Name</span
+          ><strong>{{ profil.vorname }} {{ profil.name }}</strong>
+        </li>
+        <li><span>E-Mail</span><strong>{{ profil.email or '-' }}</strong></li>
+        <li>
+          <span>Telefon</span><strong>{{ profil.telefonnummer or '-' }}</strong>
+        </li>
+        <li>
+          <span>Adresse</span
+          ><strong
+            >{{ profil.adresse.strasse }} {{ profil.adresse.hausnummer }}, {{
+            profil.adresse.plz }} {{ profil.adresse.ort }}</strong
+          >
+        </li>
+        {% if rolle == 'schueler' %}
+        <li>
+          <span>Benachrichtigung</span
+          ><strong>{{ profil.benachrichtigungsart or '-' }}</strong>
+        </li>
+        {% else %}
+        <li>
+          <span>Kontaktaufnahme</span
+          ><strong>{{ profil.kontaktart or '-' }}</strong>
+        </li>
+        <li><span>Status</span><strong>{{ profil.status or '-' }}</strong></li>
+        {% endif %}
+        <li><span>Benutzernummer</span><strong>{{ profil.id }}</strong></li>
+      </ul>
     </div>
+  </div>
+</div>
 {% endblock %}

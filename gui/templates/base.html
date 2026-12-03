@@ -1,30 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SORGENLOS – Nachhilfe-Plattform</title>
-    <!-- Flask bindet so die CSS-Datei aus dem 'static'-Ordner ein -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SORGENLOS – Nachhilfe-Vermittlung</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <header class="kopfleiste">
+      <a href="/" class="marke">SORGENLOS</a>
+      <span class="marke-untertitel">Nachhilfe-Vermittlung</span>
+    </header>
 
-    <div class="container {% block container_class %}{% endblock %}">
-        <div class="logo">SORGENLOS</div>
-        <p class="subtitle">Deine digitale Nachhilfe-Vermittlung</p>
+    <main class="inhalt">
+      {% if error %}
+      <div class="meldung meldung-fehler">{{ error }}</div>
+      {% endif %} {% if success %}
+      <div class="meldung meldung-erfolg">{{ success }}</div>
+      {% endif %} {% block content %}{% endblock %}
+    </main>
 
-        <!-- Automatische Anzeige von Python-Fehlermeldungen oder Erfolgsmeldungen -->
-        {% if error %}
-            <div class="alert alert-error">{{ error }}</div>
-        {% endif %}
-
-        {% if success %}
-            <div class="alert alert-success">{{ success }}</div>
-        {% endif %}
-
-        <!-- Hier wird der Inhalt des jeweiligen Screens eingefügt -->
-        {% block content %}{% endblock %}
-    </div>
-
-</body>
+    <footer class="fussleiste">
+      <span>SORGENLOS – Schulprojekt Informatik Q1</span>
+    </footer>
+  </body>
 </html>

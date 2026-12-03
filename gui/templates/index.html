@@ -1,16 +1,13 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %} {% block content %}
+<div class="start-kasten">
+  <h2>Willkommen bei SORGENLOS</h2>
+  <p class="start-text">
+    Die zentrale Vermittlungsstelle verbindet Schuelerinnen und Schueler mit
+    Nachhilfebedarf mit passenden Lehrkraeften. Melden Sie sich an oder
+    erstellen Sie ein neues Konto.
+  </p>
 
-{% block content %}
-    <div style="text-align: center; margin-bottom: 1.5rem;">
-        <h2>Willkommen!</h2>
-        <p style="color: var(--text-muted); margin-top: 0.5rem;">
-            Finde schnell und unkompliziert passende Lernunterst&uuml;tzung.
-        </p>
-    </div>
-
-    <!-- Weiterleitung zu Screen 2A -->
-    <a href="/login" class="btn btn-primary">Einloggen</a>
-
-    <!-- Weiterleitung zu Screen 2B -->
-    <a href="/register" class="btn btn-outline">Registrieren</a>
+  <a href="/login" class="btn btn-primary">Anmelden</a>
+  <a href="/registrierung" class="btn btn-outline">Registrieren</a>
+</div>
 {% endblock %}
