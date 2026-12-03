@@ -1,0 +1,33 @@
+{
+    "Charlie": {
+        "id": "001",
+        "passwort": "045218d1e817bf24bcd8e317c794395ea74e01a073fa834546a44ca08fbc5780",
+        "rolle": "schueler",
+        "person": {
+            "name": "kirk",
+            "vorname": "charlie",
+            "geburtsdatum": "2026-11-16",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "test",
+                "hausnummer": "2323",
+                "plz": "23252425",
+                "ort": "beretebwetweh"
+            },
+            "telefonnummer": "28348568933884´958",
+            "email": "test@gmail.com"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 10,
+            "schultyp": "Realschule",
+            "schulname": "test",
+            "faecher": [
+                "Geschichte",
+                "Mathe"
+            ],
+            "preisVon": 10,
+            "preisBis": 20
+        }
+    }
+}

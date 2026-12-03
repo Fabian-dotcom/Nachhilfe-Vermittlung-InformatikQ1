@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block container_class %}register-wide{% endblock %}
+
+{% block content %}
+    <h2 style="margin-bottom: 1.2rem; text-align: center;">Account erstellen</h2>
+
+    <!-- SCHRITT 1: Rollenauswahl -->
+    <div id="rollen-auswahl" class="rollen-auswahl">
+        <p class="rollen-frage">Was möchtest du auf SORGENLOS?</p>
+        <div class="rollen-karten">
+            <div class="rolle-karte" data-rolle="schueler">
+                <span class="rolle-icon">&#127979;</span>
+                <span class="rolle-titel">Nachhilfe suchen</span>
+                <span class="rolle-text">Ich bin Sch&uuml;ler/in und suche Hilfe</span>
+            </div>
+            <div class="rolle-karte" data-rolle="lehrkraft">
+                <span class="rolle-icon">&#128218;</span>
+                <span class="rolle-titel">Nachhilfe anbieten</span>
+                <span class="rolle-text">Ich bin Lehrkraft und vermittle Wissen</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCHRITT 2: Das eigentliche Formular (je nach Rolle) -->
+    <form id="registrierungs-formular" action="/register" method="POST" style="display: none;">
+        <input type="hidden" name="rolle" id="rolle-feld">
+
+        <div class="form-group">
+            <label for="username">Benutzername</label>
+            <input type="text" id="username" name="username" required placeholder="z.B. MaxMuster">
+        </div>
+        <div class="form-group">
+            <label for="password">Passwort</label>
+            <input type="password" id="password" name="password" required placeholder="Sicheres Passwort w&auml;hlen">
+        </div>
+
+        <h3 class="abschnitt-titel">Deine Daten</h3>
+        <div class="form-zeile">
+            <div class="form-group">
+                <label for="vorname">Vorname</label>
+                <input type="text" id="vorname" name="vorname" required>
+            </div>
+            <div class="form-group">
+                <label for="name">Nachname</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+        </div>
+        <div class="form-zeile">
+            <div class="form-group">
+                <label for="geburtsdatum">Geburtsdatum</label>
+                <input type="date" id="geburtsdatum" name="geburtsdatum">
+            </div>
+            <div class="form-group">
+                <label for="geschlecht">Geschlecht</label>
+                <select id="geschlecht" name="geschlecht">
+                    <option value="m">m&auml;nnlich</option>
+                    <option value="w">weiblich</option>
+                    <option value="d">divers</option>
+                </select>
+            </div>
+        </div>
+
+        <h3 class="abschnitt-titel">Adresse &amp; Kontakt</h3>
+        <div class="form-zeile">
+            <div class="form-group" style="flex: 3;">
+                <label for="strasse">Stra&szlig;e</label>
+                <input type="text" id="strasse" name="strasse">
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="hausnummer">Nr.</label>
+                <input type="text" id="hausnummer" name="hausnummer">
+            </div>
+        </div>
+        <div class="form-zeile">
+            <div class="form-group" style="flex: 1;">
+                <label for="plz">PLZ</label>
+                <input type="text" id="plz" name="plz">
+            </div>
+            <div class="form-group" style="flex: 3;">
+                <label for="ort">Ort</label>
+                <input type="text" id="ort" name="ort">
+            </div>
+        </div>
+        <div class="form-zeile">
+            <div class="form-group">
+                <label for="telefonnummer">Telefonnummer</label>
+                <input type="text" id="telefonnummer" name="telefonnummer">
+            </div>
+            <div class="form-group">
+                <label for="email">E-Mail</label>
+                <input type="email" id="email" name="email">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="benachrichtigungsart">Wie m&ouml;chtest du benachrichtigt werden?</label>
+            <select id="benachrichtigungsart" name="benachrichtigungsart">
+                <option value="E-Mail">E-Mail</option>
+                <option value="Telefon">Telefon</option>
+                <option value="SMS">SMS</option>
+            </select>
+        </div>
+
+        <!-- Nur f&uuml;r Schueler: Suchprofil -->
+        <div id="felder-schueler" class="rollen-felder" style="display: none;">
+            <h3 class="abschnitt-titel">Dein Suchprofil</h3>
+            <div class="form-zeile">
+                <div class="form-group">
+                    <label for="klassenstufe">Klassenstufe</label>
+                    <input type="number" id="klassenstufe" name="klassenstufe" min="1" max="13">
+                </div>
+                <div class="form-group">
+                    <label for="schultyp">Schultyp</label>
+                    <select id="schultyp" name="schultyp">
+                        <option value="Gymnasium">Gymnasium</option>
+                        <option value="Realschule">Realschule</option>
+                        <option value="Hauptschule">Hauptschule</option>
+                        <option value="Gesamtschule">Gesamtschule</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="schulname">Schulname</label>
+                <input type="text" id="schulname" name="schulname" placeholder="z.B. Muster-Gymnasium">
+            </div>
+            <div class="form-group">
+                <label for="faecher">F&auml;cher (mit Komma getrennt)</label>
+                <input type="text" id="faecher" name="faecher" placeholder="z.B. Mathematik, Englisch">
+            </div>
+            <div class="form-zeile">
+                <div class="form-group">
+                    <label for="preisVon">Preis von (&euro;/h)</label>
+                    <input type="number" id="preisVon" name="preisVon" min="0" value="10">
+                </div>
+                <div class="form-group">
+                    <label for="preisBis">Preis bis (&euro;/h)</label>
+                    <input type="number" id="preisBis" name="preisBis" min="0" value="20">
+                </div>
+            </div>
+        </div>
+
+        <!-- Nur f&uuml;r Lehrkraefte: Angebotsprofil -->
+        <div id="felder-lehrkraft" class="rollen-felder" style="display: none;">
+            <h3 class="abschnitt-titel">Dein Angebotsprofil</h3>
+            <div class="form-group">
+                <label for="fach">Hauptfach</label>
+                <input type="text" id="fach" name="fach" placeholder="z.B. Mathematik">
+            </div>
+            <div class="form-group">
+                <label for="klassenstufe">Klassenstufen (mit Komma getrennt)</label>
+                <input type="text" id="klassenstufe" name="klassenstufe" placeholder="z.B. 8, 9, 10">
+            </div>
+            <div class="form-group">
+                <label for="schultyp">Schultyp</label>
+                <select id="schultyp" name="schultyp">
+                    <option value="Gymnasium">Gymnasium</option>
+                    <option value="Realschule">Realschule</option>
+                    <option value="Hauptschule">Hauptschule</option>
+                    <option value="Gesamtschule">Gesamtschule</option>
+                </select>
+            </div>
+            <div class="form-zeile">
+                <div class="form-group">
+                    <label for="honorarVon">Honorar von (&euro;/h)</label>
+                    <input type="number" id="honorarVon" name="honorarVon" min="0" value="15">
+                </div>
+                <div class="form-group">
+                    <label for="honorarBis">Honorar bis (&euro;/h)</label>
+                    <input type="number" id="honorarBis" name="honorarBis" min="0" value="25">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Jetzt registrieren</button>
+        <button type="button" id="zurueck-zur-rollenwahl" class="btn btn-outline">Zur&uuml;ck</button>
+    </form>
+
+    <a href="/login" class="back-link">Schon registriert? Jetzt einloggen</a>
+    <a href="/" class="back-link">&larr; Zur&uuml;ck zum Startmen&uuml;</a>
+
+    <script>
+        const rollenKarten = document.querySelectorAll('.rolle-karte');
+        const rollenAuswahl = document.getElementById('rollen-auswahl');
+        const formular = document.getElementById('registrierungs-formular');
+        const rolleFeld = document.getElementById('rolle-feld');
+        const felderSchueler = document.getElementById('felder-schueler');
+        const felderLehrkraft = document.getElementById('felder-lehrkraft');
+        const zurueckBtn = document.getElementById('zurueck-zur-rollenwahl');
+
+        rollenKarten.forEach(karte => {
+            karte.addEventListener('click', () => {
+                const rolle = karte.dataset.rolle;
+                rolleFeld.value = rolle;
+                rollenAuswahl.style.display = 'none';
+                formular.style.display = 'block';
+                felderSchueler.style.display = rolle === 'schueler' ? 'block' : 'none';
+                felderLehrkraft.style.display = rolle === 'lehrkraft' ? 'block' : 'none';
+                formular.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        zurueckBtn.addEventListener('click', () => {
+            formular.style.display = 'none';
+            rollenAuswahl.style.display = 'block';
+            felderSchueler.style.display = 'none';
+            felderLehrkraft.style.display = 'none';
+        });
+    </script>
+{% endblock %}
