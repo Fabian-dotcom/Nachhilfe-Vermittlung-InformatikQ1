@@ -35,6 +35,8 @@ instance/
 # Lokale Nutzerdaten (enthalten Passwort-Hashes, nichts ins Repo)
 gui/daten/users.json
 gui/logik/daten/
+daten/benutzer.json
+werkzeuge/*.png
 
 # Umgebung & Secrets
 .env
