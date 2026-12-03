@@ -19,4 +19,5 @@ if __name__ == "__main__":
     # Arbeitsspeicher laden, danach geht es zu Screen 1 (Startseite)
     preloading()
     print("Daten geladen. SORGENLOS startet ... http://127.0.0.1:5000")
+
     app.run(debug=True)
