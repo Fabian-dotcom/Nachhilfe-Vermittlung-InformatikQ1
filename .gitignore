@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtuelle Umgebung
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+~$*
+
+# Betriebssystem
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Flask
+instance/
+.webassets-cache
+
+# Lokale Nutzerdaten (enthalten Passwort-Hashes, nichts ins Repo)
+gui/daten/users.json
+gui/logik/daten/
+
+# Umgebung & Secrets
+.env
+*.key
