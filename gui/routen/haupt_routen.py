@@ -1,131 +1,184 @@
 """
 Dateiname: haupt_routen.py
-Verwaltet alle Screens (1 bis 4) und verbindet die HTML-Oberfläche mit der Logik.
+Autor: Fabian Bormeister
+Version: 2.0
+
+Verwaltet alle Bildschirme (Screens) und verbindet die
+HTML-Oberflaeche mit der Logik-Schicht.
 """
 
 from flask import Blueprint, render_template, request, redirect, session
 
-# Hier binden wir die Logik-Funktionen von Person A ein
 from gui.logik.daten_logik import (
-    benutzer_anmelden,
-    benutzer_registrieren,
-    daten_holen,
-    aufgabe_hinzufuegen,
-    aufgabe_loeschen,
-    passwort_aendern
+    registrieren,
+    anmelden,
+    holeProfil,
+    holeRolle,
+    sucheStarten,
+    vermittlungBezahlen,
+    holeErgebnisliste,
+    registrierungBezahlen,
+    istLehrkraftAktiv,
+    angebotHinzufuegen
 )
 
-# Blueprint erstellen (muss in app.py importiert und registriert werden!)
 haupt_bp = Blueprint("haupt", __name__)
 
 
-# --- SCREEN 1: Startmenü (Willkommens-Screen) ---
 @haupt_bp.route("/")
 def startseite():
-    # Falls jemand schon eingeloggt ist, direkt ins Dashboard leiten
-    if "aktueller_benutzer" in session:
+    """Screen 1: Startseite. Eingeloggte Nutzer kommen zum Dashboard."""
+
+    if "benutzername" in session:
         return redirect("/dashboard")
     return render_template("index.html")
 
 
-# --- SCREEN 2B: Registrierungs-Screen ---
-@haupt_bp.route("/register", methods=["GET", "POST"])
-def registrieren():
+@haupt_bp.route("/registrierung", methods=["GET", "POST"])
+def registrierung():
+    """Screen 2B: Registrierung mit Rollenauswahl."""
+
     if request.method == "POST":
-        # Funktion von Person A aufrufen (prueft Rolle & Namen, hasht Passwort
-        # & speichert Person + Profil in der users.json)
-        erfolg, nachricht = benutzer_registrieren(request.form)
+        erfolg, nachricht = registrieren(request.form)
 
         if erfolg:
-            # Weiterleitung zu Screen 2A (Login) mit grüner Erfolgsmeldung
             return render_template("login.html", success=nachricht)
-        else:
-            # Bleibt auf Screen 2B mit roter Fehlermeldung (z. B. "Name vergeben")
-            return render_template("registrierung.html", error=nachricht, form=request.form)
+        return render_template(
+            "registrierung.html", error=nachricht, form=request.form)
 
     return render_template("registrierung.html")
 
 
-# --- SCREEN 2A: Login-Screen ---
 @haupt_bp.route("/login", methods=["GET", "POST"])
-def anmelden():
-    if request.method == "POST":
-        benutzername = request.form.get("username")
-        passwort = request.form.get("password")
+def login():
+    """Screen 2A: Anmeldung."""
 
-        # Funktion von Person A aufrufen (vergleicht Passwort-Hash im Arbeitsspeicher)
-        if benutzer_anmelden(benutzername, passwort):
-            # Aktiven Nutzer in der Sitzung speichern
-            session["aktueller_benutzer"] = benutzername
+    if request.method == "POST":
+        benutzername = (request.form.get("benutzername") or "").strip()
+
+        if anmelden(benutzername, request.form.get("passwort") or ""):
+            session["benutzername"] = benutzername
             return redirect("/dashboard")
-        else:
-            # Bleibt auf Screen 2A mit Fehlermeldung
-            return render_template("login.html", error="Falscher Name oder Passwort!")
+
+        return render_template(
+            "login.html", error="Benutzername oder Passwort falsch.")
 
     return render_template("login.html")
 
 
-# --- SCREEN 3: Hauptmenü / Dashboard ---
 @haupt_bp.route("/dashboard")
 def dashboard():
-    # Sicherheits-Check: Ist überhaupt jemand eingeloggt?
-    if "aktueller_benutzer" not in session:
+    """Screen 3: Hauptmenue mit rollenspezifischen Funktionen."""
+
+    if "benutzername" not in session:
         return redirect("/login")
 
-    benutzername = session["aktueller_benutzer"]
-    nutzer_daten = daten_holen(benutzername)
+    benutzername = session["benutzername"]
+    profil = holeProfil(benutzername)
+    rolle = holeRolle(benutzername)
 
-    return render_template(
-        "dashboard.html",
-        username=benutzername,
-        rolle=nutzer_daten.get("rolle", ""),
-        profil=nutzer_daten,
-        aufgaben=nutzer_daten.get("aufgaben", [])
-    )
+    kontext = {
+        "benutzername": benutzername,
+        "profil": profil,
+        "rolle": rolle,
+        "suchmeldung": session.pop("suchmeldung", None),
+        "sucherfolg": session.pop("sucherfolg", False)
+    }
+
+    if rolle == "lehrkraft":
+        kontext["aktiv"] = istLehrkraftAktiv(benutzername)
+
+    return render_template("dashboard.html", **kontext)
 
 
-# Aktion im Dashboard: Neue Nachhilfe-Anfrage speichern
-@haupt_bp.route("/add_task", methods=["POST"])
-def neue_aufgabe():
-    if "aktueller_benutzer" in session:
-        fach = request.form.get("fach")
-        if fach:
-            aufgabe_hinzufuegen(session["aktueller_benutzer"], fach)
+@haupt_bp.route("/suche", methods=["POST"])
+def suche():
+    """Aktion: Zuordnungsfunktion starten (nur Schueler)."""
+
+    if "benutzername" not in session:
+        return redirect("/login")
+
+    erfolg, anzahl, nachricht = sucheStarten(session["benutzername"])
+    session["suchmeldung"] = nachricht
+    session["sucherfolg"] = erfolg
     return redirect("/dashboard")
 
 
-# Aktion im Dashboard: Nachhilfe-Anfrage löschen
-@haupt_bp.route("/delete_task/<int:index>")
-def loesche_aufgabe(index):
-    if "aktueller_benutzer" in session:
-        aufgabe_loeschen(session["aktueller_benutzer"], index)
+@haupt_bp.route("/zahlung-vermittlung", methods=["POST"])
+def zahlungVermittlung():
+    """Aktion: Vermittlungsgebuehr (10 EUR) bezahlen."""
+
+    if "benutzername" not in session:
+        return redirect("/login")
+
+    erfolg, nachricht = vermittlungBezahlen(session["benutzername"])
+    if erfolg:
+        session["erfolgsmeldung"] = nachricht
+    else:
+        session["fehlermeldung"] = nachricht
     return redirect("/dashboard")
 
 
-# Aktion im Dashboard: Passwort ändern
-@haupt_bp.route("/change_password", methods=["POST"])
-def neues_passwort():
-    if "aktueller_benutzer" in session:
-        neues_pw = request.form.get("new_password")
-        benutzername = session["aktueller_benutzer"]
-        
-        passwort_aendern(benutzername, neues_pw)
-        nutzer_daten = daten_holen(benutzername)
-        
-        return render_template(
-            "dashboard.html",
-            username=benutzername,
-            rolle=nutzer_daten.get("rolle", ""),
-            profil=nutzer_daten,
-            aufgaben=nutzer_daten.get("aufgaben", []),
-            success="Passwort erfolgreich geändert!"
-        )
-    return redirect("/login")
+@haupt_bp.route("/zahlung-registrierung", methods=["POST"])
+def zahlungRegistrierung():
+    """Aktion: Registrierungsgebuehr (10 EUR) als Lehrkraft bezahlen."""
+
+    if "benutzername" not in session:
+        return redirect("/login")
+
+    erfolg, nachricht = registrierungBezahlen(session["benutzername"])
+    if erfolg:
+        session["erfolgsmeldung"] = nachricht
+    else:
+        session["fehlermeldung"] = nachricht
+    return redirect("/dashboard")
 
 
-# --- SCREEN 4: Logout / Rückkehr ---
+@haupt_bp.route("/ergebnisliste")
+def ergebnisliste():
+    """Screen 4: Liste der potenziellen Lehrkraefte (nach Zahlung)."""
+
+    if "benutzername" not in session:
+        return redirect("/login")
+
+    if holeRolle(session["benutzername"]) != "schueler":
+        return redirect("/dashboard")
+
+    liste = holeErgebnisliste(session["benutzername"])
+    return render_template("ergebnisliste.html",
+                           liste=liste,
+                           benutzername=session["benutzername"])
+
+
+@haupt_bp.route("/angebot-hinzufuegen", methods=["POST"])
+def neuesAngebot():
+    """Aktion: Weiteres Angebotsprofil als Lehrkraft anlegen."""
+
+    if "benutzername" not in session:
+        return redirect("/login")
+
+    erfolg, nachricht = angebotHinzufuegen(session["benutzername"], request.form)
+    if erfolg:
+        session["erfolgsmeldung"] = nachricht
+    else:
+        session["fehlermeldung"] = nachricht
+    return redirect("/dashboard")
+
+
 @haupt_bp.route("/logout")
-def abmelden():
-    # Nutzer aus der aktiven Sitzung löschen (JSON-Daten bleiben im Speicher!)
-    session.pop("aktueller_benutzer", None)
+def logout():
+    """Screen 5: Abmeldung."""
+
+    session.pop("benutzername", None)
     return redirect("/")
+
+
+# Meldungen aus der Session an die Templates weitergeben
+@haupt_bp.app_context_processor
+def meldungen():
+    meldung = {}
+    if "erfolgsmeldung" in session:
+        meldung["success"] = session.pop("erfolgsmeldung")
+    if "fehlermeldung" in session:
+        meldung["error"] = session.pop("fehlermeldung")
+    return meldung

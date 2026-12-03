@@ -1,7 +1,7 @@
 """
 Dateiname: app.py
-Autor: Fabian
-Version: 1.0
+Autor: Fabian Bormeister
+Version: 2.0
 
 Startet die Flask-Anwendung SORGENLOS.
 """
@@ -22,9 +22,17 @@ from gui.routen.haupt_routen import haupt_bp
 
 app = Flask(__name__)
 app.secret_key = "sorgenlos-geheimer-schluessel"  # noetig fuer Sessions (Login)
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 # Routen registrieren
 app.register_blueprint(haupt_bp)
+
+
+@app.route("/favicon.ico")
+def favicon():
+    """Leeres Favicon, damit der Browser keine 404-Fehler meldet."""
+    from flask import Response
+    return Response(b"", status=204, mimetype="image/x-icon")
 
 
 @app.errorhandler(404)
