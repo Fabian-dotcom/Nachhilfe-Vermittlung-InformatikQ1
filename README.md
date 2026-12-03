@@ -1,37 +1,65 @@
-Anton macht Schüler spezifische implementierungen
-Fabian macht Lehrer spezifische implementierungen
+# SORGENLOS – Nachhilfe-Vermittlung
 
-Als erstes einen Screen wo man auswählen kann was man ist - Schüler oder Lehrender
+Schulprojekt Informatik Q1: Eine Vermittlungsstelle, die Schuelerinnen und
+Schueler mit Nachhilfebedarf an registrierte Lehrkraefte vermittelt.
 
-Gleiche GUI für beide, es wird dann nur anders verglichen.
-Wir brauchen:
-Personenbezogene Daten:
-- Name, Vorname
-- Geburtsdatum
-- Geschlecht
-- Addresse
-- Telefon nummer
-- Email (vielleicht verifizierung)
-- Art der Benachrichtigung 
+## Projektstruktur
 
-Nachhilfe Daten:
-- Klassenstufe
-- Schultyp
-- Schulname(nur anzeigen wenn schüler)
-- Fächer
-- Kostenspanne (schüler gibt an wiviel er bezahlen möchte und der lehrer wiviel er bekommen möchte)
-- Status(ob schüler, student usw.)
+```
+main.py                     Startdatei (python main.py)
+fachklassen/                Objektorientierter Kern (Fachklassen)
+    adresse.py              Adresse (Strasse, PLZ, Ort)
+    person.py               Basisklasse Person
+    nachhilfesuchender.py   Schueler mit Suchprofil und Vermittlungsgebuehr
+    lehrkraft.py            Lehrkraft mit Angebotsprofilen und Registrierungsgebuehr
+    suchprofil.py           Was der Schueler sucht (Fach, Preis, Status, ...)
+    angebotsprofil.py       Was die Lehrkraft anbietet (fachbezogen!)
+    zahlung.py              Gebuehr mit Bezahlstatus (10 EUR)
+    nutzer_verwaltung.py    Verwaltung aller Nutzer (Arbeitsspeicher + benutzer.json)
+verwaltung/
+    vermittlung.py          Zuordnungsfunktion (Matching Schueler <-> Lehrkraft)
+gui/
+    app.py                  Flask-Anwendung
+    routen/                 Bildschirme (Start, Login, Registrierung, Dashboard, ...)
+    logik/                  Verbindet Oberflaeche und Fachklassen
+    templates/              HTML-Seiten
+    static/css/             Gestaltung (style.css)
+daten/
+    benutzer.json           Gespeicherte Nutzer (Passwoerter nur als Hash)
+werkzeuge/
+    testnutzer_anlegen.py   Legt Testnutzer an (Passwort = Nachname klein)
+    zuruecksetzen.py        Setzt Zahlungs-/Suchstatus fuer Demo zurueck
+tests/                      Testdateien (PHPUnit-ähnliche Tests noch offen)
+```
 
+## Starten
 
-Nach der Anmeldung werden für beide Personen entweder passende Lehrer oder suchende Schüler verglichen und angezeigt.
-    Mit jeder Anmeldung einmal die Aktualisierung ausrufen.
-Dann kann man aus der Liste der möglichen Schüler so viele auswählen wie man will.
-Ein schüler darf hingegen nur einen Lehrer zu jedem Zeitpunkt haben.
+```
+.venv\Scripts\python.exe main.py
+```
 
-Jetzt kommt der Bezahlungsprozess:
-Es werden die schüler und lehrer nach geboten verglichen, wenn schüler mehr geben oder lehrer mehr verlangen, wir das ganze angezeigt und ein median vorgeschlagen.
+Danach im Browser: http://127.0.0.1:5000
 
-Nach der Zahlung findet dann die Verbindung statt.
-Wenn abgelehnt, wird die ergebnisliste gesperrt.
-Wenn angenommen, werden kontaktdaten freigegeben.
-Dann werden die Ergebnisse angezeigt und zugestellt.
+## Ablauf (wie in der Aufgabe gefordert)
+
+1. Registrierung (Schueler kostenlos, Lehrkraft zahlt 10 EUR Registrierungsgebuehr).
+2. Schueler startet die Zuordnungsfunktion und erfaehrt, ob Treffer gefunden wurden.
+3. Nach Zahlung der Vermittlungsgebuehr (10 EUR) wird die Ergebnisliste
+   mit Name, Fach und Kontaktaufnahme zugesellt.
+4. Nur bezahlte Lehrkraefte werden gefunden. Nach einem Jahr ohne Zahlung
+   wird die Lehrkraft automatisch deaktiviert (jaehrliche Zahlung).
+
+## Testnutzer
+
+`python werkzeuge/testnutzer_anlegen.py` legt mehrere Nutzer an.
+Passwort ist immer der Nachname, komplett kleingeschrieben:
+
+| Benutzername | Rolle     | Passwort |
+| ------------ | --------- | -------- |
+| lmueller     | Schueler  | mueller  |
+| tschmidt     | Schueler  | schmidt  |
+| jweber       | Schueler  | weber    |
+| akrueger     | Lehrkraft | krueger  |
+| mfisher      | Lehrkraft | fisher   |
+| swagner      | Lehrkraft | wagner   |
+| dbecker      | Lehrkraft | becker   |
