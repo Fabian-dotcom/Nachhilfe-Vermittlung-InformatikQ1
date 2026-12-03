@@ -1,178 +1,206 @@
 """
 Dateiname: daten_logik.py
-Logik im Hintergrund (Person A):
+Autor: Fabian Bormeister
+Version: 2.0
 
-SCREEN 0 (Preloading): users.json wird beim Programmstart komplett in
-den Arbeitsspeicher geladen (falls nicht vorhanden, wird eine leere
-Datei angelegt). Alle Operationen laufen sofort im Arbeitsspeicher und
-werden parallel in die users.json gesichert.
-
-Die Struktur eines Nutzers orientiert sich an den Fachklassen:
-Schueler/Lehrkraft  ->  id, person, benachrichtigungsart,
-                        suchprofil (Schueler) bzw. angebotsprofile (Lehrkraft)
+Logik-Schicht zwischen Oberflaeche (gui/) und Fachklassen.
+Alle Operationen laufen ueber die NutzerVerwaltung (Arbeitsspeicher
++ JSON-Sicherung) und die Vermittlung (Zuordnungsfunktion).
 """
 
-import hashlib
-import json
+import sys
 import os
 
+# Projektordner in den Suchpfad aufnehmen, damit die Fachklassen
+# gefunden werden, egal von wo das Programm gestartet wird.
+PROJEKT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if PROJEKT_ROOT not in sys.path:
+    sys.path.insert(0, PROJEKT_ROOT)
 
-DATEI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "daten", "users.json")
+from fachklassen.nutzer_verwaltung import NutzerVerwaltung
+from verwaltung.vermittlung import Vermittlung
 
-# Der Arbeitsspeicher: alle Nutzerdaten liegen hier sofort bereit
-NUTZER_IM_SPEICHER = {}
-
-
-def _hash(passwort):
-    return hashlib.sha256((passwort or "").encode("utf-8")).hexdigest()
-
-
-def _naechste_id():
-    """Vergibt eine fortlaufende ID wie '001', '002', ..."""
-    nummer = len(NUTZER_IM_SPEICHER) + 1
-    return f"{nummer:03d}"
+# Eine einzige Verwaltung fuer die ganze Anwendung (Singleton)
+verwaltung = NutzerVerwaltung()
+vermittlung = Vermittlung(verwaltung)
 
 
-def preloading():
-    """SCREEN 0: users.json pruefen/erstellen und komplett in den Arbeitsspeicher laden."""
-    global NUTZER_IM_SPEICHER
-    if not os.path.exists(DATEI):
-        os.makedirs(os.path.dirname(DATEI), exist_ok=True)
-        with open(DATEI, "w", encoding="utf-8") as datei:
-            json.dump({}, datei)
-    try:
-        with open(DATEI, "r", encoding="utf-8") as datei:
-            inhalt = datei.read().strip()
-            NUTZER_IM_SPEICHER = json.loads(inhalt) if inhalt else {}
-    except (json.JSONDecodeError, OSError):
-        NUTZER_IM_SPEICHER = {}
-    return NUTZER_IM_SPEICHER
-
-
-def _sichern():
-    """Schreibt den Arbeitsspeicher parallel in die users.json."""
-    with open(DATEI, "w", encoding="utf-8") as datei:
-        json.dump(NUTZER_IM_SPEICHER, datei, indent=4, ensure_ascii=False)
-
-
-# ------------------------------------------------------------------
-# SCREEN 1/2: Registrierung mit Rollenauswahl
-# ------------------------------------------------------------------
-
-def benutzername_frei(benutzername):
-    """Prueft im Arbeitsspeicher, ob der Name noch verfuegbar ist."""
-    return bool(benutzername) and benutzername not in NUTZER_IM_SPEICHER
-
-
-def _zahl(wert):
-    """Wandelt eine Formulareingabe in eine Zahl um (Fehler -> 0)."""
-    try:
-        return int(wert) if wert not in (None, "") else 0
-    except (TypeError, ValueError):
-        return 0
-
-
-def benutzer_registrieren(form):
+def registrieren(formular: dict) -> tuple:
     """
-    SCREEN 2B: Erstellt einen Account mit Rolle (Schueler oder Lehrkraft)
-    und den personenbezogenen Daten aus dem Registrierungsformular.
-    Rueckgabe: (erfolg, nachricht)
+    Registriert einen neuen Nutzer.
+
+    Rueckgabewert:
+        tuple: (erfolg: bool, nachricht: str)
     """
-    benutzername = (form.get("username") or "").strip()
-    passwort = form.get("password") or ""
 
-    if not benutzername or not passwort:
-        return False, "Bitte Benutzername und Passwort angeben!"
-    if benutzername in NUTZER_IM_SPEICHER:
-        return False, "Dieser Benutzername ist schon vergeben!"
-
-    rolle = form.get("rolle")  # "schueler" oder "lehrkraft"
-    if rolle not in ("schueler", "lehrkraft"):
-        return False, "Bitte waehle aus, ob du Nachhilfe suchst oder anbietest!"
-
-    # --- Personendaten (Fachklasse Person) ---
-    person = {
-        "name": (form.get("name") or "").strip(),
-        "vorname": (form.get("vorname") or "").strip(),
-        "geburtsdatum": form.get("geburtsdatum") or "",
-        "geschlecht": form.get("geschlecht") or "",
-        "adresse": {
-            "strasse": (form.get("strasse") or "").strip(),
-            "hausnummer": (form.get("hausnummer") or "").strip(),
-            "plz": (form.get("plz") or "").strip(),
-            "ort": (form.get("ort") or "").strip()
-        },
-        "telefonnummer": (form.get("telefonnummer") or "").strip(),
-        "email": (form.get("email") or "").strip()
-    }
-    if not person["name"] or not person["vorname"]:
-        return False, "Bitte Vor- und Nachname angeben!"
-
-    # --- Rollenspezifisches Profil ---
-    eintrag = {
-        "id": _naechste_id(),
-        "passwort": _hash(passwort),
-        "rolle": rolle,
-        "person": person,
-        "benachrichtigungsart": form.get("benachrichtigungsart") or "E-Mail"
-    }
-
-    if rolle == "schueler":
-        # Suchprofil (Fachklasse Suchprofil)
-        eintrag["suchprofil"] = {
-            "klassenstufe": _zahl(form.get("klassenstufe")),
-            "schultyp": form.get("schultyp") or "",
-            "schulname": (form.get("schulname") or "").strip(),
-            "faecher": [f.strip() for f in (form.get("faecher") or "").split(",") if f.strip()],
-            "preisVon": _zahl(form.get("preisVon")),
-            "preisBis": _zahl(form.get("preisBis"))
-        }
-    else:
-        # Angebotsprofil(e) (Fachklasse Angebotsprofil)
-        try:
-            klassenstufen = [int(k) for k in (form.get("klassenstufe") or "").split(",") if k.strip()]
-        except ValueError:
-            klassenstufen = []
-        eintrag["angebotsprofile"] = [{
-            "fach": (form.get("fach") or "").strip(),
-            "klassenstufe": klassenstufen,
-            "schultyp": form.get("schultyp") or "",
-            "honorarVon": _zahl(form.get("honorarVon")),
-            "honorarBis": _zahl(form.get("honorarBis"))
-        }]
-
-    NUTZER_IM_SPEICHER[benutzername] = eintrag
-    _sichern()
-    return True, "Account erstellt! Jetzt einloggen."
+    return verwaltung.registrieren(formular)
 
 
-def benutzer_anmelden(benutzername, passwort):
-    """SCREEN 2A: Vergleicht Passwort-Hash blitzschnell im Arbeitsspeicher."""
-    eintrag = NUTZER_IM_SPEICHER.get(benutzername)
-    if not eintrag:
+def anmelden(benutzername: str, passwort: str) -> bool:
+    """
+    Prueft die Anmeldedaten eines Nutzers.
+
+    Rueckgabewert:
+        bool: True, wenn Anmeldung erfolgreich
+    """
+
+    return verwaltung.anmelden(benutzername, passwort)
+
+
+def holeProfil(benutzername: str) -> dict:
+    """
+    Liefert die gespeicherten Daten eines Nutzers fuer die Anzeige.
+
+    Rueckgabewert:
+        dict: Nutzerdaten
+    """
+
+    return verwaltung.holeEintrag(benutzername)
+
+
+def holeRolle(benutzername: str) -> str:
+    """
+    Liefert die Rolle eines Nutzers ("schueler" oder "lehrkraft").
+
+    Rueckgabewert:
+        str: Rolle
+    """
+
+    return verwaltung.holeRolle(benutzername)
+
+
+def sucheStarten(benutzername: str) -> tuple:
+    """
+    Fuehrt die Zuordnungsfunktion fuer einen Nachhilfesuchenden aus
+    und speichert die Ergebnisliste. Das Ergebnis (Anzahl Treffer)
+    wird dem Nutzer mitgeteilt, die Liste selbst wird erst nach
+    Zahlungseingang freigeschaltet.
+
+    Rueckgabewert:
+        tuple: (erfolg: bool, anzahlTreffer: int, nachricht: str)
+    """
+
+    schueler = verwaltung.holeNachhilfesuchenden(benutzername)
+    if schueler is None:
+        return False, 0, "Nur Nachhilfesuchende koennen eine Suche starten."
+
+    liste = vermittlung.zuordnen(schueler)
+    verwaltung.speichereErgebnisliste(benutzername, liste)
+
+    if liste:
+        return True, len(liste), (
+            "Suche erfolgreich: " + str(len(liste))
+            + " passende Lehrkraefte gefunden. Nach Zahlung der "
+            + "Vermittlungsgebuehr wird die Liste zugesellt.")
+    return False, 0, (
+        "Leider wurde keine passende Lehrkraft gefunden. "
+        "Es entstehen keine Kosten.")
+
+
+def vermittlungBezahlen(benutzername: str) -> tuple:
+    """
+    Fuehrt die Vermittlungsgebuehr von 10 EUR durch.
+
+    Rueckgabewert:
+        tuple: (erfolg: bool, nachricht: str)
+    """
+
+    if verwaltung.vermittlungBezahlen(benutzername):
+        return True, "Zahlungseingang erkannt. Die Ergebnisliste wurde zugesellt."
+    return False, "Zahlung nicht moeglich."
+
+
+def holeErgebnisliste(benutzername: str) -> list:
+    """
+    Liefert die Ergebnisliste eines Schuelers, aber nur wenn
+    die Vermittlungsgebuehr bezahlt wurde.
+
+    Rueckgabewert:
+        list: Liste mit potenziellen Lehrkraeften (ggf. leer)
+    """
+
+    schueler = verwaltung.holeNachhilfesuchenden(benutzername)
+    if schueler is None:
+        return []
+    return schueler.holeErgebnisliste()
+
+
+def registrierungBezahlen(benutzername: str) -> tuple:
+    """
+    Fuehrt die Registrierungsgebuehr von 10 EUR fuer eine Lehrkraft durch.
+
+    Rueckgabewert:
+        tuple: (erfolg: bool, nachricht: str)
+    """
+
+    lehrkraft = verwaltung.holeLehrkraft(benutzername)
+    if lehrkraft is None:
+        return False, "Nur Lehrkraefte koennen die Registrierungsgebuehr zahlen."
+
+    if not lehrkraft.registrierungBezahltZustand():
+        if not lehrkraft.zahleRegistrierung():
+            return False, "Zahlung nicht moeglich."
+
+    verwaltung.registrierungBezahlen(benutzername)
+    return True, "Zahlungseingang erkannt. Ihre Angebote sind ab jetzt sichtbar."
+
+
+def istLehrkraftAktiv(benutzername: str) -> bool:
+    """
+    Prueft, ob eine Lehrkraft aktiv ist (Gebuehr bezahlt, kein Jahr
+    seit der letzten Zahlung vergangen).
+
+    Rueckgabewert:
+        bool: True, wenn aktiv
+    """
+
+    lehrkraft = verwaltung.holeLehrkraft(benutzername)
+    if lehrkraft is None:
         return False
-    return eintrag.get("passwort") == _hash(passwort)
+    return lehrkraft.istAktiv()
 
 
-def daten_holen(benutzername):
-    return NUTZER_IM_SPEICHER.get(benutzername, {})
+def angebotHinzufuegen(benutzername: str, formular: dict) -> tuple:
+    """
+    Fuegt einem Lehrkraft-Account ein weiteres Angebotsprofil hinzu
+    (Klassenstufe und Schultyp sind fachbezogen).
 
+    Rueckgabewert:
+        tuple: (erfolg: bool, nachricht: str)
+    """
 
-def aufgabe_hinzufuegen(benutzername, text):
-    if benutzername in NUTZER_IM_SPEICHER:
-        NUTZER_IM_SPEICHER[benutzername].setdefault("aufgaben", []).append(text)
-        _sichern()
+    eintrag = verwaltung.holeEintrag(benutzername)
+    if not eintrag or eintrag.get("rolle") != "lehrkraft":
+        return False, "Nur Lehrkraefte koennen Angebote hinzufuegen."
 
+    fach = (formular.get("fach") or "").strip()
+    if not fach:
+        return False, "Bitte ein Fach angeben."
 
-def aufgabe_loeschen(benutzername, index):
-    if benutzername in NUTZER_IM_SPEICHER:
-        aufgaben = NUTZER_IM_SPEICHER[benutzername].get("aufgaben", [])
-        if 0 <= index < len(aufgaben):
-            del aufgaben[index]
-            _sichern()
+    try:
+        honorarVon = float(formular.get("honorarVon") or 0)
+        honorarBis = float(formular.get("honorarBis") or 0)
+    except ValueError:
+        return False, "Bitte gueltige Honorare eingeben."
 
+    klassenstufen = []
+    for teil in (formular.get("klassenstufen") or "").split(","):
+        teil = teil.strip()
+        try:
+            klassenstufen.append(int(float(teil)))
+        except ValueError:
+            pass
 
-def passwort_aendern(benutzername, neues_passwort):
-    if benutzername in NUTZER_IM_SPEICHER and neues_passwort:
-        NUTZER_IM_SPEICHER[benutzername]["passwort"] = _hash(neues_passwort)
-        _sichern()
+    schultypen = [t.strip() for t
+                  in (formular.get("schultypen") or "").split(",")
+                  if t.strip()]
+
+    eintrag.setdefault("angebotsprofile", []).append({
+        "fach": fach,
+        "klassenstufen": klassenstufen,
+        "schultypen": schultypen,
+        "honorarVon": honorarVon,
+        "honorarBis": honorarBis
+    })
+    verwaltung.sichere()
+    return True, "Angebotsprofil hinzugefuegt."
