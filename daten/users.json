@@ -1576,7 +1576,13 @@
         },
         "aufgaben": [
             "Physik"
-        ]
+        ],
+        "kontoBezahlt": true,
+        "kontoZahlung": {
+            "betrag": 9.99,
+            "datum": "2026-12-07",
+            "status": "bezahlt"
+        }
     },
     "schueler02": {
         "id": "036",
@@ -2189,15 +2195,25 @@
     },
     "anfragen": [
         {
-            "id": "0002",
-            "schueler": "neuschueler",
-            "lehrkraft": "testlehrer",
+            "id": "0001",
+            "schueler": "lauf_test_schueler",
+            "lehrkraft": "lauf_test_lehrer",
             "fach": "Mathe",
-            "nachricht": "Bitte helfen",
+            "nachricht": "Hi",
             "status": "angenommen",
             "datum": "2026-12-07",
-            "lehrkraft_anzeige": "Erika Lehrer",
-            "schueler_anzeige": "Neu Test"
+            "schueler_anzeige": "Lauf Test"
+        },
+        {
+            "id": "0002",
+            "schueler": "schueler01",
+            "lehrkraft": "lehrkraft15",
+            "fach": "Spanisch",
+            "nachricht": "test",
+            "status": "angenommen",
+            "datum": "2026-12-07",
+            "schueler_anzeige": "Ole Winter",
+            "lehrkraft_anzeige": "Nina Schwarz"
         }
     ],
     "neuschueler": {
@@ -2223,8 +2239,37 @@
             "klassenstufe": 8,
             "schultyp": "",
             "schulname": "",
+            "faecher": [],
+            "preisVon": 10,
+            "preisBis": 30
+        }
+    },
+    "lauf_test_schueler": {
+        "id": "057",
+        "passwort": "30c952fab122c3f9759f02a6d95c3758b246b4fee239957b2d4fee46e26170c4",
+        "rolle": "schueler",
+        "person": {
+            "name": "Test",
+            "vorname": "Lauf",
+            "geburtsdatum": "",
+            "geschlecht": "",
+            "adresse": {
+                "strasse": "S",
+                "hausnummer": "1",
+                "plz": "1",
+                "ort": "O"
+            },
+            "telefonnummer": "",
+            "email": ""
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 8,
+            "schultyp": "Gymnasium",
+            "schulname": "",
             "faecher": [
-                "Mathe"
+                "Mathe",
+                "Physik"
             ],
             "preisVon": 10,
             "preisBis": 30
@@ -2232,6 +2277,46 @@
         "kontoBezahlt": true,
         "kontoZahlung": {
             "betrag": 9.99,
+            "datum": "2026-12-07",
+            "status": "bezahlt"
+        }
+    },
+    "lauf_test_lehrer": {
+        "id": "058",
+        "passwort": "30c952fab122c3f9759f02a6d95c3758b246b4fee239957b2d4fee46e26170c4",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Test",
+            "vorname": "Lehrer",
+            "geburtsdatum": "",
+            "geschlecht": "",
+            "adresse": {
+                "strasse": "S",
+                "hausnummer": "2",
+                "plz": "2",
+                "ort": "O"
+            },
+            "telefonnummer": "",
+            "email": ""
+        },
+        "benachrichtigungsart": "E-Mail",
+        "angebotsprofile": [
+            {
+                "fach": "Mathe",
+                "klassenstufe": [
+                    7,
+                    8
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 15,
+                "honorarBis": 25
+            }
+        ],
+        "kontaktart": 0,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "zahlung": {
+            "betrag": 25.0,
             "datum": "2026-12-07",
             "status": "bezahlt"
         }

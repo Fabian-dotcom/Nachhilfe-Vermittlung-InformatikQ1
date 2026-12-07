@@ -23,7 +23,8 @@ from gui.logik.daten_logik import (
     anfragen_der_lehrkraft,
     anfrage_bearbeiten,
     kontakt_daten_sichtbar,
-    schueler_konto_bezahlen
+    schueler_konto_bezahlen,
+    suchprofil_faecher_aktualisieren
 )
 
 # Blueprint erstellen (muss in app.py importiert und registriert werden!)
@@ -139,17 +140,35 @@ def neues_passwort():
 
 
 # --- SCREEN 5: Fächerübersicht — wie viele Lehrkräfte pro Fach ---
-@haupt_bp.route("/faecher")
+@haupt_bp.route("/faecher", methods=["GET", "POST"])
 def faecher_uebersicht():
-    """Zeigt alle Fächer und wie viele Lehrkräfte sie anbieten."""
+    """
+    Zeigt alle Fächer und wie viele Lehrkräfte sie anbieten.
+    Schüler können hier per Abhaken Fächer in ihr Suchprofil aufnehmen.
+    """
     if "aktueller_benutzer" not in session:
         return redirect("/login")
     benutzername = session["aktueller_benutzer"]
+    nutzer = daten_holen(benutzername)
+    ist_schueler = nutzer.get("rolle") == "schueler"
+
+    meldung = None
+    erfolg = None
+    if request.method == "POST" and ist_schueler:
+        ausgewaehlt = request.form.getlist("faecher")
+        erfolg, meldung = suchprofil_faecher_aktualisieren(benutzername, ausgewaehlt)
+        nutzer = daten_holen(benutzername)
+
     anzahl = faecher_mit_anzahl()
+    meine_faecher = nutzer.get("suchprofil", {}).get("faecher", []) if ist_schueler else []
     return render_template(
         "faecher.html",
         username=benutzername,
-        faecher=anzahl
+        faecher=anzahl,
+        ist_schueler=ist_schueler,
+        meine_faecher=meine_faecher,
+        meldung=meldung,
+        erfolg=erfolg
     )
 
 

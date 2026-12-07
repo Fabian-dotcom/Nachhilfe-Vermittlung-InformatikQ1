@@ -338,6 +338,30 @@ def kontakt_daten_sichtbar(schuelername, lehrkraftname):
     return _vermittlung.kontaktErlaubt(schuelername, lehrkraftname)
 
 
+def suchprofil_faecher_aktualisieren(benutzername, faecher):
+    """
+    Aktualisiert die gesuchten Fächer im Suchprofil eines Schülers.
+    Es werden nur Fächer aus der zentralen Liste akzeptiert.
+
+    Rückgabewert:
+        tuple: (erfolg: bool, nachricht: str)
+    """
+    eintrag = daten_holen(benutzername)
+    if eintrag.get("rolle") != "schueler":
+        return False, "Nur Nachhilfesuchende können Fächer auswählen!"
+    if not isinstance(faecher, list):
+        faecher = [faecher] if faecher else []
+
+    gueltig = _vermittlung.fachverwaltung.filterGueltigeFaecher(
+        [f.strip() for f in faecher if f and f.strip()]
+    )
+    eintrag.setdefault("suchprofil", {})["faecher"] = gueltig
+    _sichern()
+    if gueltig:
+        return True, f"Suchprofil aktualisiert: {', '.join(gueltig)}"
+    return True, "Suchprofil aktualisiert: keine Fächer ausgewählt"
+
+
 def schueler_konto_bezahlen(benutzername, betrag=9.99):
     """
     Schüler bezahlt die Vermittlungsgebühr und schaltet damit
