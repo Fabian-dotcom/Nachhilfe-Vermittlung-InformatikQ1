@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block container_class %}dashboard-wide{% endblock %}
+
+{% block content %}
+    <div class="dash-header">
+        <div>
+            <h2>F&auml;cher&uuml;bersicht</h2>
+            <span class="hinweis">So viele aktive Lehrkr&auml;fte bieten jedes Fach an</span>
+        </div>
+        <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck</a>
+    </div>
+
+    <div class="card">
+        <table class="tabelle">
+            <thead>
+                <tr>
+                    <th>Fach</th>
+                    <th>Lehrkr&auml;fte</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fach, anzahl in faecher.items() %}
+                <tr>
+                    <td><strong>{{ fach }}</strong></td>
+                    <td>{{ anzahl }}</td>
+                    <td>
+                        {% if anzahl > 0 %}
+                            <a class="btn btn-primary btn-klein" href="/suche">Lehrkr&auml;fte anzeigen</a>
+                        {% else %}
+                            <span class="hinweis">gerade nicht verf&uuml;gbar</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

@@ -10,12 +10,12 @@
         <p class="rollen-frage">Was möchtest du auf SORGENLOS?</p>
         <div class="rollen-karten">
             <div class="rolle-karte" data-rolle="schueler">
-                <span class="rolle-icon">&#127979;</span>
+                <span class="rolle-icon" style="font-size:1.6rem;">S</span>
                 <span class="rolle-titel">Nachhilfe suchen</span>
                 <span class="rolle-text">Ich bin Sch&uuml;ler/in und suche Hilfe</span>
             </div>
             <div class="rolle-karte" data-rolle="lehrkraft">
-                <span class="rolle-icon">&#128218;</span>
+                <span class="rolle-icon" style="font-size:1.6rem;">L</span>
                 <span class="rolle-titel">Nachhilfe anbieten</span>
                 <span class="rolle-text">Ich bin Lehrkraft und vermittle Wissen</span>
             </div>
@@ -123,8 +123,12 @@
                 <input type="text" id="schulname" name="schulname" placeholder="z.B. Muster-Gymnasium">
             </div>
             <div class="form-group">
-                <label for="faecher">F&auml;cher (mit Komma getrennt)</label>
-                <input type="text" id="faecher" name="faecher" placeholder="z.B. Mathematik, Englisch">
+                <label for="faecher">F&auml;cher (Mehrfachauswahl mit Strg)</label>
+                <select id="faecher" name="faecher" multiple size="6" required>
+                    {% for fach in faecher_liste %}
+                    <option value="{{ fach }}">{{ fach }}</option>
+                    {% endfor %}
+                </select>
             </div>
             <div class="form-zeile">
                 <div class="form-group">
@@ -143,7 +147,11 @@
             <h3 class="abschnitt-titel">Dein Angebotsprofil</h3>
             <div class="form-group">
                 <label for="fach">Hauptfach</label>
-                <input type="text" id="fach" name="fach" placeholder="z.B. Mathematik">
+                <select id="fach" name="fach" required>
+                    {% for fach in faecher_liste %}
+                    <option value="{{ fach }}">{{ fach }}</option>
+                    {% endfor %}
+                </select>
             </div>
             <div class="form-group">
                 <label for="klassenstufe">Klassenstufen (mit Komma getrennt)</label>

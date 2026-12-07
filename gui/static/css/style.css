@@ -219,3 +219,280 @@ select:focus {
 .back-link:hover {
     text-decoration: underline;
 }
+
+/* ==========================================================
+   Ergänzungen: Übersichtlichkeit, Tabellen, Status, Kacheln
+   ========================================================== */
+
+.hinweis {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.hinweis.zentriert {
+    text-align: center;
+    padding: 0.5rem;
+}
+
+/* Navigationskacheln im Dashboard */
+.nav-kacheln {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 650px) {
+    .nav-kacheln {
+        grid-template-columns: 1fr;
+    }
+}
+
+.nav-kachel {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.nav-kachel:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+}
+
+.nav-kachel strong {
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.nav-kachel span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Tabellen (Fächerliste, Anfragen) */
+.tabelle {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.tabelle th {
+    text-align: left;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.tabelle td {
+    padding: 0.6rem;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+.tabelle tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status-Badges */
+.status {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-offen {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-angenommen {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-abgelehnt {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Meldungen auf Aktionsseiten */
+.meldung {
+    padding: 0.85rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.meldung.erfolg {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.meldung.fehler {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Kleine Buttons in Tabellen/Karten */
+.btn-klein {
+    padding: 0.35rem 0.8rem !important;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+
+/* Inline-Formulare (annehmen/ablehnen nebeneinander) */
+.inline-form {
+    display: inline-block;
+    margin-right: 0.3rem;
+}
+
+/* Anfrage-Formular in der Suchergebniskarte */
+.anfrage-formular {
+    margin-top: 0.8rem;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 0.8rem;
+}
+
+.anfrage-formular textarea {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    resize: vertical;
+}
+
+/* ---------- Neue Komponenten: Navigation, Tabellen, Meldungen ---------- */
+
+.hinweis {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.zentriert {
+    text-align: center;
+    padding: 1rem;
+}
+
+.meldung {
+    padding: 0.8rem 1rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.meldung.erfolg {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.meldung.fehler {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.nav-kacheln {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.nav-kachel {
+    background: var(--card-bg);
+    border: 1px solid #e5e7eb;
+    border-radius: var(--border-radius);
+    padding: 1.2rem;
+    text-decoration: none;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.nav-kachel:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+}
+
+.nav-kachel strong {
+    color: var(--primary);
+}
+
+.nav-kachel span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.tabelle {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabelle th,
+.tabelle td {
+    text-align: left;
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.tabelle th {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.status {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-offen {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-angenommen {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-abgelehnt {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-klein {
+    padding: 0.4rem 0.8rem !important;
+    font-size: 0.85rem;
+}
+
+.inline-form {
+    display: inline-block;
+    margin-right: 0.3rem;
+}
+
+.anfrage-formular textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    resize: vertical;
+}

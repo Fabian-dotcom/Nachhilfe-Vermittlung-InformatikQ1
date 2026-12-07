@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block container_class %}dashboard-wide{% endblock %}
+
+{% block content %}
+    <div class="dash-header">
+        <div>
+            <h2>Eingegangene Anfragen</h2>
+            <span class="hinweis">Anfragen von Sch&uuml;lern an dich</span>
+        </div>
+        <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck</a>
+    </div>
+
+    <div class="card">
+        {% if anfragen %}
+            <table class="tabelle">
+                <thead>
+                    <tr>
+                        <th>Sch&uuml;ler</th>
+                        <th>Fach</th>
+                        <th>Nachricht</th>
+                        <th>Datum</th>
+                        <th>Status</th>
+                        <th>Entscheidung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in anfragen %}
+                    <tr>
+                        <td><strong>{{ a.schueler_anzeige }}</strong></td>
+                        <td>{{ a.fach }}</td>
+                        <td>{{ a.nachricht or '&ndash;' }}</td>
+                        <td>{{ a.datum }}</td>
+                        <td>
+                            {% if a.status == 'angenommen' %}
+                                <span class="status status-angenommen">angenommen</span>
+                            {% elif a.status == 'abgelehnt' %}
+                                <span class="status status-abgelehnt">abgelehnt</span>
+                            {% else %}
+                                <span class="status status-offen">offen</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if a.status == 'offen' %}
+                                <form action="/anfrage_entscheidung/{{ a.id }}/annehmen" method="POST" class="inline-form">
+                                    <button type="submit" class="btn btn-primary btn-klein">Annehmen</button>
+                                </form>
+                                <form action="/anfrage_entscheidung/{{ a.id }}/ablehnen" method="POST" class="inline-form">
+                                    <button type="submit" class="btn btn-danger btn-klein">Ablehnen</button>
+                                </form>
+                            {% else %}
+                                <span class="hinweis">bearbeitet</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="hinweis zentriert">Noch keine Anfragen eingegangen.</p>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="dash-header">
+        <div>
+            <h2>Mein Konto</h2>
+            <span class="hinweis">Pers&ouml;nliche Daten und Einstellungen</span>
+        </div>
+        <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck</a>
+    </div>
+
+    <div class="dash-grid">
+        <div class="card">
+            <h3>Meine Daten</h3>
+            <ul class="profil-liste">
+                <li><span>Name:</span><strong>{{ profil.person.vorname }} {{ profil.person.name }}</strong></li>
+                <li><span>E-Mail:</span><strong>{{ profil.person.email or '-' }}</strong></li>
+                <li><span>Telefon:</span><strong>{{ profil.person.telefonnummer or '-' }}</strong></li>
+                <li><span>Adresse:</span><strong>{{ profil.person.adresse.strasse }} {{ profil.person.adresse.hausnummer }}, {{ profil.person.adresse.plz }} {{ profil.person.adresse.ort }}</strong></li>
+                <li><span>Benachrichtigung:</span><strong>{{ profil.benachrichtigungsart }}</strong></li>
+            </ul>
+
+            {% if rolle == 'schueler' %}
+                <h3 style="margin-top: 1.2rem;">Mein Suchprofil</h3>
+                <ul class="profil-liste">
+                    <li><span>Klassenstufe:</span><strong>{{ profil.suchprofil.klassenstufe or '-' }}</strong></li>
+                    <li><span>Schultyp:</span><strong>{{ profil.suchprofil.schultyp or '-' }}</strong></li>
+                    <li><span>Schule:</span><strong>{{ profil.suchprofil.schulname or '-' }}</strong></li>
+                    <li><span>F&auml;cher:</span><strong>{{ profil.suchprofil.faecher | join(', ') or '-' }}</strong></li>
+                    <li><span>Preis:</span><strong>{{ profil.suchprofil.preisVon }} - {{ profil.suchprofil.preisBis }} &euro;/h</strong></li>
+                </ul>
+            {% else %}
+                <h3 style="margin-top: 1.2rem;">Meine Angebotsprofile</h3>
+                {% for angebot in profil.angebotsprofile %}
+                <ul class="profil-liste">
+                    <li><span>Fach:</span><strong>{{ angebot.fach or '-' }}</strong></li>
+                    <li><span>Klassenstufen:</span><strong>{{ angebot.klassenstufe | join(', ') or '-' }}</strong></li>
+                    <li><span>Schultyp:</span><strong>{{ angebot.schultyp or '-' }}</strong></li>
+                    <li><span>Honorar:</span><strong>{{ angebot.honorarVon }} - {{ angebot.honorarBis }} &euro;/h</strong></li>
+                </ul>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Passwort &auml;ndern</h3>
+            <form action="/change_password" method="POST">
+                <div class="form-group">
+                    <input type="password" name="new_password" required placeholder="Neues Passwort eingeben">
+                </div>
+                <button type="submit" class="btn btn-outline" style="padding: 0.6rem;">Passwort aktualisieren</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

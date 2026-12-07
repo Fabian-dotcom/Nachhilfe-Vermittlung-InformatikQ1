@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block container_class %}dashboard-wide{% endblock %}
+
+{% block content %}
+    <div class="dash-header">
+        <div>
+            <h2>Meine Anfragen</h2>
+            <span class="hinweis">Stand deiner Vermittlungsanfragen</span>
+        </div>
+        <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck</a>
+    </div>
+
+    {% if erfolg is defined and meldung is defined %}
+        <div class="meldung {{ 'erfolg' if erfolg else 'fehler' }}">{{ meldung }}</div>
+    {% endif %}
+
+    {% if not konto_bezahlt is defined %}
+        {% set konto_bezahlt = profil_konto_bezahlt %}
+    {% endif %}
+
+    <div class="card">
+        {% if anfragen %}
+            <table class="tabelle">
+                <thead>
+                    <tr>
+                        <th>Lehrkraft</th>
+                        <th>Fach</th>
+                        <th>Datum</th>
+                        <th>Status</th>
+                        <th>Aktion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in anfragen %}
+                    <tr>
+                        <td><strong>{{ a.lehrkraft_anzeige }}</strong></td>
+                        <td>{{ a.fach }}</td>
+                        <td>{{ a.datum }}</td>
+                        <td>
+                            {% if a.status == 'angenommen' %}
+                                <span class="status status-angenommen">angenommen</span>
+                            {% elif a.status == 'abgelehnt' %}
+                                <span class="status status-abgelehnt">abgelehnt</span>
+                            {% else %}
+                                <span class="status status-offen">offen</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if a.status == 'angenommen' %}
+                                {% if konto_bezahlt %}
+                                    <a class="btn btn-primary btn-klein" href="/kontakt/{{ a.lehrkraft }}">Kontaktdaten</a>
+                                {% else %}
+                                    <form action="/konto_bezahlen" method="POST">
+                                        <button type="submit" class="btn btn-primary btn-klein">
+                                            Kontakt freischalten (9,99 &euro;)
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            {% else %}
+                                <span class="hinweis">&ndash;</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="hinweis zentriert">Du hast noch keine Anfragen gesendet.</p>
+            <div style="text-align:center;">
+                <a href="/faecher" class="btn btn-primary btn-klein">F&auml;cher ansehen</a>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if anfragen and not konto_bezahlt %}
+        <div class="card">
+            <h3>Konto freischalten</h3>
+            <p class="hinweis">
+                Sobald eine Lehrkraft deine Anfrage angenommen hat, kannst du mit der
+                einmaligen Vermittlungsgeb&uuml;hr von <strong>9,99 &euro;</strong> die
+                Kontaktdaten freischalten. (Simulierter Bezahlvorgang.)
+            </p>
+            <form action="/konto_bezahlen" method="POST">
+                <button type="submit" class="btn btn-primary">Jetzt 9,99 &euro; bezahlen</button>
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}

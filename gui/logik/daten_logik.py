@@ -108,11 +108,19 @@ def benutzer_registrieren(form):
 
     # --- Rollenspezifisches Profil über die Fachklassen ---
     if rolle == "schueler":
+        # Fächer kommen als Mehrfachauswahl (Liste) oder kommasepariert
+        faecher_roh = form.getlist("faecher") if hasattr(form, "getlist") else [form.get("faecher") or ""]
+        if not faecher_roh or faecher_roh == [""]:
+            faecher_roh = (form.get("faecher") or "").split(",")
+        faecher = [f.strip() for f in faecher_roh if f and f.strip()]
+        # Nur gültige Fächer aus der zentralen Liste durchlassen
+        faecher = _vermittlung.fachverwaltung.filterGueltigeFaecher(faecher)
+
         suchprofil = Suchprofil(
             klassenstufe=_zahl(form.get("klassenstufe")),
             schultyp=form.get("schultyp") or "",
             schulname=(form.get("schulname") or "").strip(),
-            faecher=[f.strip() for f in (form.get("faecher") or "").split(",") if f.strip()],
+            faecher=faecher,
             preisVon=_zahl(form.get("preisVon")),
             preisBis=_zahl(form.get("preisBis"))
         )
@@ -258,3 +266,84 @@ def zahlung_abschliessen(benutzername, betrag=25.0):
     if _vermittlung.lehrkraftdienst.pruefeZahlung(benutzername):
         return False, "Die Registrierung ist schon bezahlt!"
     return _vermittlung.lehrkraftdienst.bezahleRegistrierung(benutzername, betrag)
+
+
+# ------------------------------------------------------------------
+# Fächer: zentrale Liste, damit nichts Falsches eingegeben werden kann
+# ------------------------------------------------------------------
+
+def alle_faecher():
+    """Gibt die zentrale Fachliste zurück."""
+    return _vermittlung.fachverwaltung.faecher
+
+
+def faecher_mit_anzahl():
+    """Gibt für jedes Fach zurück, wie viele aktive Lehrkräfte es anbieten."""
+    return _vermittlung.faecherMitAnzahl()
+
+
+# ------------------------------------------------------------------
+# Vermittlungsanfragen (Schüler <-> Lehrkraft)
+# ------------------------------------------------------------------
+
+def anfrage_senden(schuelername, lehrkraftname, fach, nachricht=""):
+    """
+    Schüler sendet eine Anfrage an eine Lehrkraft.
+
+    Rückgabewert:
+        tuple: (erfolg: bool, nachricht: str)
+    """
+    return _vermittlung.anfrageSenden(schuelername, lehrkraftname, fach, nachricht)
+
+
+def _anzeige_name(benutzername):
+    """Gibt den Klartextnamen eines Nutzers zurück (Vorname Nachname)."""
+    person = daten_holen(benutzername).get("person", {})
+    return f"{person.get('vorname', '')} {person.get('name', '')}".strip()
+
+
+def anfragen_des_schuelers(benutzername):
+    """Gibt alle Anfragen eines Schülers zurück (mit Anzeigenamen)."""
+    anfragen = _vermittlung.anfragen.anfragenFuerSchueler(benutzername)
+    for a in anfragen:
+        a["lehrkraft_anzeige"] = _anzeige_name(a["lehrkraft"])
+    return anfragen
+
+
+def anfragen_der_lehrkraft(benutzername, status=None):
+    """Gibt alle Anfragen einer Lehrkraft zurück (mit Anzeigenamen)."""
+    anfragen = _vermittlung.anfragen.anfragenFuerLehrkraft(benutzername, status)
+    for a in anfragen:
+        a["schueler_anzeige"] = _anzeige_name(a["schueler"])
+    return anfragen
+
+
+def anfrage_bearbeiten(lehrkraftname, anfrage_id, annehmen=True):
+    """
+    Lehrkraft nimmt eine Anfrage an oder lehnt sie ab.
+
+    Rückgabewert:
+        tuple: (erfolg: bool, nachricht: str)
+    """
+    if annehmen:
+        return _vermittlung.anfrageAnnehmen(lehrkraftname, anfrage_id)
+    return _vermittlung.anfrageAblehnen(lehrkraftname, anfrage_id)
+
+
+def kontakt_daten_sichtbar(schuelername, lehrkraftname):
+    """
+    Prüft, ob ein Schüler die Kontaktdaten einer Lehrkraft sehen darf
+    (Anfrage angenommen + Schüler hat bezahlt).
+    """
+    return _vermittlung.kontaktErlaubt(schuelername, lehrkraftname)
+
+
+def schueler_konto_bezahlen(benutzername, betrag=9.99):
+    """
+    Schüler bezahlt die Vermittlungsgebühr und schaltet damit
+    Kontaktdaten freischalten.
+
+    Rückgabewert:
+        tuple: (erfolg: bool, nachricht: str)
+    """
+    return _vermittlung.schuelerBezahltSetzen(benutzername, betrag)

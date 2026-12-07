@@ -67,7 +67,7 @@ class Datenverwaltung:
         Fügt einen Nutzer hinzu, falls der Name frei ist.
         """
 
-        if benutzername in self.nutzer:
+        if self.existiert(benutzername):
             return False
         self.nutzer[benutzername] = eintrag
         self.speichern()
@@ -76,16 +76,20 @@ class Datenverwaltung:
     def hole(self, benutzername: str) -> dict:
         """
         Gibt die Daten eines Nutzers zurück (oder ein leeres dict).
+        Interne Strukturen wie "anfragen" werden nicht als Nutzer betrachtet.
         """
 
-        return self.nutzer.get(benutzername, {})
+        eintrag = self.nutzer.get(benutzername, {})
+        if not isinstance(eintrag, dict):
+            return {}
+        return eintrag
 
     def existiert(self, benutzername: str) -> bool:
         """
         Prüft, ob ein Benutzername vergeben ist.
         """
 
-        return benutzername in self.nutzer
+        return isinstance(self.nutzer.get(benutzername), dict)
 
     def alleLehrkraefte(self) -> list:
         """
@@ -94,5 +98,5 @@ class Datenverwaltung:
 
         return [
             eintrag for eintrag in self.nutzer.values()
-            if eintrag.get("rolle") == "lehrkraft"
+            if isinstance(eintrag, dict) and eintrag.get("rolle") == "lehrkraft"
         ]

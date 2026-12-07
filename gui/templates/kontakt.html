@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="dash-header">
+        <div>
+            <h2>Kontaktdaten</h2>
+            <span class="hinweis">{{ lehrkraftname }}</span>
+        </div>
+        <a href="/meine_anfragen" class="btn btn-outline">Zur&uuml;ck zu den Anfragen</a>
+    </div>
+
+    <div class="card" style="max-width: 480px; margin: 0 auto;">
+        {% if erlaubt %}
+            <h3>{{ lehrkraft.person.vorname }} {{ lehrkraft.person.name }}</h3>
+            <ul class="profil-liste">
+                <li><span>E-Mail:</span><strong>{{ lehrkraft.person.email }}</strong></li>
+                <li><span>Telefon:</span><strong>{{ lehrkraft.person.telefonnummer }}</strong></li>
+                <li><span>Adresse:</span><strong>{{ lehrkraft.person.adresse.strasse }} {{ lehrkraft.person.adresse.hausnummer }}, {{ lehrkraft.person.adresse.plz }} {{ lehrkraft.person.adresse.ort }}</strong></li>
+            </ul>
+            <p class="hinweis">Die Lehrkraft hat deine Anfrage angenommen. Nimm jetzt Kontakt auf.</p>
+        {% else %}
+            <h3>Noch nicht freigeschaltet</h3>
+            <p class="hinweis">
+                Du siehst die Kontaktdaten erst, wenn die Lehrkraft deine Anfrage
+                angenommen hat <strong>und</strong> du die Vermittlungsgeb&uuml;hr bezahlt hast.
+            </p>
+            <a href="/meine_anfragen" class="btn btn-primary">Zu meinen Anfragen</a>
+        {% endif %}
+    </div>
+{% endblock %}

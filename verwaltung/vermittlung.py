@@ -19,10 +19,14 @@ class Vermittlung:
         from verwaltung.datenverwaltung import Datenverwaltung
         from verwaltung.suchdienst import Suchdienst
         from verwaltung.lehrkraftdienst import Lehrkraftdienst
+        from verwaltung.vermittlungsanfragen import Vermittlungsanfragen
+        from verwaltung.fachverwaltung import Fachverwaltung
 
         self.datenverwaltung = Datenverwaltung()
         self.suchdienst = Suchdienst(self.datenverwaltung)
         self.lehrkraftdienst = Lehrkraftdienst(self.datenverwaltung)
+        self.anfragen = Vermittlungsanfragen(self.datenverwaltung)
+        self.fachverwaltung = Fachverwaltung(self.datenverwaltung)
         self.laden()
 
     def laden(self) -> dict:
@@ -57,3 +61,46 @@ class Vermittlung:
         from fachklassen.suchprofil import Suchprofil
         suchprofil = Suchprofil.ausDict(suchprofil_daten)
         return self.suchdienst.findeTreffer(suchprofil)
+
+    def anfrageSenden(self, schuelername: str, lehrkraftname: str, fach: str, nachricht: str = "") -> tuple:
+        """
+        Sendet eine Vermittlungsanfrage (Schüler -> Lehrkraft).
+        """
+
+        return self.anfragen.anfrageSenden(schuelername, lehrkraftname, fach, nachricht)
+
+    def anfrageAnnehmen(self, lehrkraftname: str, anfrage_id: str) -> tuple:
+        """
+        Lehrkraft nimmt eine Anfrage an.
+        """
+
+        return self.anfragen.anfrageAnnehmen(lehrkraftname, anfrage_id)
+
+    def anfrageAblehnen(self, lehrkraftname: str, anfrage_id: str) -> tuple:
+        """
+        Lehrkraft lehnt eine Anfrage ab.
+        """
+
+        return self.anfragen.anfrageAblehnen(lehrkraftname, anfrage_id)
+
+    def kontaktErlaubt(self, schuelername: str, lehrkraftname: str) -> bool:
+        """
+        Prüft, ob Schüler und Lehrkraft in Kontakt treten dürfen
+        (Anfrage angenommen + Schüler hat bezahlt).
+        """
+
+        return self.anfragen.istKontaktErlaubt(schuelername, lehrkraftname)
+
+    def schuelerBezahltSetzen(self, schuelername: str, betrag: float = 9.99) -> tuple:
+        """
+        Schüler bezahlt die Vermittlungsgebühr (Kontaktfreischaltung).
+        """
+
+        return self.anfragen.schuelerBezahltSetzen(schuelername, betrag)
+
+    def faecherMitAnzahl(self) -> dict:
+        """
+        Gibt die Fachliste mit Anzahl der anbietenden Lehrkräfte zurück.
+        """
+
+        return self.fachverwaltung.anzahlLehrkraefteProFach()
