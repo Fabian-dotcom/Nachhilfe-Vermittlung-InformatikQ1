@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block container_class %}dashboard-wide{% endblock %}
+
+{% block content %}
+    <div class="dash-header">
+        <div>
+            <h2>Passende Lehrkr&auml;fte f&uuml;r dich</h2>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">
+                {{ anzahl }} Treffer basierend auf deinem Suchprofil
+            </span>
+        </div>
+        <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck zum Dashboard</a>
+    </div>
+
+    {% if treffer %}
+        <div class="dash-grid">
+            {% for t in treffer %}
+            <div class="card">
+                <h3>{{ t.lehrkraft }}</h3>
+                <ul class="profil-liste">
+                    <li><span>Fach:</span><strong>{{ t.profil.fach }}</strong></li>
+                    <li><span>Klassenstufen:</span><strong>{{ t.profil.klassenstufe | join(', ') }}</strong></li>
+                    <li><span>Schultyp:</span><strong>{{ t.profil.schultyp or ' egal' }}</strong></li>
+                    <li><span>Honorar:</span><strong>{{ t.profil.honorarVon }} - {{ t.profil.honorarBis }} &euro;/h</strong></li>
+                    <li><span>Kontaktart:</span><strong>
+                        {%- if t.kontaktart == 1 %} E-Mail
+                        {%- elif t.kontaktart == 2 %} Telefon
+                        {%- elif t.kontaktart == 3 %} Brief/Post
+                        {%- else %} Nicht festgelegt{% endif -%}
+                    </strong></li>
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card">
+            <p style="color: var(--text-muted); text-align: center; padding: 1rem;">
+                Leider keine Lehrkr&auml;fte gefunden, die zu deinem Suchprofil passen.
+                Passe entweder dein Suchprofil an oder schau sp&auml;ter wieder vorbei.
+            </p>
+        </div>
+    {% endif %}
+{% endblock %}

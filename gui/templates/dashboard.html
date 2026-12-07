@@ -35,6 +35,10 @@
                     </div>
                     <button type="submit" class="btn btn-primary" style="padding: 0.6rem;">Anfrage speichern</button>
                 </form>
+
+                <a href="/suche" class="btn btn-primary" style="margin-top: 0.8rem; padding: 0.6rem; display: block; text-align: center;">
+                    &#128269; Passende Lehrkr&auml;fte finden
+                </a>
             {% elif rolle == 'lehrkraft' %}
                 <h3>Mein Angebotsprofil</h3>
                 {% for angebot in profil.angebotsprofile %}
@@ -53,6 +57,10 @@
                     </div>
                     <button type="submit" class="btn btn-primary" style="padding: 0.6rem;">Angebot speichern</button>
                 </form>
+
+                <a href="/zahlung" class="btn btn-outline" style="margin-top: 0.8rem; padding: 0.6rem; display: block; text-align: center;">
+                    &#128181; Registrierung bezahlen
+                </a>
             {% endif %}
 
             <ul class="task-list">

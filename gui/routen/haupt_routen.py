@@ -12,7 +12,10 @@ from gui.logik.daten_logik import (
     daten_holen,
     aufgabe_hinzufuegen,
     aufgabe_loeschen,
-    passwort_aendern
+    passwort_aendern,
+    suche_lehrkraefte,
+    zahlung_starten,
+    zahlung_abschliessen
 )
 
 # Blueprint erstellen (muss in app.py importiert und registriert werden!)
@@ -26,6 +29,9 @@ def startseite():
     if "aktueller_benutzer" in session:
         return redirect("/dashboard")
     return render_template("index.html")
+
+
+# --- Kontext: Suche- und Zahlungslinks im Dashboard (separater Handler) ---
 
 
 # --- SCREEN 2B: Registrierungs-Screen ---
@@ -121,6 +127,40 @@ def neues_passwort():
             success="Passwort erfolgreich geändert!"
         )
     return redirect("/login")
+
+
+# --- SCREEN 5: Suche — passende Lehrkräfte für den Schüler ---
+@haupt_bp.route("/suche")
+def suche():
+    """Zeigt alle Lehrkräfte an, die zum Suchprofil des Schülers passen."""
+    if "aktueller_benutzer" not in session:
+        return redirect("/login")
+    benutzername = session["aktueller_benutzer"]
+    treffer = suche_lehrkraefte(benutzername)
+    return render_template(
+        "suche.html",
+        username=benutzername,
+        treffer=treffer,
+        anzahl=len(treffer)
+    )
+
+
+# --- SCREEN 6: Bezahlvorgang der Registrierung (Lehrkraft) ---
+@haupt_bp.route("/zahlung", methods=["GET", "POST"])
+def zahlung():
+    """Simuliert den Bezahlvorgang der Registrierungsgebühr."""
+    if "aktueller_benutzer" not in session:
+        return redirect("/login")
+    benutzername = session["aktueller_benutzer"]
+
+    if request.method == "POST":
+        erfolg, nachricht = zahlung_abschliessen(benutzername)
+        return render_template("zahlung.html", username=benutzername,
+                               erfolg=erfolg, nachricht=nachricht, bezahlt=erfolg)
+
+    bezahlt = zahlung_starten(benutzername)
+    return render_template("zahlung.html", username=benutzername,
+                           bezahlt=bezahlt)
 
 
 # --- SCREEN 4: Logout / Rückkehr ---

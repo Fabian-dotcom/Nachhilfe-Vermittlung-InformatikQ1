@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="dash-header">
+        <div>
+            <h2>Registrierung bezahlen</h2>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">
+                Als Lehrkraft zahlst du einmalig 25 &euro; Registrierungsgeb&uuml;hr
+            </span>
+        </div>
+        <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck zum Dashboard</a>
+    </div>
+
+    <div class="card" style="max-width: 480px; margin: 0 auto;">
+        {% if erfolg %}
+            <h3 style="color: var(--success, #2e7d32);">&#9989; Zahlung erfolgreich!</h3>
+            <p>{{ nachricht }}</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">
+                Dein Status ist jetzt <strong>aktiv</strong> – Schüler können dich ab jetzt finden.
+            </p>
+            <a href="/dashboard" class="btn btn-primary">Zum Dashboard</a>
+        {% elif bezahlt %}
+            <h3>&#128181; Registrierung bereits bezahlt</h3>
+            <p>Du hast die Registrierungsgeb&uuml;hr schon bezahlt.
+               Dein Profil ist aktiv und kann von Sch&uuml;lern gefunden werden.</p>
+            <a href="/dashboard" class="btn btn-primary">Zum Dashboard</a>
+        {% else %}
+            <h3>&#128181; Bezahlvorgang</h3>
+            <p>Um als Lehrkraft freigeschaltet zu werden, zahle bitte die
+               einmalige Registrierungsgeb&uuml;hr von <strong>25 &euro;</strong>.</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">
+                (Simulierter Bezahlvorgang – es wird kein echtes Geld abgebucht.)
+            </p>
+            <form action="/zahlung" method="POST">
+                <div class="form-group">
+                    <input type="text" name="kartennummer" required placeholder="Kartennummer (z.B. 4242 4242 4242 4242)">
+                </div>
+                <div class="form-group">
+                    <input type="text" name="gueltig" required placeholder="G&uuml;ltig bis (MM/JJ)">
+                </div>
+                <div class="form-group">
+                    <input type="text" name="cvc" required placeholder="CVC">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    25 &euro; jetzt bezahlen
+                </button>
+            </form>
+        {% endif %}
+    </div>
+{% endblock %}

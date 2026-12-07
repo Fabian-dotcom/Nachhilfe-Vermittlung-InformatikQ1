@@ -1,0 +1,2187 @@
+{
+    "testschueler": {
+        "id": "001",
+        "passwort": "23d47445adfb8991789b459b6ba1b974d727d310aa9d80b7c2875b9430c0ba25",
+        "rolle": "schueler",
+        "person": {
+            "name": "Muster",
+            "vorname": "Max",
+            "geburtsdatum": "2010-01-01",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Weg 1",
+                "hausnummer": "1",
+                "plz": "12345",
+                "ort": "Berlin"
+            },
+            "telefonnummer": "0123",
+            "email": "max@test.de",
+            "benachrichtigungsart": "E-Mail"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 7,
+            "schultyp": "Gymnasium",
+            "schulname": "GS Test",
+            "faecher": [
+                "Mathe",
+                "Physik"
+            ],
+            "preisVon": 10,
+            "preisBis": 25
+        }
+    },
+    "testlehrer": {
+        "id": "002",
+        "passwort": "23d47445adfb8991789b459b6ba1b974d727d310aa9d80b7c2875b9430c0ba25",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Lehrer",
+            "vorname": "Erika",
+            "geburtsdatum": "",
+            "geschlecht": "",
+            "adresse": {
+                "strasse": "Str 2",
+                "hausnummer": "2",
+                "plz": "54321",
+                "ort": "Köln"
+            },
+            "telefonnummer": "0456",
+            "email": "erika@test.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "angebotsprofile": [
+            {
+                "fach": "Mathe",
+                "klassenstufe": [
+                    5,
+                    6,
+                    7
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 15,
+                "honorarBis": 20
+            }
+        ],
+        "kontaktart": 0,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "zahlung": {
+            "betrag": 25.0,
+            "datum": "2026-12-07",
+            "status": "bezahlt"
+        }
+    },
+    "testschueler2": {
+        "id": "003",
+        "passwort": "30c952fab122c3f9759f02a6d95c3758b246b4fee239957b2d4fee46e26170c4",
+        "rolle": "schueler",
+        "person": {
+            "name": "Zwei",
+            "vorname": "Test",
+            "geburtsdatum": "",
+            "geschlecht": "",
+            "adresse": {
+                "strasse": "S",
+                "hausnummer": "1",
+                "plz": "1",
+                "ort": "O"
+            },
+            "telefonnummer": "",
+            "email": ""
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 7,
+            "schultyp": "",
+            "schulname": "",
+            "faecher": [
+                "Mathe"
+            ],
+            "preisVon": 0,
+            "preisBis": 0
+        }
+    },
+    "Jörgen": {
+        "id": "004",
+        "passwort": "a7819a303502d520f66ee70ebb9c90bd6972d1aa6cb4265c705a8a528857d984",
+        "rolle": "schueler",
+        "person": {
+            "name": "Bauer",
+            "vorname": "Jörgen",
+            "geburtsdatum": "1935-09-01",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "test",
+                "hausnummer": "test",
+                "plz": "12413",
+                "ort": "test"
+            },
+            "telefonnummer": "939895838238982",
+            "email": "jipgiughejfhb@gmail.com"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 11,
+            "schultyp": "Gymnasium",
+            "schulname": "test",
+            "faecher": [
+                "Mathematik",
+                "Englisch"
+            ],
+            "preisVon": 10,
+            "preisBis": 20
+        },
+        "aufgaben": [
+            "Quadratische Funktionen"
+        ]
+    },
+    "lehrkraft01": {
+        "id": "005",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Müller",
+            "vorname": "Anna",
+            "geburtsdatum": "1978-01-12",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Bergstraße",
+                "hausnummer": "88",
+                "plz": "87236",
+                "ort": "München"
+            },
+            "telefonnummer": "0170-3608513",
+            "email": "anna.mueller@beispiel.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Biologie",
+                "klassenstufe": [
+                    5,
+                    6,
+                    8,
+                    11
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 20,
+                "honorarBis": 30
+            },
+            {
+                "fach": "Mathe",
+                "klassenstufe": [
+                    5,
+                    12
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 12,
+                "honorarBis": 35
+            },
+            {
+                "fach": "Geografie",
+                "klassenstufe": [
+                    8,
+                    10
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 12,
+                "honorarBis": 30
+            }
+        ]
+    },
+    "lehrkraft02": {
+        "id": "006",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Schmidt",
+            "vorname": "Lukas",
+            "geburtsdatum": "1999-07-11",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Rosenallee",
+                "hausnummer": "93",
+                "plz": "26361",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0170-4226067",
+            "email": "lukas.schmidt@beispiel.de"
+        },
+        "benachrichtigungsart": "Post",
+        "kontaktart": 1,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Chemie",
+                "klassenstufe": [
+                    6,
+                    7,
+                    9,
+                    10,
+                    11
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 18,
+                "honorarBis": 35
+            }
+        ]
+    },
+    "lehrkraft03": {
+        "id": "007",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Weber",
+            "vorname": "Sophie",
+            "geburtsdatum": "1996-06-12",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Rosenallee",
+                "hausnummer": "54",
+                "plz": "93320",
+                "ort": "Dresden"
+            },
+            "telefonnummer": "0170-5479144",
+            "email": "sophie.weber@beispiel.de"
+        },
+        "benachrichtigungsart": "Post",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Latein",
+                "klassenstufe": [
+                    5,
+                    6,
+                    11,
+                    12
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 15,
+                "honorarBis": 30
+            }
+        ]
+    },
+    "lehrkraft04": {
+        "id": "008",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Fischer",
+            "vorname": "Jonas",
+            "geburtsdatum": "1984-03-14",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Lindenweg",
+                "hausnummer": "144",
+                "plz": "94259",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0170-5408072",
+            "email": "jonas.fischer@beispiel.de"
+        },
+        "benachrichtigungsart": "Post",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Chemie",
+                "klassenstufe": [
+                    6,
+                    8,
+                    12
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 15,
+                "honorarBis": 35
+            },
+            {
+                "fach": "Informatik",
+                "klassenstufe": [
+                    5,
+                    10,
+                    11
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 10,
+                "honorarBis": 28
+            },
+            {
+                "fach": "Geschichte",
+                "klassenstufe": [
+                    5,
+                    6,
+                    7,
+                    9,
+                    12
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 18,
+                "honorarBis": 30
+            }
+        ]
+    },
+    "lehrkraft05": {
+        "id": "009",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Wagner",
+            "vorname": "Laura",
+            "geburtsdatum": "1982-08-18",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Seestraße",
+                "hausnummer": "3",
+                "plz": "60432",
+                "ort": "Dresden"
+            },
+            "telefonnummer": "0170-2921859",
+            "email": "laura.wagner@beispiel.de"
+        },
+        "benachrichtigungsart": "Post",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Wirtschaft",
+                "klassenstufe": [
+                    7,
+                    8,
+                    9
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 10,
+                "honorarBis": 20
+            },
+            {
+                "fach": "Englisch",
+                "klassenstufe": [
+                    7,
+                    10,
+                    11
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 20,
+                "honorarBis": 20
+            }
+        ]
+    },
+    "lehrkraft06": {
+        "id": "010",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Becker",
+            "vorname": "Felix",
+            "geburtsdatum": "1987-09-10",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Rosenallee",
+                "hausnummer": "126",
+                "plz": "31174",
+                "ort": "Berlin"
+            },
+            "telefonnummer": "0170-2876828",
+            "email": "felix.becker@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Geschichte",
+                "klassenstufe": [
+                    5,
+                    6,
+                    8,
+                    11
+                ],
+                "schultyp": "Hauptschule",
+                "honorarVon": 20,
+                "honorarBis": 25
+            },
+            {
+                "fach": "Physik",
+                "klassenstufe": [
+                    9,
+                    11
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 12,
+                "honorarBis": 28
+            }
+        ]
+    },
+    "lehrkraft07": {
+        "id": "011",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Hoffmann",
+            "vorname": "Marie",
+            "geburtsdatum": "1974-08-18",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Rosenallee",
+                "hausnummer": "136",
+                "plz": "26483",
+                "ort": "Leipzig"
+            },
+            "telefonnummer": "0170-8099076",
+            "email": "marie.hoffmann@beispiel.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Physik",
+                "klassenstufe": [
+                    5,
+                    6,
+                    10
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 10,
+                "honorarBis": 35
+            }
+        ]
+    },
+    "lehrkraft08": {
+        "id": "012",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Schäfer",
+            "vorname": "David",
+            "geburtsdatum": "1977-05-17",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Seestraße",
+                "hausnummer": "34",
+                "plz": "77391",
+                "ort": "Dresden"
+            },
+            "telefonnummer": "0170-8930103",
+            "email": "david.schäfer@beispiel.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Französisch",
+                "klassenstufe": [
+                    5,
+                    8,
+                    9,
+                    10,
+                    11
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 12,
+                "honorarBis": 20
+            },
+            {
+                "fach": "Geografie",
+                "klassenstufe": [
+                    5,
+                    6,
+                    9,
+                    11
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 10,
+                "honorarBis": 20
+            },
+            {
+                "fach": "Deutsch",
+                "klassenstufe": [
+                    5,
+                    8
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 15,
+                "honorarBis": 20
+            }
+        ]
+    },
+    "lehrkraft09": {
+        "id": "013",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Koch",
+            "vorname": "Lea",
+            "geburtsdatum": "1976-04-18",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Lindenweg",
+                "hausnummer": "109",
+                "plz": "42591",
+                "ort": "Hamburg"
+            },
+            "telefonnummer": "0170-5673212",
+            "email": "lea.koch@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 1,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Französisch",
+                "klassenstufe": [
+                    7,
+                    11
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 18,
+                "honorarBis": 30
+            },
+            {
+                "fach": "Physik",
+                "klassenstufe": [
+                    5,
+                    6
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 15,
+                "honorarBis": 20
+            }
+        ]
+    },
+    "lehrkraft10": {
+        "id": "014",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Bauer",
+            "vorname": "Niklas",
+            "geburtsdatum": "1983-08-17",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Bergstraße",
+                "hausnummer": "16",
+                "plz": "31798",
+                "ort": "Hamburg"
+            },
+            "telefonnummer": "0170-7358113",
+            "email": "niklas.bauer@beispiel.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Musik",
+                "klassenstufe": [
+                    5,
+                    10
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 10,
+                "honorarBis": 25
+            }
+        ]
+    },
+    "lehrkraft11": {
+        "id": "015",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Richter",
+            "vorname": "Emma",
+            "geburtsdatum": "1999-09-12",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Seestraße",
+                "hausnummer": "21",
+                "plz": "75909",
+                "ort": "Leipzig"
+            },
+            "telefonnummer": "0170-4117625",
+            "email": "emma.richter@beispiel.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Musik",
+                "klassenstufe": [
+                    6,
+                    7,
+                    10,
+                    11,
+                    12
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 20,
+                "honorarBis": 35
+            },
+            {
+                "fach": "Deutsch",
+                "klassenstufe": [
+                    5,
+                    10
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 20,
+                "honorarBis": 30
+            }
+        ]
+    },
+    "lehrkraft12": {
+        "id": "016",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Klein",
+            "vorname": "Paul",
+            "geburtsdatum": "1986-06-14",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Rosenallee",
+                "hausnummer": "62",
+                "plz": "84085",
+                "ort": "München"
+            },
+            "telefonnummer": "0170-7640184",
+            "email": "paul.klein@beispiel.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Latein",
+                "klassenstufe": [
+                    5,
+                    6,
+                    9,
+                    11,
+                    12
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 18,
+                "honorarBis": 35
+            }
+        ]
+    },
+    "lehrkraft13": {
+        "id": "017",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Wolf",
+            "vorname": "Hannah",
+            "geburtsdatum": "1973-03-14",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Hauptstraße",
+                "hausnummer": "142",
+                "plz": "96951",
+                "ort": "Hamburg"
+            },
+            "telefonnummer": "0170-5569244",
+            "email": "hannah.wolf@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Informatik",
+                "klassenstufe": [
+                    5,
+                    8
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 10,
+                "honorarBis": 35
+            },
+            {
+                "fach": "Latein",
+                "klassenstufe": [
+                    6,
+                    7,
+                    9
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 12,
+                "honorarBis": 28
+            },
+            {
+                "fach": "Englisch",
+                "klassenstufe": [
+                    7,
+                    8,
+                    9,
+                    12
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 20,
+                "honorarBis": 28
+            }
+        ]
+    },
+    "lehrkraft14": {
+        "id": "018",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Neumann",
+            "vorname": "Tim",
+            "geburtsdatum": "1983-05-10",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Rosenallee",
+                "hausnummer": "34",
+                "plz": "93136",
+                "ort": "Dresden"
+            },
+            "telefonnummer": "0170-5394880",
+            "email": "tim.neumann@beispiel.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Geschichte",
+                "klassenstufe": [
+                    8,
+                    9,
+                    12
+                ],
+                "schultyp": "Hauptschule",
+                "honorarVon": 10,
+                "honorarBis": 20
+            }
+        ]
+    },
+    "lehrkraft15": {
+        "id": "019",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Schwarz",
+            "vorname": "Nina",
+            "geburtsdatum": "1976-04-11",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Seestraße",
+                "hausnummer": "105",
+                "plz": "56898",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0170-3592974",
+            "email": "nina.schwarz@beispiel.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "kontaktart": 1,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Kunst",
+                "klassenstufe": [
+                    5,
+                    6
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 20,
+                "honorarBis": 20
+            },
+            {
+                "fach": "Spanisch",
+                "klassenstufe": [
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "schultyp": "Hauptschule",
+                "honorarVon": 15,
+                "honorarBis": 20
+            }
+        ]
+    },
+    "lehrkraft16": {
+        "id": "020",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Zimmermann",
+            "vorname": "Max",
+            "geburtsdatum": "1975-02-16",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Bergstraße",
+                "hausnummer": "57",
+                "plz": "44970",
+                "ort": "Hamburg"
+            },
+            "telefonnummer": "0170-8722606",
+            "email": "max.zimmermann@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Kunst",
+                "klassenstufe": [
+                    7,
+                    10
+                ],
+                "schultyp": "Hauptschule",
+                "honorarVon": 18,
+                "honorarBis": 25
+            }
+        ]
+    },
+    "lehrkraft17": {
+        "id": "021",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Braun",
+            "vorname": "Julia",
+            "geburtsdatum": "1981-09-16",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Seestraße",
+                "hausnummer": "85",
+                "plz": "46585",
+                "ort": "Berlin"
+            },
+            "telefonnummer": "0170-2935113",
+            "email": "julia.braun@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 1,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Latein",
+                "klassenstufe": [
+                    8,
+                    12
+                ],
+                "schultyp": "Hauptschule",
+                "honorarVon": 15,
+                "honorarBis": 20
+            }
+        ]
+    },
+    "lehrkraft18": {
+        "id": "022",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Krüger",
+            "vorname": "Leon",
+            "geburtsdatum": "1979-07-15",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Rosenallee",
+                "hausnummer": "142",
+                "plz": "76469",
+                "ort": "Hamburg"
+            },
+            "telefonnummer": "0170-4218542",
+            "email": "leon.krueger@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Spanisch",
+                "klassenstufe": [
+                    5,
+                    7,
+                    8,
+                    10,
+                    12
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 20,
+                "honorarBis": 25
+            },
+            {
+                "fach": "Mathe",
+                "klassenstufe": [
+                    5,
+                    8,
+                    10,
+                    12
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 15,
+                "honorarBis": 30
+            },
+            {
+                "fach": "Physik",
+                "klassenstufe": [
+                    9,
+                    10
+                ],
+                "schultyp": "Hauptschule",
+                "honorarVon": 10,
+                "honorarBis": 28
+            }
+        ]
+    },
+    "lehrkraft19": {
+        "id": "023",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Hofmann",
+            "vorname": "Sarah",
+            "geburtsdatum": "1986-06-11",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Rosenallee",
+                "hausnummer": "58",
+                "plz": "47196",
+                "ort": "Leipzig"
+            },
+            "telefonnummer": "0170-4340845",
+            "email": "sarah.hofmann@beispiel.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "kontaktart": 1,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Englisch",
+                "klassenstufe": [
+                    5,
+                    7,
+                    9,
+                    11
+                ],
+                "schultyp": "Hauptschule",
+                "honorarVon": 12,
+                "honorarBis": 30
+            },
+            {
+                "fach": "Informatik",
+                "klassenstufe": [
+                    6,
+                    8,
+                    11,
+                    12
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 12,
+                "honorarBis": 20
+            }
+        ]
+    },
+    "lehrkraft20": {
+        "id": "024",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Lange",
+            "vorname": "Tom",
+            "geburtsdatum": "1974-01-11",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Lindenweg",
+                "hausnummer": "46",
+                "plz": "41979",
+                "ort": "Leipzig"
+            },
+            "telefonnummer": "0170-9689889",
+            "email": "tom.lange@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 1,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Latein",
+                "klassenstufe": [
+                    6,
+                    8,
+                    9,
+                    11,
+                    12
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 18,
+                "honorarBis": 30
+            }
+        ]
+    },
+    "lehrkraft21": {
+        "id": "025",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Werner",
+            "vorname": "Lisa",
+            "geburtsdatum": "1990-04-14",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Hauptstraße",
+                "hausnummer": "74",
+                "plz": "73517",
+                "ort": "Hamburg"
+            },
+            "telefonnummer": "0170-5558623",
+            "email": "lisa.werner@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Latein",
+                "klassenstufe": [
+                    6,
+                    12
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 20,
+                "honorarBis": 35
+            },
+            {
+                "fach": "Musik",
+                "klassenstufe": [
+                    9,
+                    10,
+                    11,
+                    12
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 20,
+                "honorarBis": 30
+            },
+            {
+                "fach": "Kunst",
+                "klassenstufe": [
+                    7,
+                    8,
+                    12
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 15,
+                "honorarBis": 35
+            }
+        ]
+    },
+    "lehrkraft22": {
+        "id": "026",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Krause",
+            "vorname": "Ben",
+            "geburtsdatum": "1997-07-18",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Seestraße",
+                "hausnummer": "57",
+                "plz": "61116",
+                "ort": "Köln"
+            },
+            "telefonnummer": "0170-4681284",
+            "email": "ben.krause@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Chemie",
+                "klassenstufe": [
+                    6,
+                    10,
+                    11
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 10,
+                "honorarBis": 30
+            },
+            {
+                "fach": "Sport",
+                "klassenstufe": [
+                    5,
+                    8,
+                    9,
+                    10,
+                    12
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 18,
+                "honorarBis": 30
+            },
+            {
+                "fach": "Musik",
+                "klassenstufe": [
+                    8,
+                    11
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 15,
+                "honorarBis": 28
+            }
+        ]
+    },
+    "lehrkraft23": {
+        "id": "027",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Lehmann",
+            "vorname": "Clara",
+            "geburtsdatum": "1997-08-12",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Rosenallee",
+                "hausnummer": "98",
+                "plz": "27786",
+                "ort": "München"
+            },
+            "telefonnummer": "0170-4551070",
+            "email": "clara.lehmann@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Mathe",
+                "klassenstufe": [
+                    6,
+                    8,
+                    10,
+                    11
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 20,
+                "honorarBis": 35
+            },
+            {
+                "fach": "Französisch",
+                "klassenstufe": [
+                    9,
+                    11
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 10,
+                "honorarBis": 30
+            }
+        ]
+    },
+    "lehrkraft24": {
+        "id": "028",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Köhler",
+            "vorname": "Jan",
+            "geburtsdatum": "1989-03-13",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Bergstraße",
+                "hausnummer": "30",
+                "plz": "12671",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0170-4656838",
+            "email": "jan.köhler@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Wirtschaft",
+                "klassenstufe": [
+                    5,
+                    8,
+                    9,
+                    10,
+                    11
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 15,
+                "honorarBis": 25
+            },
+            {
+                "fach": "Deutsch",
+                "klassenstufe": [
+                    5,
+                    11
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 12,
+                "honorarBis": 25
+            }
+        ]
+    },
+    "lehrkraft25": {
+        "id": "029",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Weiß",
+            "vorname": "Mia",
+            "geburtsdatum": "1992-05-11",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Hauptstraße",
+                "hausnummer": "89",
+                "plz": "23356",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0170-8186990",
+            "email": "mia.weiß@beispiel.de"
+        },
+        "benachrichtigungsart": "Post",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Geografie",
+                "klassenstufe": [
+                    7,
+                    12
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 20,
+                "honorarBis": 20
+            },
+            {
+                "fach": "Chemie",
+                "klassenstufe": [
+                    6,
+                    8,
+                    10,
+                    11
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 20,
+                "honorarBis": 25
+            }
+        ]
+    },
+    "lehrkraft26": {
+        "id": "030",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Peters",
+            "vorname": "Erik",
+            "geburtsdatum": "1990-08-12",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Lindenweg",
+                "hausnummer": "134",
+                "plz": "57472",
+                "ort": "Dresden"
+            },
+            "telefonnummer": "0170-5531230",
+            "email": "erik.peters@beispiel.de"
+        },
+        "benachrichtigungsart": "Post",
+        "kontaktart": 3,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Geschichte",
+                "klassenstufe": [
+                    11,
+                    12
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 10,
+                "honorarBis": 30
+            }
+        ]
+    },
+    "lehrkraft27": {
+        "id": "031",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Sommer",
+            "vorname": "Lena",
+            "geburtsdatum": "1995-05-15",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Seestraße",
+                "hausnummer": "71",
+                "plz": "56507",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0170-1170307",
+            "email": "lena.sommer@beispiel.de"
+        },
+        "benachrichtigungsart": "Post",
+        "kontaktart": 1,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Musik",
+                "klassenstufe": [
+                    5,
+                    6,
+                    10,
+                    11
+                ],
+                "schultyp": "Hauptschule",
+                "honorarVon": 18,
+                "honorarBis": 25
+            },
+            {
+                "fach": "Französisch",
+                "klassenstufe": [
+                    5,
+                    7,
+                    8,
+                    11,
+                    12
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 18,
+                "honorarBis": 25
+            }
+        ]
+    },
+    "lehrkraft28": {
+        "id": "032",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Walter",
+            "vorname": "Noah",
+            "geburtsdatum": "1977-07-13",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Seestraße",
+                "hausnummer": "95",
+                "plz": "48566",
+                "ort": "Köln"
+            },
+            "telefonnummer": "0170-9907391",
+            "email": "noah.walter@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Latein",
+                "klassenstufe": [
+                    6,
+                    8,
+                    9,
+                    11,
+                    12
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 10,
+                "honorarBis": 20
+            }
+        ]
+    },
+    "lehrkraft29": {
+        "id": "033",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Stein",
+            "vorname": "Anna",
+            "geburtsdatum": "1970-09-12",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Hauptstraße",
+                "hausnummer": "14",
+                "plz": "49618",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0170-5901239",
+            "email": "anna.stein@beispiel.de"
+        },
+        "benachrichtigungsart": "Post",
+        "kontaktart": 1,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Geschichte",
+                "klassenstufe": [
+                    5,
+                    6,
+                    7,
+                    9,
+                    11
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 15,
+                "honorarBis": 20
+            },
+            {
+                "fach": "Englisch",
+                "klassenstufe": [
+                    6,
+                    8,
+                    10
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 15,
+                "honorarBis": 35
+            },
+            {
+                "fach": "Geografie",
+                "klassenstufe": [
+                    6,
+                    7,
+                    11,
+                    12
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 15,
+                "honorarBis": 25
+            }
+        ]
+    },
+    "lehrkraft30": {
+        "id": "034",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "Berger",
+            "vorname": "Luca",
+            "geburtsdatum": "1977-02-18",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Seestraße",
+                "hausnummer": "58",
+                "plz": "21164",
+                "ort": "Leipzig"
+            },
+            "telefonnummer": "0170-9767312",
+            "email": "luca.berger@beispiel.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "kontaktart": 2,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "angebotsprofile": [
+            {
+                "fach": "Sport",
+                "klassenstufe": [
+                    8,
+                    9
+                ],
+                "schultyp": "Gesamtschule",
+                "honorarVon": 18,
+                "honorarBis": 28
+            },
+            {
+                "fach": "Physik",
+                "klassenstufe": [
+                    5,
+                    7,
+                    8
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 10,
+                "honorarBis": 30
+            },
+            {
+                "fach": "Kunst",
+                "klassenstufe": [
+                    5,
+                    6,
+                    9,
+                    10,
+                    12
+                ],
+                "schultyp": "Realschule",
+                "honorarVon": 20,
+                "honorarBis": 28
+            }
+        ]
+    },
+    "schueler01": {
+        "id": "035",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Winter",
+            "vorname": "Ole",
+            "geburtsdatum": "209-07-14",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Am Sportplatz",
+                "hausnummer": "8",
+                "plz": "68028",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0176-2664863",
+            "email": "ole.winter@schueler.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 8,
+            "schultyp": "Hauptschule",
+            "schulname": "Gymnasium am Rhein",
+            "faecher": [
+                "Englisch",
+                "Spanisch"
+            ],
+            "preisVon": 8,
+            "preisBis": 25
+        }
+    },
+    "schueler02": {
+        "id": "036",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Fuchs",
+            "vorname": "Alina",
+            "geburtsdatum": "2011-08-17",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Ahornweg",
+                "hausnummer": "30",
+                "plz": "10350",
+                "ort": "München"
+            },
+            "telefonnummer": "0176-5743227",
+            "email": "alina.fuchs@schueler.de"
+        },
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 12,
+            "schultyp": "Gymnasium",
+            "schulname": "Realschule am See",
+            "faecher": [
+                "Kunst",
+                "Physik"
+            ],
+            "preisVon": 10,
+            "preisBis": 25
+        }
+    },
+    "schueler03": {
+        "id": "037",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Brandt",
+            "vorname": "Jonte",
+            "geburtsdatum": "207-02-10",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Wiesengasse",
+                "hausnummer": "77",
+                "plz": "44816",
+                "ort": "Dresden"
+            },
+            "telefonnummer": "0176-5842082",
+            "email": "jonte.brandt@schueler.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 6,
+            "schultyp": "Gesamtschule",
+            "schulname": "Hauptschule am Markt",
+            "faecher": [
+                "Sport",
+                "Latein",
+                "Physik"
+            ],
+            "preisVon": 8,
+            "preisBis": 35
+        }
+    },
+    "schueler04": {
+        "id": "038",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Sand",
+            "vorname": "Lea",
+            "geburtsdatum": "209-01-11",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Am Sportplatz",
+                "hausnummer": "76",
+                "plz": "52247",
+                "ort": "Berlin"
+            },
+            "telefonnummer": "0176-5521644",
+            "email": "lea.sand@schueler.de"
+        },
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 5,
+            "schultyp": "Realschule",
+            "schulname": "Gesamtschule am Berg",
+            "faecher": [
+                "Spanisch",
+                "Chemie",
+                "Informatik",
+                "Französisch"
+            ],
+            "preisVon": 15,
+            "preisBis": 20
+        }
+    },
+    "schueler05": {
+        "id": "039",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Vogel",
+            "vorname": "Mateo",
+            "geburtsdatum": "2010-07-15",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Ahornweg",
+                "hausnummer": "21",
+                "plz": "71605",
+                "ort": "München"
+            },
+            "telefonnummer": "0176-7906258",
+            "email": "mateo.vogel@schueler.de"
+        },
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 12,
+            "schultyp": "Hauptschule",
+            "schulname": "Gesamtschule am Berg",
+            "faecher": [
+                "Musik"
+            ],
+            "preisVon": 8,
+            "preisBis": 30
+        }
+    },
+    "schueler06": {
+        "id": "040",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Hoppe",
+            "vorname": "Romy",
+            "geburtsdatum": "2010-02-16",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Ahornweg",
+                "hausnummer": "85",
+                "plz": "43082",
+                "ort": "Leipzig"
+            },
+            "telefonnummer": "0176-8750676",
+            "email": "romy.hoppe@schueler.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 5,
+            "schultyp": "Realschule",
+            "schulname": "Hauptschule am Berg",
+            "faecher": [
+                "Musik",
+                "Wirtschaft",
+                "Mathe",
+                "Biologie"
+            ],
+            "preisVon": 12,
+            "preisBis": 25
+        }
+    },
+    "schueler07": {
+        "id": "041",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Jahn",
+            "vorname": "Elis",
+            "geburtsdatum": "2012-08-11",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Am Sportplatz",
+                "hausnummer": "31",
+                "plz": "47752",
+                "ort": "Dresden"
+            },
+            "telefonnummer": "0176-3657144",
+            "email": "elis.jahn@schueler.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 5,
+            "schultyp": "Gesamtschule",
+            "schulname": "Gymnasium am Rhein",
+            "faecher": [
+                "Musik"
+            ],
+            "preisVon": 8,
+            "preisBis": 25
+        }
+    },
+    "schueler08": {
+        "id": "042",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Böhm",
+            "vorname": "Aaron",
+            "geburtsdatum": "209-09-14",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Mühlenpfad",
+                "hausnummer": "61",
+                "plz": "75323",
+                "ort": "Hamburg"
+            },
+            "telefonnummer": "0176-8663605",
+            "email": "aaron.böhm@schueler.de"
+        },
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 7,
+            "schultyp": "Gesamtschule",
+            "schulname": "Realschule am Berg",
+            "faecher": [
+                "Chemie",
+                "Deutsch"
+            ],
+            "preisVon": 15,
+            "preisBis": 30
+        }
+    },
+    "schueler09": {
+        "id": "043",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Seidel",
+            "vorname": "Ida",
+            "geburtsdatum": "209-01-14",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Wiesengasse",
+                "hausnummer": "76",
+                "plz": "76550",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0176-9214801",
+            "email": "ida.seidel@schueler.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 12,
+            "schultyp": "Gesamtschule",
+            "schulname": "Hauptschule am See",
+            "faecher": [
+                "Musik",
+                "Sport",
+                "Englisch",
+                "Biologie"
+            ],
+            "preisVon": 10,
+            "preisBis": 35
+        }
+    },
+    "schueler10": {
+        "id": "044",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Wilms",
+            "vorname": "Janosch",
+            "geburtsdatum": "2011-01-15",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Mühlenpfad",
+                "hausnummer": "91",
+                "plz": "40613",
+                "ort": "Leipzig"
+            },
+            "telefonnummer": "0176-7395997",
+            "email": "janosch.wilms@schueler.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 7,
+            "schultyp": "Gesamtschule",
+            "schulname": "Gymnasium am Rhein",
+            "faecher": [
+                "Biologie",
+                "Kunst",
+                "Musik"
+            ],
+            "preisVon": 15,
+            "preisBis": 20
+        }
+    },
+    "schueler11": {
+        "id": "045",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Kunz",
+            "vorname": "Freya",
+            "geburtsdatum": "2012-01-12",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Eichenstraße",
+                "hausnummer": "10",
+                "plz": "78937",
+                "ort": "Köln"
+            },
+            "telefonnummer": "0176-5446344",
+            "email": "freya.kunz@schueler.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 11,
+            "schultyp": "Gymnasium",
+            "schulname": "Hauptschule am Berg",
+            "faecher": [
+                "Geschichte",
+                "Sport",
+                "Geografie",
+                "Wirtschaft"
+            ],
+            "preisVon": 15,
+            "preisBis": 20
+        }
+    },
+    "schueler12": {
+        "id": "046",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Adler",
+            "vorname": "Mio",
+            "geburtsdatum": "206-04-14",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Ahornweg",
+                "hausnummer": "56",
+                "plz": "90931",
+                "ort": "Berlin"
+            },
+            "telefonnummer": "0176-2686231",
+            "email": "mio.adler@schueler.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 7,
+            "schultyp": "Hauptschule",
+            "schulname": "Gymnasium am Park",
+            "faecher": [
+                "Physik",
+                "Deutsch",
+                "Englisch"
+            ],
+            "preisVon": 12,
+            "preisBis": 35
+        }
+    },
+    "schueler13": {
+        "id": "047",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Barth",
+            "vorname": "Till",
+            "geburtsdatum": "208-09-16",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Eichenstraße",
+                "hausnummer": "22",
+                "plz": "29080",
+                "ort": "Hamburg"
+            },
+            "telefonnummer": "0176-2324869",
+            "email": "till.barth@schueler.de"
+        },
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 11,
+            "schultyp": "Realschule",
+            "schulname": "Gesamtschule am Berg",
+            "faecher": [
+                "Latein",
+                "Sport"
+            ],
+            "preisVon": 12,
+            "preisBis": 35
+        }
+    },
+    "schueler14": {
+        "id": "048",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Ernst",
+            "vorname": "Jojo",
+            "geburtsdatum": "205-08-14",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Am Sportplatz",
+                "hausnummer": "21",
+                "plz": "43466",
+                "ort": "Berlin"
+            },
+            "telefonnummer": "0176-8410995",
+            "email": "jojo.ernst@schueler.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 9,
+            "schultyp": "Gesamtschule",
+            "schulname": "Hauptschule am Markt",
+            "faecher": [
+                "Französisch",
+                "Sport",
+                "Kunst"
+            ],
+            "preisVon": 15,
+            "preisBis": 20
+        }
+    },
+    "schueler15": {
+        "id": "049",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Haag",
+            "vorname": "Runa",
+            "geburtsdatum": "2011-06-14",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Wiesengasse",
+                "hausnummer": "3",
+                "plz": "41091",
+                "ort": "Leipzig"
+            },
+            "telefonnummer": "0176-7640518",
+            "email": "runa.haag@schueler.de"
+        },
+        "benachrichtigungsart": "Telefon",
+        "suchprofil": {
+            "klassenstufe": 5,
+            "schultyp": "Gymnasium",
+            "schulname": "Gesamtschule am See",
+            "faecher": [
+                "Geografie",
+                "Biologie"
+            ],
+            "preisVon": 10,
+            "preisBis": 30
+        }
+    },
+    "schueler16": {
+        "id": "050",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Kraft",
+            "vorname": "Pablo",
+            "geburtsdatum": "207-02-10",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "Mühlenpfad",
+                "hausnummer": "5",
+                "plz": "98835",
+                "ort": "Stuttgart"
+            },
+            "telefonnummer": "0176-7121355",
+            "email": "pablo.kraft@schueler.de"
+        },
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 7,
+            "schultyp": "Gymnasium",
+            "schulname": "Hauptschule am See",
+            "faecher": [
+                "Englisch",
+                "Biologie",
+                "Chemie",
+                "Wirtschaft"
+            ],
+            "preisVon": 12,
+            "preisBis": 30
+        }
+    },
+    "schueler17": {
+        "id": "051",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Moser",
+            "vorname": "Nele",
+            "geburtsdatum": "209-08-14",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Wiesengasse",
+                "hausnummer": "15",
+                "plz": "31567",
+                "ort": "Köln"
+            },
+            "telefonnummer": "0176-2263313",
+            "email": "nele.moser@schueler.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 8,
+            "schultyp": "Gesamtschule",
+            "schulname": "Hauptschule am Park",
+            "faecher": [
+                "Mathe",
+                "Deutsch",
+                "Spanisch",
+                "Physik"
+            ],
+            "preisVon": 15,
+            "preisBis": 30
+        }
+    },
+    "schueler18": {
+        "id": "052",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Otte",
+            "vorname": "Lio",
+            "geburtsdatum": "209-07-15",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Eichenstraße",
+                "hausnummer": "61",
+                "plz": "98188",
+                "ort": "Berlin"
+            },
+            "telefonnummer": "0176-6503032",
+            "email": "lio.otte@schueler.de"
+        },
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 8,
+            "schultyp": "Gymnasium",
+            "schulname": "Gesamtschule am See",
+            "faecher": [
+                "Biologie",
+                "Chemie",
+                "Mathe",
+                "Kunst"
+            ],
+            "preisVon": 12,
+            "preisBis": 35
+        }
+    },
+    "schueler19": {
+        "id": "053",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Reuter",
+            "vorname": "Mira",
+            "geburtsdatum": "206-04-18",
+            "geschlecht": "w",
+            "adresse": {
+                "strasse": "Mühlenpfad",
+                "hausnummer": "59",
+                "plz": "25220",
+                "ort": "München"
+            },
+            "telefonnummer": "0176-8031780",
+            "email": "mira.reuter@schueler.de"
+        },
+        "benachrichtigungsart": "Post",
+        "suchprofil": {
+            "klassenstufe": 7,
+            "schultyp": "Gesamtschule",
+            "schulname": "Gymnasium am Markt",
+            "faecher": [
+                "Spanisch",
+                "Mathe",
+                "Geografie",
+                "Englisch"
+            ],
+            "preisVon": 10,
+            "preisBis": 35
+        }
+    },
+    "schueler20": {
+        "id": "054",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Sturm",
+            "vorname": "Joel",
+            "geburtsdatum": "208-06-11",
+            "geschlecht": "d",
+            "adresse": {
+                "strasse": "Wiesengasse",
+                "hausnummer": "70",
+                "plz": "68287",
+                "ort": "Dresden"
+            },
+            "telefonnummer": "0176-7017548",
+            "email": "joel.sturm@schueler.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 11,
+            "schultyp": "Hauptschule",
+            "schulname": "Realschule am Park",
+            "faecher": [
+                "Chemie",
+                "Geschichte",
+                "Biologie",
+                "Musik"
+            ],
+            "preisVon": 8,
+            "preisBis": 20
+        }
+    }
+}
