@@ -160,6 +160,8 @@ classDiagram
     class HauptRouten {
         <<gui/routen/haupt_routen.py>>
         +startseite() HttpResponse
+        +suche() HttpResponse
+        +zahlung() HttpResponse
         +registrieren() HttpResponse
         +anmelden() HttpResponse
         +dashboard() HttpResponse
@@ -172,6 +174,9 @@ classDiagram
     class DatenLogik {
         <<gui/logik/daten_logik.py, Modul>>
         +preloading()
+        +suche_lehrkraefte(benutzername : str) list
+        +zahlung_starten(benutzername : str) bool
+        +zahlung_abschliessen(benutzername : str, betrag : float) tuple
         -_sichern()
         -_hash(passwort : str) str
         -_naechste_id() str
@@ -214,6 +219,13 @@ classDiagram
     Lehrkraftdienst ..> Zahlung : prüft
     Datenverwaltung ..> Person : speichert (dict)
 
+    class FakeAccounts {
+        <<daten/fake_accounts.py, Skript>>
+        +erstelle_fake_accounts()
+    }
+
+    FakeAccounts ..> Datenverwaltung : füllt users.json
+
     FlaskApp "1" o-- "1" HauptRouten : registriert
     HauptRouten ..> DatenLogik : ruft auf
     DatenLogik ..> Vermittlung : nutzt
@@ -253,6 +265,8 @@ classDiagram
 | Daten | `daten/users.json` | Persistenz, Struktur unverändert |
 
 ## Noch offene Punkte
+
+- `suche.html`/`zahlung.html` zeigen Ergebnisse; Zahlungsformular ist simuliert (kein echtes Payment).
 
 - `tests/*.py` – alle leer, Tests könnten die neuen Fachklassen und den Suchdienst abdecken.
 - `daten/lehrkraft_laden.py` – arbeitet noch direkt auf JSON, könnte künftig `Datenverwaltung.alleLehrkraefte()` nutzen.
