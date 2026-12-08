@@ -362,6 +362,72 @@ def suchprofil_faecher_aktualisieren(benutzername, faecher):
     return True, "Suchprofil aktualisiert: keine Fächer ausgewählt"
 
 
+def profil_aktualisieren(benutzername, form):
+    """
+    Aktualisiert die persönlichen Daten (und rollenspezifisch das Such- bzw.
+    Angebotsprofil) eines angemeldeten Nutzers.
+
+    Rueckgabewert:
+        tuple: (erfolg: bool, nachricht: str)
+    """
+    eintrag = daten_holen(benutzername)
+    if not eintrag:
+        return False, "Kein Nutzer gefunden!"
+
+    person = eintrag.get("person", {})
+    adresse = person.get("adresse", {})
+
+    # --- Personenbezogene Daten ---
+    person["name"] = (form.get("name") or person.get("name", "")).strip()
+    person["vorname"] = (form.get("vorname") or person.get("vorname", "")).strip()
+    person["geburtsdatum"] = form.get("geburtsdatum") or person.get("geburtsdatum", "")
+    person["geschlecht"] = form.get("geschlecht") or person.get("geschlecht", "")
+    person["telefonnummer"] = (form.get("telefonnummer") or "").strip()
+    person["email"] = (form.get("email") or "").strip()
+
+    adresse["strasse"] = (form.get("strasse") or "").strip()
+    adresse["hausnummer"] = (form.get("hausnummer") or "").strip()
+    adresse["plz"] = (form.get("plz") or "").strip()
+    adresse["ort"] = (form.get("ort") or "").strip()
+
+    if form.get("benachrichtigungsart"):
+        eintrag["benachrichtigungsart"] = form.get("benachrichtigungsart")
+
+    # --- Rollenspezifisch: Suchprofil bzw. Angebotsprofil ---
+    if eintrag.get("rolle") == "schueler":
+        suchprofil = eintrag.setdefault("suchprofil", {})
+        suchprofil["klassenstufe"] = _zahl(form.get("klassenstufe"))
+        suchprofil["schultyp"] = form.get("schultyp") or ""
+        suchprofil["schulname"] = (form.get("schulname") or "").strip()
+        suchprofil["preisVon"] = _zahl(form.get("preisVon"))
+        suchprofil["preisBis"] = _zahl(form.get("preisBis"))
+
+        faecher_roh = form.getlist("faecher") if hasattr(form, "getlist") else [form.get("faecher") or ""]
+        faecher = [f.strip() for f in faecher_roh if f and f.strip()]
+        suchprofil["faecher"] = _vermittlung.fachverwaltung.filterGueltigeFaecher(faecher)
+    elif eintrag.get("rolle") == "lehrkraft":
+        # Alle Angebotsprofile aus dem Formular uebernehmen
+        profile = []
+        index = 0
+        while form.get(f"fach_{index}"):
+            try:
+                klassenstufen = [int(k) for k in (form.get(f"klassenstufe_{index}") or "").split(",") if k.strip()]
+            except ValueError:
+                klassenstufen = []
+            profile.append({
+                "fach": form.get(f"fach_{index}").strip(),
+                "klassenstufe": klassenstufen,
+                "schultyp": form.get(f"schultyp_{index}") or "",
+                "honorarVon": _zahl(form.get(f"honorarVon_{index}")),
+                "honorarBis": _zahl(form.get(f"honorarBis_{index}"))
+            })
+            index += 1
+        eintrag["angebotsprofile"] = profile
+
+    _sichern()
+    return True, "Profil erfolgreich aktualisiert!"
+
+
 def schueler_konto_bezahlen(benutzername, betrag=9.99):
     """
     Schüler bezahlt die Vermittlungsgebühr und schaltet damit

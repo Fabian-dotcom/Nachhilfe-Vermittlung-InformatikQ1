@@ -1,55 +1,176 @@
 {% extends "base.html" %}
 
+{% block container_class %}register-wide{% endblock %}
+
 {% block content %}
     <div class="dash-header">
         <div>
             <h2>Mein Konto</h2>
-            <span class="hinweis">Pers&ouml;nliche Daten und Einstellungen</span>
+            <span class="hinweis">Pers&ouml;nliche Daten ansehen und anpassen</span>
         </div>
         <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck</a>
     </div>
 
-    <div class="dash-grid">
+    {% if meldung %}
+    <div class="meldung {{ 'erfolg' if erfolg else 'fehler' }}">{{ meldung }}</div>
+    {% endif %}
+
+    <form action="/konto" method="POST">
         <div class="card">
             <h3>Meine Daten</h3>
-            <ul class="profil-liste">
-                <li><span>Name:</span><strong>{{ profil.person.vorname }} {{ profil.person.name }}</strong></li>
-                <li><span>E-Mail:</span><strong>{{ profil.person.email or '-' }}</strong></li>
-                <li><span>Telefon:</span><strong>{{ profil.person.telefonnummer or '-' }}</strong></li>
-                <li><span>Adresse:</span><strong>{{ profil.person.adresse.strasse }} {{ profil.person.adresse.hausnummer }}, {{ profil.person.adresse.plz }} {{ profil.person.adresse.ort }}</strong></li>
-                <li><span>Benachrichtigung:</span><strong>{{ profil.benachrichtigungsart }}</strong></li>
-            </ul>
+            <div class="form-zeile">
+                <div class="form-group">
+                    <label for="vorname">Vorname</label>
+                    <input type="text" id="vorname" name="vorname" value="{{ profil.person.vorname }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="name">Nachname</label>
+                    <input type="text" id="name" name="name" value="{{ profil.person.name }}" required>
+                </div>
+            </div>
+            <div class="form-zeile">
+                <div class="form-group">
+                    <label for="geburtsdatum">Geburtsdatum</label>
+                    <input type="date" id="geburtsdatum" name="geburtsdatum" value="{{ profil.person.geburtsdatum }}">
+                </div>
+                <div class="form-group">
+                    <label for="geschlecht">Geschlecht</label>
+                    <select id="geschlecht" name="geschlecht">
+                        <option value="m" {{ 'selected' if profil.person.geschlecht == 'm' }}>m&auml;nnlich</option>
+                        <option value="w" {{ 'selected' if profil.person.geschlecht == 'w' }}>weiblich</option>
+                        <option value="d" {{ 'selected' if profil.person.geschlecht == 'd' }}>divers</option>
+                        <option value="" {{ 'selected' if not profil.person.geschlecht }}>keine Angabe</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-zeile">
+                <div class="form-group" style="flex: 3;">
+                    <label for="strasse">Stra&szlig;e</label>
+                    <input type="text" id="strasse" name="strasse" value="{{ profil.person.adresse.strasse }}">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label for="hausnummer">Nr.</label>
+                    <input type="text" id="hausnummer" name="hausnummer" value="{{ profil.person.adresse.hausnummer }}">
+                </div>
+            </div>
+            <div class="form-zeile">
+                <div class="form-group" style="flex: 1;">
+                    <label for="plz">PLZ</label>
+                    <input type="text" id="plz" name="plz" value="{{ profil.person.adresse.plz }}">
+                </div>
+                <div class="form-group" style="flex: 3;">
+                    <label for="ort">Ort</label>
+                    <input type="text" id="ort" name="ort" value="{{ profil.person.adresse.ort }}">
+                </div>
+            </div>
+            <div class="form-zeile">
+                <div class="form-group">
+                    <label for="telefonnummer">Telefonnummer</label>
+                    <input type="text" id="telefonnummer" name="telefonnummer" value="{{ profil.person.telefonnummer }}">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-Mail</label>
+                    <input type="email" id="email" name="email" value="{{ profil.person.email }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="benachrichtigungsart">Wie m&ouml;chtest du benachrichtigt werden?</label>
+                <select id="benachrichtigungsart" name="benachrichtigungsart">
+                    {% for art in ['E-Mail', 'Telefon', 'SMS', 'Post'] %}
+                    <option value="{{ art }}" {{ 'selected' if profil.benachrichtigungsart == art }}>{{ art }}</option>
+                    {% endfor %}
+                </select>
+            </div>
 
             {% if rolle == 'schueler' %}
-                <h3 style="margin-top: 1.2rem;">Mein Suchprofil</h3>
-                <ul class="profil-liste">
-                    <li><span>Klassenstufe:</span><strong>{{ profil.suchprofil.klassenstufe or '-' }}</strong></li>
-                    <li><span>Schultyp:</span><strong>{{ profil.suchprofil.schultyp or '-' }}</strong></li>
-                    <li><span>Schule:</span><strong>{{ profil.suchprofil.schulname or '-' }}</strong></li>
-                    <li><span>F&auml;cher:</span><strong>{{ profil.suchprofil.faecher | join(', ') or '-' }}</strong></li>
-                    <li><span>Preis:</span><strong>{{ profil.suchprofil.preisVon }} - {{ profil.suchprofil.preisBis }} &euro;/h</strong></li>
-                </ul>
-            {% else %}
-                <h3 style="margin-top: 1.2rem;">Meine Angebotsprofile</h3>
-                {% for angebot in profil.angebotsprofile %}
-                <ul class="profil-liste">
-                    <li><span>Fach:</span><strong>{{ angebot.fach or '-' }}</strong></li>
-                    <li><span>Klassenstufen:</span><strong>{{ angebot.klassenstufe | join(', ') or '-' }}</strong></li>
-                    <li><span>Schultyp:</span><strong>{{ angebot.schultyp or '-' }}</strong></li>
-                    <li><span>Honorar:</span><strong>{{ angebot.honorarVon }} - {{ angebot.honorarBis }} &euro;/h</strong></li>
-                </ul>
-                {% endfor %}
-            {% endif %}
-        </div>
-
-        <div class="card">
-            <h3>Passwort &auml;ndern</h3>
-            <form action="/change_password" method="POST">
+            <h3 class="abschnitt-titel" style="margin-top: 1.2rem;">Mein Suchprofil</h3>
+            <div class="form-zeile">
                 <div class="form-group">
-                    <input type="password" name="new_password" required placeholder="Neues Passwort eingeben">
+                    <label for="klassenstufe">Klassenstufe</label>
+                    <input type="number" id="klassenstufe" name="klassenstufe" min="1" max="13" value="{{ profil.suchprofil.klassenstufe or '' }}">
                 </div>
-                <button type="submit" class="btn btn-outline" style="padding: 0.6rem;">Passwort aktualisieren</button>
-            </form>
+                <div class="form-group">
+                    <label for="schultyp">Schultyp</label>
+                    <select id="schultyp" name="schultyp">
+                        {% for typ in ['Gymnasium', 'Realschule', 'Hauptschule', 'Gesamtschule'] %}
+                        <option value="{{ typ }}" {{ 'selected' if profil.suchprofil.schultyp == typ }}>{{ typ }}</option>
+                        {% endfor %}
+                        <option value="" {{ 'selected' if not profil.suchprofil.schultyp }}>egal</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="schulname">Schulname</label>
+                <input type="text" id="schulname" name="schulname" value="{{ profil.suchprofil.schulname }}">
+            </div>
+            <div class="form-group">
+                <label for="faecher">F&auml;cher (Mehrfachauswahl mit Strg)</label>
+                <select id="faecher" name="faecher" multiple size="6">
+                    {% for fach in faecher_liste %}
+                    <option value="{{ fach }}" {{ 'selected' if fach in profil.suchprofil.faecher }}>{{ fach }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-zeile">
+                <div class="form-group">
+                    <label for="preisVon">Preis von (&euro;/h)</label>
+                    <input type="number" id="preisVon" name="preisVon" min="0" value="{{ profil.suchprofil.preisVon }}">
+                </div>
+                <div class="form-group">
+                    <label for="preisBis">Preis bis (&euro;/h)</label>
+                    <input type="number" id="preisBis" name="preisBis" min="0" value="{{ profil.suchprofil.preisBis }}">
+                </div>
+            </div>
+            {% else %}
+            <h3 class="abschnitt-titel" style="margin-top: 1.2rem;">Meine Angebotsprofile</h3>
+            {% for angebot in profil.angebotsprofile %}
+            <div class="form-zeile">
+                <div class="form-group" style="flex: 2;">
+                    <label for="fach_{{ loop.index0 }}">Fach</label>
+                    <select id="fach_{{ loop.index0 }}" name="fach_{{ loop.index0 }}">
+                        {% for fach in faecher_liste %}
+                        <option value="{{ fach }}" {{ 'selected' if angebot.fach == fach }}>{{ fach }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label for="klassenstufe_{{ loop.index0 }}">Klassenstufen</label>
+                    <input type="text" id="klassenstufe_{{ loop.index0 }}" name="klassenstufe_{{ loop.index0 }}" value="{{ angebot.klassenstufe | join(', ') }}">
+                </div>
+            </div>
+            <div class="form-zeile">
+                <div class="form-group">
+                    <label for="schultyp_{{ loop.index0 }}">Schultyp</label>
+                    <select id="schultyp_{{ loop.index0 }}" name="schultyp_{{ loop.index0 }}">
+                        {% for typ in ['Gymnasium', 'Realschule', 'Hauptschule', 'Gesamtschule'] %}
+                        <option value="{{ typ }}" {{ 'selected' if angebot.schultyp == typ }}>{{ typ }}</option>
+                        {% endfor %}
+                        <option value="" {{ 'selected' if not angebot.schultyp }}>egal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="honorarVon_{{ loop.index0 }}">Honorar von (&euro;/h)</label>
+                    <input type="number" id="honorarVon_{{ loop.index0 }}" name="honorarVon_{{ loop.index0 }}" min="0" value="{{ angebot.honorarVon }}">
+                </div>
+                <div class="form-group">
+                    <label for="honorarBis_{{ loop.index0 }}">Honorar bis (&euro;/h)</label>
+                    <input type="number" id="honorarBis_{{ loop.index0 }}" name="honorarBis_{{ loop.index0 }}" min="0" value="{{ angebot.honorarBis }}">
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Profil speichern</button>
         </div>
+    </form>
+
+    <div class="card">
+        <h3>Passwort &auml;ndern</h3>
+        <form action="/change_password" method="POST">
+            <div class="form-group">
+                <input type="password" name="new_password" required placeholder="Neues Passwort eingeben">
+            </div>
+            <button type="submit" class="btn btn-outline" style="padding: 0.6rem;">Passwort aktualisieren</button>
+        </form>
     </div>
 {% endblock %}

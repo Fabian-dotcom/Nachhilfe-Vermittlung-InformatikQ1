@@ -24,7 +24,8 @@ from gui.logik.daten_logik import (
     anfrage_bearbeiten,
     kontakt_daten_sichtbar,
     schueler_konto_bezahlen,
-    suchprofil_faecher_aktualisieren
+    suchprofil_faecher_aktualisieren,
+    profil_aktualisieren
 )
 
 # Blueprint erstellen (muss in app.py importiert und registriert werden!)
@@ -326,18 +327,28 @@ def zahlung():
 
 
 # --- SCREEN 7: Konto (persönliche Daten) ---
-@haupt_bp.route("/konto")
+@haupt_bp.route("/konto", methods=["GET", "POST"])
 def konto():
-    """Zeigt die persönlichen Daten des angemeldeten Nutzers."""
+    """Zeigt die persönlichen Daten und erlaubt die Profilbearbeitung."""
     if "aktueller_benutzer" not in session:
         return redirect("/login")
     benutzername = session["aktueller_benutzer"]
     nutzer_daten = daten_holen(benutzername)
+
+    meldung = None
+    erfolg = None
+    if request.method == "POST":
+        erfolg, meldung = profil_aktualisieren(benutzername, request.form)
+        nutzer_daten = daten_holen(benutzername)
+
     return render_template(
         "konto.html",
         username=benutzername,
         rolle=nutzer_daten.get("rolle", ""),
-        profil=nutzer_daten
+        profil=nutzer_daten,
+        faecher_liste=alle_faecher(),
+        meldung=meldung,
+        erfolg=erfolg
     )
 
 
