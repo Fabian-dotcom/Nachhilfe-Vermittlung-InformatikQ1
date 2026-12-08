@@ -2214,6 +2214,17 @@
             "datum": "2026-12-07",
             "schueler_anzeige": "Ole Winter",
             "lehrkraft_anzeige": "Nina Schwarz"
+        },
+        {
+            "id": "0003",
+            "schueler": "test_flow_s",
+            "lehrkraft": "testlehrer",
+            "fach": "Mathe",
+            "nachricht": "Hallo, bitte hilf mir",
+            "status": "angenommen",
+            "datum": "2026-12-08",
+            "schueler_anzeige": "Sam Flow",
+            "lehrkraft_anzeige": "Erika Lehrer"
         }
     ],
     "neuschueler": {
@@ -2318,6 +2329,84 @@
         "zahlung": {
             "betrag": 25.0,
             "datum": "2026-12-07",
+            "status": "bezahlt"
+        }
+    },
+    "test_flow_s": {
+        "id": "059",
+        "passwort": "23d47445adfb8991789b459b6ba1b974d727d310aa9d80b7c2875b9430c0ba25",
+        "rolle": "schueler",
+        "person": {
+            "name": "Flow",
+            "vorname": "Sam",
+            "geburtsdatum": "2010-05-05",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "A",
+                "hausnummer": "1",
+                "plz": "1",
+                "ort": "B"
+            },
+            "telefonnummer": "0123",
+            "email": "s@flow.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 8,
+            "schultyp": "Gymnasium",
+            "schulname": "Flow-Schule",
+            "faecher": [
+                "Mathe",
+                "Physik"
+            ],
+            "preisVon": 10,
+            "preisBis": 25
+        },
+        "kontoBezahlt": true,
+        "kontoZahlung": {
+            "betrag": 9.99,
+            "datum": "2026-12-08",
+            "status": "bezahlt"
+        }
+    },
+    "test_flow_l": {
+        "id": "060",
+        "passwort": "23d47445adfb8991789b459b6ba1b974d727d310aa9d80b7c2875b9430c0ba25",
+        "rolle": "lehrkraft",
+        "person": {
+            "name": "FlowL",
+            "vorname": "Leo",
+            "geburtsdatum": "",
+            "geschlecht": "",
+            "adresse": {
+                "strasse": "B",
+                "hausnummer": "2",
+                "plz": "2",
+                "ort": "C"
+            },
+            "telefonnummer": "0456",
+            "email": "l@flow.de"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "angebotsprofile": [
+            {
+                "fach": "Informatik",
+                "klassenstufe": [
+                    9,
+                    10,
+                    11
+                ],
+                "schultyp": "Gymnasium",
+                "honorarVon": 18,
+                "honorarBis": 32
+            }
+        ],
+        "kontaktart": 0,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
+        "zahlung": {
+            "betrag": 25.0,
+            "datum": "2026-12-08",
             "status": "bezahlt"
         }
     }
