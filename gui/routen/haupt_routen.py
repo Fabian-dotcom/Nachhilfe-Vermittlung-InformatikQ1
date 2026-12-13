@@ -25,7 +25,10 @@ from gui.logik.daten_logik import (
     kontakt_daten_sichtbar,
     schueler_konto_bezahlen,
     suchprofil_faecher_aktualisieren,
-    profil_aktualisieren
+    profil_aktualisieren,
+    chat_partner,
+    nachricht_senden,
+    chat_verlauf
 )
 
 # Blueprint erstellen (muss in app.py importiert und registriert werden!)
@@ -349,6 +352,48 @@ def konto():
         faecher_liste=alle_faecher(),
         meldung=meldung,
         erfolg=erfolg
+    )
+
+
+# --- SCREEN 8: Chat-Übersicht ---
+@haupt_bp.route("/chat")
+def chat_uebersicht():
+    """Zeigt alle Chat-Partner (verbundene Nutzer)."""
+    if "aktueller_benutzer" not in session:
+        return redirect("/login")
+    benutzername = session["aktueller_benutzer"]
+    partner = chat_partner(benutzername)
+    return render_template(
+        "chat.html",
+        username=benutzername,
+        partner=partner
+    )
+
+
+# --- SCREEN 8a: Chat mit einem Partner ---
+@haupt_bp.route("/chat/<partnername>", methods=["GET", "POST"])
+def chat_mit(partnername):
+    """Zeigt den Verlauf und sendet neue Nachrichten."""
+    if "aktueller_benutzer" not in session:
+        return redirect("/login")
+    benutzername = session["aktueller_benutzer"]
+
+    meldung = None
+    erfolg = None
+    if request.method == "POST":
+        text = request.form.get("text") or ""
+        erfolg, meldung = nachricht_senden(benutzername, partnername, text)
+
+    verlauf = chat_verlauf(benutzername, partnername)
+    partner = chat_partner(benutzername)
+    return render_template(
+        "chat.html",
+        username=benutzername,
+        partner=partner,
+        aktiver_partner=partnername,
+        verlauf=verlauf,
+        erfolg=erfolg,
+        meldung=meldung
     )
 
 

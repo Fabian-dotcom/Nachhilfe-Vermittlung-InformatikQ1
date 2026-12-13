@@ -437,3 +437,46 @@ def schueler_konto_bezahlen(benutzername, betrag=9.99):
         tuple: (erfolg: bool, nachricht: str)
     """
     return _vermittlung.schuelerBezahltSetzen(benutzername, betrag)
+
+
+# ------------------------------------------------------------------
+# Chat (Schüler <-> Lehrkraft) - nur wenn beide verbunden sind
+# ------------------------------------------------------------------
+
+def chat_partner(benutzername):
+    """
+    Gibt alle Chat-Partner eines Nutzers zurück (mit Anzeigenamen).
+
+    Rückgabewert:
+        list: Liste von dicts mit benutzername und anzeige
+    """
+    partner = []
+    for name in _vermittlung.chatPartner(benutzername):
+        partner.append({
+            "benutzername": name,
+            "anzeige": _anzeige_name(name)
+        })
+    return partner
+
+
+def nachricht_senden(absender, empfaenger, text):
+    """
+    Sendet eine Chat-Nachricht an einen verbundenen Nutzer.
+
+    Rückgabewert:
+        tuple: (erfolg: bool, nachricht: str)
+    """
+    return _vermittlung.nachrichtSenden(absender, empfaenger, text)
+
+
+def chat_verlauf(benutzername_a, benutzername_b):
+    """
+    Gibt den Chat-Verlauf zweier Nutzer zurück.
+
+    Rückgabewert:
+        list: Liste von Nachrichten (von, an, text, datum)
+    """
+    verlauf = _vermittlung.chatVerlauf(benutzername_a, benutzername_b)
+    for nachricht in verlauf:
+        nachricht["von_anzeige"] = _anzeige_name(nachricht["von"])
+    return verlauf

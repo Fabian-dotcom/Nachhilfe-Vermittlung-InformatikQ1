@@ -496,3 +496,83 @@ select:focus {
     font-size: 0.9rem;
     resize: vertical;
 }
+
+
+/* ---------- Chat ---------- */
+.chat-layout {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 12px;
+    text-align: left;
+}
+.chat-partner {
+    flex: 0 0 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.chat-partner-link {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #eef1f6;
+    color: #223;
+    text-decoration: none;
+}
+.chat-partner-link.aktiv {
+    background: #2f6fd6;
+    color: #fff;
+}
+.chat-fenster {
+    flex: 1;
+}
+.chat-verlauf {
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    background: #f7f8fb;
+    border-radius: 8px;
+}
+.chat-zeile {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e3e7ee;
+    align-self: flex-start;
+}
+.chat-zeile.eigene {
+    align-self: flex-end;
+    background: #2f6fd6;
+    color: #fff;
+    border-color: #2f6fd6;
+}
+.chat-zeile .chat-meta {
+    display: block;
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+.chat-formular {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+.chat-formular input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccd3dd;
+    border-radius: 8px;
+}
+.chat-formular button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2f6fd6;
+    color: #fff;
+    cursor: pointer;
+}
+.leise { color: #8a93a3; }

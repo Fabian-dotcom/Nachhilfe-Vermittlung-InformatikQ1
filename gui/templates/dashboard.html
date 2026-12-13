@@ -28,6 +28,10 @@
                 <strong>Meine Anfragen</strong>
                 <span>Status und Kontaktdaten</span>
             </a>
+            <a href="/chat" class="nav-kachel">
+                <strong>Chat</strong>
+                <span>Mit verbundenen Lehrkr&auml;ften schreiben</span>
+            </a>
         </div>
     {% elif rolle == 'lehrkraft' %}
         <div class="nav-kacheln">
@@ -38,6 +42,10 @@
             <a href="/zahlung" class="nav-kachel">
                 <strong>Registrierung</strong>
                 <span>{% if profil.registrierungBezahlt %}Bezahlt &ndash; dein Profil ist aktiv{% else %}Noch nicht bezahlt &ndash; jetzt freischalten{% endif %}</span>
+            </a>
+            <a href="/chat" class="nav-kachel">
+                <strong>Chat</strong>
+                <span>Mit verbundenen Sch&uuml;lern schreiben</span>
             </a>
         </div>
     {% endif %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %} {% block container_class %}breit{% endblock %} {%
+block content %}
+<h1>Chat</h1>
+
+{% if not partner %}
+<p class="leise">
+  Du hast noch keine Chat-Partner. Chatten wird erst möglich, sobald eine
+  Anfrage angenommen wurde.
+</p>
+{% else %}
+
+<div class="chat-layout">
+  <!-- Partnerliste -->
+  <div class="chat-partner">
+    <h2>Meine Chat-Partner</h2>
+    {% for p in partner %}
+    <a
+      class="chat-partner-link {% if aktiver_partner == p.benutzername %}aktiv{% endif %}"
+      href="/chat/{{ p.benutzername }}"
+      >{{ p.anzeige }}</a
+    >
+    {% endfor %}
+  </div>
+
+  <!-- Chatfenster -->
+  <div class="chat-fenster">
+    {% if aktiver_partner %}
+    <h2>Gespräch mit {{ aktiver_partner }}</h2>
+
+    <div class="chat-verlauf">
+      {% for n in verlauf %}
+      <div class="chat-zeile {% if n.von == username %}eigene{% endif %}">
+        <span class="chat-text">{{ n.text }}</span>
+        <span class="chat-meta">{{ n.von_anzeige }} · {{ n.datum }}</span>
+      </div>
+      {% else %}
+      <p class="leise">Noch keine Nachrichten – schreib als erstes!</p>
+      {% endfor %}
+    </div>
+
+    <form method="post" class="chat-formular">
+      <input
+        type="text"
+        name="text"
+        placeholder="Nachricht schreiben ..."
+        required
+      />
+      <button type="submit">Senden</button>
+    </form>
+    {% else %}
+    <p class="leise">Wähle links einen Chat-Partner aus.</p>
+    {% endif %}
+  </div>
+</div>
+{% endif %} {% endblock %}

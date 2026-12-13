@@ -21,11 +21,13 @@ class Vermittlung:
         from verwaltung.lehrkraftdienst import Lehrkraftdienst
         from verwaltung.vermittlungsanfragen import Vermittlungsanfragen
         from verwaltung.fachverwaltung import Fachverwaltung
+        from verwaltung.nachrichten import Nachrichten
 
         self.datenverwaltung = Datenverwaltung()
         self.suchdienst = Suchdienst(self.datenverwaltung)
         self.lehrkraftdienst = Lehrkraftdienst(self.datenverwaltung)
         self.anfragen = Vermittlungsanfragen(self.datenverwaltung)
+        self.nachrichten = Nachrichten(self.datenverwaltung)
         self.fachverwaltung = Fachverwaltung(self.datenverwaltung)
         self.laden()
 
@@ -97,6 +99,27 @@ class Vermittlung:
         """
 
         return self.anfragen.schuelerBezahltSetzen(schuelername, betrag)
+
+    def nachrichtSenden(self, absender: str, empfaenger: str, text: str) -> tuple:
+        """
+        Sendet eine Chat-Nachricht (Schüler <-> Lehrkraft).
+        """
+
+        return self.nachrichten.nachrichtSenden(absender, empfaenger, text)
+
+    def chatVerlauf(self, benutzernameA: str, benutzernameB: str) -> list:
+        """
+        Gibt den Chat-Verlauf zwischen zwei Nutzern zurück.
+        """
+
+        return self.nachrichten.chatVerlauf(benutzernameA, benutzernameB)
+
+    def chatPartner(self, benutzername: str) -> list:
+        """
+        Gibt alle Chat-Partner des Nutzers zurück.
+        """
+
+        return self.nachrichten.chatPartner(benutzername)
 
     def faecherMitAnzahl(self) -> dict:
         """

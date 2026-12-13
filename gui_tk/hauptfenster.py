@@ -40,7 +40,10 @@ from gui.logik.daten_logik import (
     kontakt_daten_sichtbar,
     schueler_konto_bezahlen,
     suchprofil_faecher_aktualisieren,
-    profil_aktualisieren
+    profil_aktualisieren,
+    chat_partner,
+    nachricht_senden,
+    chat_verlauf
 )
 
 ctk.set_appearance_mode("system")
@@ -328,11 +331,15 @@ class Hauptfenster(ctk.CTk):
                           command=self.zu_suche).pack(side="left", padx=4, expand=True, fill="x")
             ctk.CTkButton(kacheln, text="Meine Anfragen", height=60,
                           command=self.zu_meine_anfragen).pack(side="left", padx=4, expand=True, fill="x")
+            ctk.CTkButton(kacheln, text="Chat", height=60,
+                          command=self.zu_chat).pack(side="left", padx=4, expand=True, fill="x")
         else:
             ctk.CTkButton(kacheln, text="Anfragen", height=60,
                           command=self.zu_anfragen_lehrkraft).pack(side="left", padx=4, expand=True, fill="x")
             ctk.CTkButton(kacheln, text="Registrierung bezahlen", height=60,
                           command=self.zu_zahlung).pack(side="left", padx=4, expand=True, fill="x")
+            ctk.CTkButton(kacheln, text="Chat", height=60,
+                          command=self.zu_chat).pack(side="left", padx=4, expand=True, fill="x")
 
         # Profilvorschau
         vorschau = ctk.CTkFrame(self.seite)
@@ -523,6 +530,74 @@ class Hauptfenster(ctk.CTk):
             ctk.CTkLabel(karte, text=("Du siehst die Kontaktdaten erst, wenn die Lehrkraft deine\n"
                                       "Anfrage angenommen hat und du die Vermittlungsgebuehr bezahlt hast."),
                          text_color="gray60").pack(padx=16, pady=6)
+
+    # ------------------------------------------------------------------
+    # SCREEN 8: Chat
+    # ------------------------------------------------------------------
+
+    def zu_chat(self, partnername=None):
+        """
+        Zeigt die Chat-Seite. Ohne partnername: Partnerauswahl,
+        mit partnername: Verlauf und Eingabefeld.
+        """
+
+        self._leeren()
+
+        if partnername is None:
+            self._kopf("Chat", "Waehle einen Chat-Partner aus")
+
+            partner = chat_partner(self.aktueller_benutzer)
+            if not partner:
+                ctk.CTkLabel(self.seite,
+                             text="Noch keine Chat-Partner. Chatten wird moeglich,\nsobald eine Anfrage angenommen wurde.",
+                             text_color="gray60", justify="left").pack(pady=20)
+                return
+
+            liste = ctk.CTkScrollableFrame(self.seite)
+            liste.pack(fill="both", expand=True, padx=20, pady=10)
+            for p in partner:
+                zeile = ctk.CTkFrame(liste)
+                zeile.pack(fill="x", pady=4)
+                ctk.CTkLabel(zeile, text=p["anzeige"], font=("Arial", 14)).pack(side="left", padx=12)
+                ctk.CTkButton(zeile, text="Chat oeffnen", width=140,
+                              command=lambda n=p["benutzername"]: self.zu_chat(n)).pack(side="right", padx=12, pady=6)
+            return
+
+        # --- Chat mit einem bestimmten Partner ---
+        verlauf = chat_verlauf(self.aktueller_benutzer, partnername)
+
+        self._leeren()
+        self._kopf(f"Chat mit {partnername}", "Schüler und Lehrkraft schreiben sich hier")
+
+        anzeige = ctk.CTkTextbox(self.seite, height=280)
+        anzeige.pack(fill="both", expand=True, padx=20, pady=10)
+        anzeige.configure(state="disabled")
+
+        anzeige.configure(state="normal")
+        if not verlauf:
+            anzeige.insert("end", "Noch keine Nachrichten.\n")
+        for nachricht in verlauf:
+            rolle_text = "Ich" if nachricht["von"] == self.aktueller_benutzer else nachricht["von_anzeige"]
+            anzeige.insert("end", f"[{nachricht['datum']}] {rolle_text}: {nachricht['text']}\n")
+        anzeige.configure(state="disabled")
+        anzeige.see("end")
+
+        eingabe = ctk.CTkEntry(self.seite, placeholder_text="Nachricht schreiben ...")
+        eingabe.pack(fill="x", padx=20, pady=(0, 6))
+
+        def senden():
+            erfolg, meldung = nachricht_senden(self.aktueller_benutzer, partnername, eingabe.get())
+            if erfolg:
+                self.zu_chat(partnername)  # Seite mit neuem Verlauf neu aufbauen
+            else:
+                self._meldung(meldung, erfolg=False)
+
+        def zurueck_zur_auswahl():
+            self.zu_chat()
+
+        ctk.CTkButton(self.seite, text="Senden", command=senden).pack(fill="x", padx=20)
+        ctk.CTkButton(self.seite, text="Zurueck zur Partnerauswahl", width=200,
+                      fg_color="gray40", command=zurueck_zur_auswahl).pack(pady=(6, 14))
 
     # ------------------------------------------------------------------
     # SCREEN 6a/6b: Anfragen der Lehrkraft
