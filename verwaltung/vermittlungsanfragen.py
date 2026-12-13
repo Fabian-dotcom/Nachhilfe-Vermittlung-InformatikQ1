@@ -1,18 +1,18 @@
-"""
+﻿"""
 Dateiname: vermittlungsanfragen.py
-Autor: Fabian Bormeister
+Autor: Fabian Bormeister, Anton Kruppa (Zustellung nach Zahlung)
 Version: 1.0
 
-Verwaltet Vermittlungsanfragen (Match zwischen Schüler und Lehrkraft).
+Verwaltet Vermittlungsanfragen (Match zwischen SchÃ¼ler und Lehrkraft).
 
 Verlauf einer Anfrage:
-  1. offen       -> Schüler hat angefragt, Lehrkraft muss reagieren
-  2. angenommen  -> Lehrkraft hat angenommen, Schüler bekommt Kontaktdaten
-                    freigeschaltet (sobald der Schüler bezahlt hat)
+  1. offen       -> SchÃ¼ler hat angefragt, Lehrkraft muss reagieren
+  2. angenommen  -> Lehrkraft hat angenommen, SchÃ¼ler bekommt Kontaktdaten
+                    freigeschaltet (sobald der SchÃ¼ler bezahlt hat)
   3. abgelehnt   -> Lehrkraft hat abgelehnt, Prozess beendet
 
-Die Anfragen werden im Arbeitsspeicher der Datenverwaltung mitgeführt
-und in derselben users.json gesichert (Schlüssel "anfragen").
+Die Anfragen werden im Arbeitsspeicher der Datenverwaltung mitgefÃ¼hrt
+und in derselben users.json gesichert (SchlÃ¼ssel "anfragen").
 """
 
 from datetime import date
@@ -38,7 +38,7 @@ class Vermittlungsanfragen:
 
     def _alleAnfragen(self) -> list:
         """
-        Gibt alle Anfragen aus dem Arbeitsspeicher zurück.
+        Gibt alle Anfragen aus dem Arbeitsspeicher zurÃ¼ck.
         """
 
         return self.datenverwaltung.nutzer.get("anfragen", [])
@@ -55,9 +55,9 @@ class Vermittlungsanfragen:
 
     def anfrageSenden(self, schuelername: str, lehrkraftname: str, fach: str, nachricht: str = "") -> tuple:
         """
-        Schüler sendet eine Anfrage an eine Lehrkraft.
+        SchÃ¼ler sendet eine Anfrage an eine Lehrkraft.
 
-        Rückgabewert:
+        RÃ¼ckgabewert:
             tuple: (erfolg: bool, nachricht: str)
         """
 
@@ -65,7 +65,7 @@ class Vermittlungsanfragen:
         lehrkraft = self.datenverwaltung.hole(lehrkraftname)
 
         if not schueler or schueler.get("rolle") != "schueler":
-            return False, "Kein Schüler gefunden!"
+            return False, "Kein SchÃ¼ler gefunden!"
         if not lehrkraft or lehrkraft.get("rolle") != "lehrkraft":
             return False, "Keine Lehrkraft gefunden!"
         if not lehrkraft.get("registrierungBezahlt", False):
@@ -103,7 +103,7 @@ class Vermittlungsanfragen:
                     return False, "Diese Anfrage wurde bereits bearbeitet!"
                 anfrage["status"] = self.STATUS_ANGENOMMEN
                 self._speichereAnfragen(self._alleAnfragen())
-                return True, "Anfrage angenommen! Der Schüler kann dich jetzt kontaktieren."
+                return True, "Anfrage angenommen! Der SchÃ¼ler kann dich jetzt kontaktieren."
         return False, "Anfrage nicht gefunden!"
 
     def anfrageAblehnen(self, lehrkraftname: str, anfrage_id: str) -> tuple:
@@ -124,7 +124,7 @@ class Vermittlungsanfragen:
 
     def anfragenFuerLehrkraft(self, lehrkraftname: str, status: str = None) -> list:
         """
-        Gibt alle Anfragen einer Lehrkraft zurück (optional gefiltert nach Status).
+        Gibt alle Anfragen einer Lehrkraft zurÃ¼ck (optional gefiltert nach Status).
         """
 
         return [
@@ -134,15 +134,15 @@ class Vermittlungsanfragen:
 
     def anfragenFuerSchueler(self, schuelername: str) -> list:
         """
-        Gibt alle Anfragen eines Schülers zurück.
+        Gibt alle Anfragen eines SchÃ¼lers zurÃ¼ck.
         """
 
         return [a for a in self._alleAnfragen() if a["schueler"] == schuelername]
 
     def istKontaktErlaubt(self, schuelername: str, lehrkraftname: str) -> bool:
         """
-        Prüft, ob ein Schüler die Kontaktdaten einer Lehrkraft sehen darf.
-        Voraussetzung: Anfrage angenommen UND Schüler hat bezahlt.
+        PrÃ¼ft, ob ein SchÃ¼ler die Kontaktdaten einer Lehrkraft sehen darf.
+        Voraussetzung: Anfrage angenommen UND SchÃ¼ler hat bezahlt.
         """
 
         schueler = self.datenverwaltung.hole(schuelername)
@@ -157,17 +157,17 @@ class Vermittlungsanfragen:
 
     def schuelerBezahltSetzen(self, schuelername: str, betrag: float = 10.0) -> tuple:
         """
-        Markiert das Schüler-Konto als bezahlt (Vermittlungsgebühr 10 Euro).
+        Markiert das SchÃ¼ler-Konto als bezahlt (VermittlungsgebÃ¼hr 10 Euro).
         Erst nach dieser Zahlung werden Kontaktdaten freigeschaltet und
         die Trefferliste entsprechend der Benachrichtigungsart "zugestellt".
 
-        Rückgabewert:
+        RÃ¼ckgabewert:
             tuple: (erfolg: bool, nachricht: str)
         """
 
         schueler = self.datenverwaltung.hole(schuelername)
         if not schueler or schueler.get("rolle") != "schueler":
-            return False, "Kein Schüler gefunden!"
+            return False, "Kein SchÃ¼ler gefunden!"
         if schueler.get("kontoBezahlt", False):
             return False, "Dein Konto ist schon freigeschaltet!"
 
@@ -182,13 +182,13 @@ class Vermittlungsanfragen:
         # Benachrichtigungsart: Zustellung der Trefferliste simulieren
         art = schueler.get("benachrichtigungsart", "E-Mail")
         self._stelleTrefferlisteZu(schuelername, art)
-        return True, ("Konto freigeschaltet! Die Liste potenzieller Lehrkräfte "
+        return True, ("Konto freigeschaltet! Die Liste potenzieller LehrkrÃ¤fte "
                       f"wird per {art} zugestellt.")
 
     def _stelleTrefferlisteZu(self, schuelername: str, art: str):
         """
         Zustellung der Trefferliste entsprechend der Benachrichtigungsart
-        (Telefon/Email/Post) - simuliert über das Mail-Programm.
+        (Telefon/Email/Post) - simuliert Ã¼ber das Mail-Programm.
         """
 
         from verwaltung.mailprogramm import Mailprogramm
@@ -200,9 +200,9 @@ class Vermittlungsanfragen:
         if art in ("E-Mail", "Email", "email"):
             mailprogramm.sendeMail(
                 person.get("email", ""),
-                "Deine Liste potenzieller Lehrkräfte",
+                "Deine Liste potenzieller LehrkrÃ¤fte",
                 (f"Hallo {empfaenger},\n\ndeine Zahlung von 10 Euro ist eingegangen. "
-                 "Deine persönliche Liste mit potenziellen Lehrkräften findest "
+                 "Deine persÃ¶nliche Liste mit potenziellen LehrkrÃ¤ften findest "
                  "du im Anhang / in deinem Konto auf SORGENLOS.\n\nDein SORGENLOS-Team")
             )
         elif art == "Telefon":
@@ -215,7 +215,7 @@ class Vermittlungsanfragen:
 
     def anfrageMitId(self, anfrage_id: str) -> dict:
         """
-        Gibt eine einzelne Anfrage zurück (oder leeres dict).
+        Gibt eine einzelne Anfrage zurÃ¼ck (oder leeres dict).
         """
 
         for anfrage in self._alleAnfragen():

@@ -1,6 +1,6 @@
 """
 Dateiname: app.py
-Autor: Fabian
+Autor: Anton Kruppa
 Version: 1.0
 
 Startet die Flask-Anwendung SORGENLOS.

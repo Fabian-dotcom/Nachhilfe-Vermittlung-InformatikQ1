@@ -1,9 +1,9 @@
-"""
+﻿"""
 Dateiname: adresse.py
-Autor: Fabian Bormeister
+Autor: Anton Kruppa
 Version: 1.0
 
-Enthält die Fachklasse Adresse.
+EnthÃ¤lt die Fachklasse Adresse.
 """
 
 
@@ -21,9 +21,9 @@ class Adresse:
 
     def holeVollstaendigeAdresse(self) -> str:
         """
-        Gibt die Adresse als Textzeile zurück.
+        Gibt die Adresse als Textzeile zurÃ¼ck.
 
-        Rückgabewert:
+        RÃ¼ckgabewert:
             str: "Strasse Hausnummer, PLZ Ort"
         """
 
@@ -33,7 +33,7 @@ class Adresse:
 
     def istVollstaendig(self) -> bool:
         """
-        Prüft, ob alle Adressfelder ausgefüllt sind.
+        PrÃ¼ft, ob alle Adressfelder ausgefÃ¼llt sind.
         """
 
         return all(

@@ -1,6 +1,6 @@
-"""
+﻿"""
 Dateiname: main_tk.py
-Autor: Fabian
+Autor: Anton Kruppa
 Version: 1.0
 
 Startet die Desktop-Gui von SORGENLOS (CustomTkinter).

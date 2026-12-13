@@ -1,9 +1,9 @@
-"""
+﻿"""
 Dateiname: person.py
-Autor: Fabian Bormeister
+Autor: Anton Kruppa
 Version: 1.0
 
-Enthält die Basisklasse Person.
+EnthÃ¤lt die Basisklasse Person.
 """
 
 from fachklassen.adresse import Adresse
@@ -35,9 +35,9 @@ class Person:
 
     def holeVollstaendigenNamen(self) -> str:
         """
-        Gibt den vollständigen Namen zurück.
+        Gibt den vollstÃ¤ndigen Namen zurÃ¼ck.
 
-        Rückgabewert:
+        RÃ¼ckgabewert:
             str: Vorname und Nachname
         """
 
@@ -47,7 +47,7 @@ class Person:
         """
         Wandelt die Person in ein Dictionary um.
 
-        Rückgabewert:
+        RÃ¼ckgabewert:
             dict: Personenbezogene Daten
         """
 

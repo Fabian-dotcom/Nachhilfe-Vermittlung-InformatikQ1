@@ -1,6 +1,6 @@
 """
 Dateiname: suchprofil.py
-Autor: Fabian Bormeister
+Autor: Fabian Bormeister (Umkreis-Erweiterung: Anton Kruppa)
 Version: 1.0
 
 Enthält die Fachklasse Suchprofil (Profil eines Nachhilfesuchenden).

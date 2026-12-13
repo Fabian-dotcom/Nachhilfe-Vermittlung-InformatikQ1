@@ -1,6 +1,9 @@
 """
 Dateiname: haupt_routen.py
-Verwaltet alle Screens (1 bis 4) und verbindet die HTML-Oberfläche mit der Logik.
+Autor: Anton Kruppa, Fabian Bormeister (Anfragen, Chat, Zahlung)
+Version: 1.0
+
+Verwaltet alle Screens (1 bis 8) und verbindet die HTML-Oberfläche mit der Logik.
 """
 
 from flask import Blueprint, render_template, request, redirect, session

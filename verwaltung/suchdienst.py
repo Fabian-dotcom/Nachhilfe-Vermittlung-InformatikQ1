@@ -1,6 +1,6 @@
 """
 Dateiname: suchdienst.py
-Autor: Fabian Bormeister
+Autor: Anton Kruppa (Umkreis-Filter), Fabian Bormeister
 Version: 1.0
 
 Der Suchdienst vermittelt: Er gleicht Suchprofile von Nachhilfesuchenden

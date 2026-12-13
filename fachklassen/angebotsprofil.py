@@ -1,9 +1,9 @@
-"""
+﻿"""
 Dateiname: angebotsprofil.py
-Autor: Fabian Bormeister
+Autor: Anton Kruppa
 Version: 1.0
 
-Enthält die Fachklasse Angebotsprofil (Profil einer Lehrkraft für ein Fach).
+EnthÃ¤lt die Fachklasse Angebotsprofil (Profil einer Lehrkraft fÃ¼r ein Fach).
 """
 
 
@@ -29,14 +29,14 @@ class Angebotsprofil:
 
     def passtKlassenstufe(self, klassenstufe: int) -> bool:
         """
-        Prüft, ob eine gesuchte Klassenstufe angeboten wird.
+        PrÃ¼ft, ob eine gesuchte Klassenstufe angeboten wird.
         """
 
         return klassenstufe in self.klassenstufe
 
     def inPreisspanne(self, preis: int) -> bool:
         """
-        Prüft, ob ein Preis zwischen honorarVon und honorarBis liegt.
+        PrÃ¼ft, ob ein Preis zwischen honorarVon und honorarBis liegt.
         """
 
         return self.honorarVon <= preis <= self.honorarBis

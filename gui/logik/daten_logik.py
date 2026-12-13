@@ -1,6 +1,8 @@
 """
 Dateiname: daten_logik.py
-Logik im Hintergrund (Person A):
+Autor: Fabian Bormeister, Anton Kruppa (Registrierung, Profil, Suche)
+Version: 1.0
+Logik im Hintergrund:
 
 SCREEN 0 (Preloading): users.json wird beim Programmstart komplett in
 den Arbeitsspeicher geladen (falls nicht vorhanden, wird eine leere

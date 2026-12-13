@@ -1,9 +1,9 @@
-"""
+﻿"""
 Dateiname: zahlung.py
-Autor: Fabian Bormeister
+Autor: Anton Kruppa
 Version: 1.0
 
-Enthält die Fachklasse Zahlung (Registrierungsgebühr einer Lehrkraft).
+EnthÃ¤lt die Fachklasse Zahlung (RegistrierungsgebÃ¼hr einer Lehrkraft).
 """
 
 from datetime import date
@@ -33,7 +33,7 @@ class Zahlung:
 
     def istBezahlt(self) -> bool:
         """
-        Prüft, ob die Zahlung bezahlt wurde.
+        PrÃ¼ft, ob die Zahlung bezahlt wurde.
         """
 
         return self.status == self.STATUS_BEZAHLT

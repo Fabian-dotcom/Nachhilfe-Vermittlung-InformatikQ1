@@ -1,5 +1,8 @@
 """
 Dateiname: main.py
+Autor: Anton Kruppa
+Version: 1.0
+
 Zentrale Startdatei der Anwendung SORGENLOS.
 
 Start:  python main.py
