@@ -6,9 +6,28 @@
     <div class="dash-header">
         <div>
             <h2>{{ titel_text }}{% if umkreis_text %}{{ umkreis_text }}{% endif %}</h2>
-            <span class="hinweis">{{ anzahl }} Treffer{% if not fach_filter %} basierend auf deinem Suchprofil{% endif %}</span>
+            <span class="hinweis">{{ anzahl }} Treffer{% if modus == 'profil' %} basierend auf deinem Suchprofil{% endif %}</span>
         </div>
         <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck</a>
+    </div>
+
+    <!-- Filterleiste: Anzeigemodus + Fachauswahl -->
+    <div class="card filterleiste">
+        <div class="filter-zeile">
+            <span class="filter-beschriftung">Anzeigen:</span>
+            <a href="/suche?modus=profil" class="btn btn-klein {{ 'btn-primary' if modus == 'profil' else 'btn-outline' }}">Zum Profil passend</a>
+            <a href="/suche" class="btn btn-klein {{ 'btn-primary' if modus != 'profil' else 'btn-outline' }}">Alle Lehrkr&auml;fte</a>
+        </div>
+        <form method="get" action="/suche" class="filter-zeile">
+            <span class="filter-beschriftung">Fach:</span>
+            <select name="fach" class="filter-auswahl">
+                <option value="">alle F&auml;cher</option>
+                {% for fach in faecher_liste %}
+                <option value="{{ fach }}" {{ 'selected' if fach == fach_filter }}>{{ fach }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-klein btn-outline">Filtern</button>
+        </form>
     </div>
 
     {% if erfolg is defined and meldung is defined %}
@@ -46,7 +65,8 @@
     {% else %}
         <div class="card">
             <p class="hinweis zentriert">
-                Leider keine Lehrkr&auml;fte gefunden, die zu deinem Suchprofil passen.
+                Keine Lehrkr&auml;fte gefunden. Passe den Filter an oder w&auml;hle
+                &bdquo;Alle Lehrkr&auml;fte&ldquo;.
             </p>
         </div>
     {% endif %}

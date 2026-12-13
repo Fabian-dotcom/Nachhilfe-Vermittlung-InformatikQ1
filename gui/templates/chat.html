@@ -1,4 +1,4 @@
-{% extends "base.html" %} {% block container_class %}breit{% endblock %} {%
+{% extends "base.html" %} {% block container_class %}dashboard-wide{% endblock %} {%
 block content %}
 <h1>Chat</h1>
 
@@ -31,7 +31,7 @@ block content %}
       {% for n in verlauf %}
       <div class="chat-zeile {% if n.von == username %}eigene{% endif %}">
         <span class="chat-text">{{ n.text }}</span>
-        <span class="chat-meta">{{ n.von_anzeige }} · {{ n.datum }}</span>
+        <span class="chat-meta">{{ n.von_anzeige }} · {{ n.datum }}{% if n.aus_anfrage %} · Anfragenachricht{% endif %}</span>
       </div>
       {% else %}
       <p class="leise">Noch keine Nachrichten – schreib als erstes!</p>

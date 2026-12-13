@@ -421,27 +421,56 @@ class Hauptfenster(ctk.CTk):
     # SCREEN 5a: Suche
     # ------------------------------------------------------------------
 
-    def zu_suche(self, fach=None):
+    def zu_suche(self, fach=None, zum_profil_passend=False):
         """
-        Zeigt passende Lehrkraefte. Ohne fach: Treffer zum Suchprofil,
-        mit fach: alle aktiven Lehrkraefte genau dieses Fachs.
+        Zeigt passende Lehrkraefte. Modi:
+        - fach: alle aktiven Lehrkraefte genau dieses Fachs
+        - zum_profil_passend: Treffer zum Suchprofil des Schuelers
+        - sonst: alle aktiven Lehrkraefte
         """
 
-        from gui.logik.daten_logik import suche_lehrkraefte_nach_fach
+        from gui.logik.daten_logik import (suche_lehrkraefte_nach_fach,
+                                           alle_aktive_lehrkraefte)
 
         if fach:
             treffer = suche_lehrkraefte_nach_fach(fach)
             untertitel = f"{len(treffer)} Lehrkraefte im Fach {fach}"
-        else:
+        elif zum_profil_passend:
             treffer = suche_lehrkraefte(self.aktueller_benutzer)
             untertitel = f"{len(treffer)} Treffer basierend auf deinem Suchprofil"
+        else:
+            treffer = alle_aktive_lehrkraefte()
+            untertitel = f"{len(treffer)} aktive Lehrkraefte (alle Faecher)"
 
         self._leeren()
         self._kopf("Lehrkraefte finden", untertitel)
 
+        # Filterleiste: Anzeigemodus umschalten
+        filterleiste = ctk.CTkFrame(self.seite, fg_color="transparent")
+        filterleiste.pack(fill="x", padx=20, pady=(0, 6))
+        ctk.CTkButton(filterleiste, text="Zum Profil passend", width=170,
+                      fg_color="blue" if zum_profil_passend and not fach else "gray40",
+                      command=lambda: self.zu_suche(zum_profil_passend=True)).pack(side="left", padx=(0, 8))
+        ctk.CTkButton(filterleiste, text="Alle Lehrkraefte", width=170,
+                      fg_color="blue" if not zum_profil_passend and not fach else "gray40",
+                      command=lambda: self.zu_suche()).pack(side="left", padx=(0, 8))
+
+        fach_menu = ctk.CTkOptionMenu(filterleiste, values=["alle Faecher"] + FAECHER,
+                                      width=180)
+        fach_menu.set(fach if fach else "alle Faecher")
+
+        def fach_gewaehlt():
+            gewaehlt = fach_menu.get()
+            self.zu_suche(fach=None if gewaehlt == "alle Faecher" else gewaehlt,
+                          zum_profil_passend=zum_profil_passend)
+
+        fach_menu.configure(command=fach_gewaehlt)
+        fach_menu.pack(side="left", padx=(0, 8))
+
         if not treffer:
-            ctk.CTkLabel(self.seite, text="Leider keine Lehrkraefte gefunden.",
-                         text_color="gray60").pack(pady=20)
+            ctk.CTkLabel(self.seite, text="Leider keine Lehrkraefte gefunden.\n"
+                                          "Passe den Filter an oder waehle 'Alle Lehrkraefte'.",
+                         text_color="gray60", justify="left").pack(pady=20)
             ctk.CTkButton(self.seite, text="Zurueck zu den Faechern",
                           command=self.zu_faecher).pack()
             return
@@ -599,7 +628,8 @@ class Hauptfenster(ctk.CTk):
             anzeige.insert("end", "Noch keine Nachrichten.\n")
         for nachricht in verlauf:
             rolle_text = "Ich" if nachricht["von"] == self.aktueller_benutzer else nachricht["von_anzeige"]
-            anzeige.insert("end", f"[{nachricht['datum']}] {rolle_text}: {nachricht['text']}\n")
+            hinweis = " (Anfragenachricht)" if nachricht.get("aus_anfrage") else ""
+            anzeige.insert("end", f"[{nachricht['datum']}] {rolle_text}{hinweis}: {nachricht['text']}\n")
         anzeige.configure(state="disabled")
         anzeige.see("end")
 
@@ -796,15 +826,15 @@ class Hauptfenster(ctk.CTk):
                 ctk.CTkLabel(box, text=f"Fach (Angebot {index + 1})", anchor="w").pack(fill="x", pady=(8, 0))
                 fach_menu.pack(fill="x", pady=2)
                 klassen_feld = self._eingabe(box, "Klassenstufen (mit Komma)", ", ".join(map(str, angebot.get("klassenstufe", []))))
-                schultyp_menu = ctk.CTkOptionMenu(box, values=SCHULTYPEN + ["egal"])
-                schultyp_menu.set(angebot.get("schultyp") or "egal")
+                schultyp_profil_menu = ctk.CTkOptionMenu(box, values=SCHULTYPEN + ["egal"])
+                schultyp_profil_menu.set(angebot.get("schultyp") or "egal")
                 ctk.CTkLabel(box, text="Schultyp", anchor="w").pack(fill="x", pady=(8, 0))
-                schultyp_menu.pack(fill="x", pady=2)
+                schultyp_profil_menu.pack(fill="x", pady=2)
                 zeile_h = ctk.CTkFrame(box, fg_color="transparent")
                 zeile_h.pack(fill="x")
                 von_feld = self._eingabe(zeile_h, "Honorar von (Euro/h)", angebot.get("honorarVon", 0))
                 bis_feld = self._eingabe(zeile_h, "Honorar bis (Euro/h)", angebot.get("honorarBis", 0))
-                profil_felder.append((fach_menu, klassen_feld, schultyp_menu, von_feld, bis_feld))
+                profil_felder.append((fach_menu, klassen_feld, schultyp_profil_menu, von_feld, bis_feld))
 
         # --- Passwort aendern ---
         ctk.CTkLabel(form, text="Passwort aendern", font=("Arial", 15, "bold")).pack(anchor="w", pady=(14, 0))

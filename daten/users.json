@@ -53,8 +53,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Biologie",
@@ -91,8 +91,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft02": {
@@ -115,8 +115,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 1,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Chemie",
@@ -134,8 +134,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft03": {
@@ -158,8 +158,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -176,8 +176,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft04": {
@@ -200,8 +200,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Chemie",
@@ -241,8 +241,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft05": {
@@ -265,8 +265,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Wirtschaft",
@@ -293,8 +293,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft06": {
@@ -317,8 +317,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Geschichte",
@@ -345,8 +345,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft07": {
@@ -369,8 +369,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Physik",
@@ -386,8 +386,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft08": {
@@ -410,8 +410,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Französisch",
@@ -451,8 +451,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft09": {
@@ -475,8 +475,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 1,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Französisch",
@@ -501,8 +501,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft10": {
@@ -525,8 +525,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Musik",
@@ -541,8 +541,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft11": {
@@ -565,8 +565,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Musik",
@@ -594,8 +594,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft12": {
@@ -618,8 +618,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -637,8 +637,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft13": {
@@ -661,8 +661,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Informatik",
@@ -700,8 +700,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft14": {
@@ -724,8 +724,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Geschichte",
@@ -741,8 +741,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft15": {
@@ -765,8 +765,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 1,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Chemie",
@@ -793,8 +793,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft16": {
@@ -817,8 +817,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Kunst",
@@ -833,8 +833,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft17": {
@@ -857,8 +857,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 1,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -873,8 +873,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft18": {
@@ -897,8 +897,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Spanisch",
@@ -938,8 +938,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft19": {
@@ -962,8 +962,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 1,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Englisch",
@@ -992,8 +992,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft20": {
@@ -1016,8 +1016,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 1,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -1035,8 +1035,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft21": {
@@ -1059,8 +1059,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -1098,8 +1098,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft22": {
@@ -1122,8 +1122,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Chemie",
@@ -1162,8 +1162,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft23": {
@@ -1186,8 +1186,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Mathe",
@@ -1214,8 +1214,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft24": {
@@ -1238,8 +1238,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Wirtschaft",
@@ -1267,8 +1267,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft25": {
@@ -1291,8 +1291,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Geografie",
@@ -1319,8 +1319,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft26": {
@@ -1343,8 +1343,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 3,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Geschichte",
@@ -1359,8 +1359,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft27": {
@@ -1383,8 +1383,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 1,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Musik",
@@ -1414,8 +1414,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft28": {
@@ -1438,8 +1438,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -1457,8 +1457,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft29": {
@@ -1481,8 +1481,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 1,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Geschichte",
@@ -1523,8 +1523,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "lehrkraft30": {
@@ -1547,8 +1547,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "inaktiv",
-        "registrierungBezahlt": false,
+        "status": "aktiv",
+        "registrierungBezahlt": true,
         "angebotsprofile": [
             {
                 "fach": "Sport",
@@ -1587,8 +1587,8 @@
         ],
         "zahlung": {
             "betrag": 10.0,
-            "datum": "2025-11-08",
-            "status": "offen"
+            "datum": "2026-12-13",
+            "status": "bezahlt"
         }
     },
     "schueler01": {
@@ -2263,5 +2263,77 @@
             "preisVon": 10,
             "preisBis": 30
         }
-    }
+    },
+    "Fabian": {
+        "id": "053",
+        "passwort": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+        "rolle": "schueler",
+        "person": {
+            "name": "Bormeister",
+            "vorname": "Fabian",
+            "geburtsdatum": "2010-02-01",
+            "geschlecht": "m",
+            "adresse": {
+                "strasse": "n",
+                "hausnummer": "11",
+                "plz": "",
+                "ort": "Berlin"
+            },
+            "telefonnummer": "1234343",
+            "email": "232323@gmail.com"
+        },
+        "benachrichtigungsart": "E-Mail",
+        "suchprofil": {
+            "klassenstufe": 11,
+            "schultyp": "Gymnasium",
+            "schulname": "lili",
+            "faecher": [
+                "Chemie",
+                "Deutsch",
+                "Englisch",
+                "Geografie",
+                "Informatik",
+                "Mathe",
+                "Physik"
+            ],
+            "preisVon": 10,
+            "preisBis": 25,
+            "umkreisKm": 0,
+            "plz": ""
+        },
+        "kontoBezahlt": true,
+        "kontoZahlung": {
+            "betrag": 10.0,
+            "datum": "2026-12-13",
+            "status": "bezahlt"
+        }
+    },
+    "anfragen": [
+        {
+            "id": "0001",
+            "schueler": "Fabian",
+            "lehrkraft": "lehrkraft02",
+            "fach": "Chemie",
+            "nachricht": "Hallo kannst du mir bei meinen Hausaufgaben helfen?",
+            "status": "angenommen",
+            "datum": "2026-12-13",
+            "lehrkraft_anzeige": "Lukas Schmidt",
+            "schueler_anzeige": "Fabian Bormeister"
+        }
+    ],
+    "nachrichten": [
+        {
+            "von": "lehrkraft02",
+            "an": "Fabian",
+            "text": "ja gerne",
+            "datum": "13.12.2026 15:49",
+            "von_anzeige": "Lukas Schmidt"
+        },
+        {
+            "von": "Fabian",
+            "an": "lehrkraft02",
+            "text": "das freut mich",
+            "datum": "13.12.2026 15:51"
+        }
+    ]
 }

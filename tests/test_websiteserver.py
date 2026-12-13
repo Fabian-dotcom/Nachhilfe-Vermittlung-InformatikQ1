@@ -139,12 +139,18 @@ def main():
                              and b"Hallo Lena!" in antwort.data
                              and b"Hallo Vera!" in antwort.data))
 
-    # ---------- Lehrkraft sieht keine Schuelerliste ----------
-    schritt("9. Lehrkraft bekommt keine Treffer im Schuelerbereich")
+    # ---------- Lehrkraft sieht keine Schuelerprofile ----------
+    schritt("9. Suche zeigt einer Lehrkraft keine Schuelerprofile")
     antwort = TEST_CLIENT.get("/suche")
     text = antwort.data.decode("utf-8", errors="replace")
-    ergebnisse.append(pruefe("/suche zeigt Lehrkraft keine passenden Schueler",
-                             antwort.status_code == 200 and "0 Treffer" in text))
+    # Lehrkraft hat kein Suchprofil: im Modus "Zum Profil passend" muss die
+    # Trefferzahl 0 sein (Schueler koennen nicht gegenseitig gefunden werden).
+    antwort_profil = TEST_CLIENT.get("/suche?modus=profil")
+    text_profil = antwort_profil.data.decode("utf-8", errors="replace")
+    ergebnisse.append(pruefe("Modus 'Zum Profil passend' liefert 0 Treffer",
+                             "0 Treffer" in text_profil))
+    ergebnisse.append(pruefe("Keine Schuelernamen in der Trefferliste",
+                             "Lena Lernling" not in text))
 
     # ---------- Auswertung ----------
     schritt("ERGEBNIS")

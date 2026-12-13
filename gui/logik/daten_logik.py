@@ -194,7 +194,7 @@ def benutzer_registrieren(form):
         if erfolg_zahlung:
             return True, "Account erstellt! Die Registrierungsgebühr (10 Euro) wurde fiktiv bezahlt - dein Profil ist ab jetzt auffindbar."
         # Fehlerfall: Registrierung trotzdem behalten, Zahlung muss nachgeholt werden
-        return True, "Account erstellt! Zahlung konnte nicht verbucht werden - bitte im Konto nachholen."
+        return True, f"Account erstellt! {meldung_zahlung} - bitte im Konto nachholen."
 
     return True, "Account erstellt! Jetzt einloggen."
 
@@ -260,7 +260,6 @@ def suche_lehrkraefte_nach_fach(fach):
     Rückgabewert:
         list: Treffer mit Lehrkraft- und Angebotsdaten
     """
-    from verwaltung.suchdienst import Suchdienst
     dienst = _vermittlung.suchdienst
     treffer = []
     for lehrkraft in _vermittlung.datenverwaltung.alleLehrkraefte():
@@ -269,6 +268,30 @@ def suche_lehrkraefte_nach_fach(fach):
         for profil_daten in lehrkraft.get("angebotsprofile", []):
             if profil_daten.get("fach", "") != fach:
                 continue
+            treffer.append({
+                "benutzername": dienst._findeBenutzername(lehrkraft),
+                "lehrkraft": (lehrkraft.get("person", {}).get("vorname", "") + " "
+                              + lehrkraft.get("person", {}).get("name", "")).strip(),
+                "kontaktart": lehrkraft.get("kontaktart", 0),
+                "profil": profil_daten
+            })
+    return treffer
+
+
+def alle_aktive_lehrkraefte():
+    """
+    Gibt alle aktiven (bezahlten) Lehrkraefte mit allen Angebotsprofilen
+    zurueck - für die Suche ohne Suchprofil-Filter.
+
+    Rückgabewert:
+        list: Treffer mit Lehrkraft- und Angebotsdaten
+    """
+    dienst = _vermittlung.suchdienst
+    treffer = []
+    for lehrkraft in _vermittlung.datenverwaltung.alleLehrkraefte():
+        if not lehrkraft.get("registrierungBezahlt", False):
+            continue
+        for profil_daten in lehrkraft.get("angebotsprofile", []):
             treffer.append({
                 "benutzername": dienst._findeBenutzername(lehrkraft),
                 "lehrkraft": (lehrkraft.get("person", {}).get("vorname", "") + " "
@@ -552,12 +575,28 @@ def nachricht_senden(absender, empfaenger, text):
 
 def chat_verlauf(benutzername_a, benutzername_b):
     """
-    Gibt den Chat-Verlauf zweier Nutzer zurück.
+    Gibt den Chat-Verlauf zweier Nutzer zurück. Steht noch nichts im Chat,
+    wird vorangestellt die Nachricht aus der Vermittlungsanfrage des Schülers
+    angezeigt (falls er eine geschrieben hat).
 
     Rückgabewert:
-        list: Liste von Nachrichten (von, an, text, datum)
+        list: Liste von Nachrichten (von, an, text, datum, von_anzeige)
     """
     verlauf = _vermittlung.chatVerlauf(benutzername_a, benutzername_b)
     for nachricht in verlauf:
         nachricht["von_anzeige"] = _anzeige_name(nachricht["von"])
+
+    if not verlauf:
+        # Anfragenachricht des Schülers als erste Nachricht anzeigen
+        for anfrage in _vermittlung.anfragen.anfragenFuerSchueler(benutzername_a):
+            if (anfrage["lehrkraft"] == benutzername_b
+                    and anfrage.get("nachricht")):
+                verlauf.append({
+                    "von": benutzername_a,
+                    "an": benutzername_b,
+                    "text": anfrage["nachricht"],
+                    "datum": anfrage.get("datum", ""),
+                    "von_anzeige": _anzeige_name(benutzername_a),
+                    "aus_anfrage": True
+                })
     return verlauf

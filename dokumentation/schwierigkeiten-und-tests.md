@@ -143,6 +143,52 @@ Hero-Bereich auf der Startseite, Feature-Kacheln, Fußzeile mit Gebühreninfo, m
 Schriftart (Inter) und weiche Schatten/Rundungen. Die Inhaltsseiten bleiben
 übersichtlich (Karten, Tabellen, Status-Badges).
 
+### 1.9 Sichereres Passwort-Hashing statt Klartext
+
+**Schwierigkeit:** Passwörter dürfen aus Datenschutzgründen nicht im Klartext in
+der `users.json` gespeichert werden.
+
+**Lösungsansatz:** Beim Registrieren wird das Passwort mit dem Hash-Verfahren
+**SHA-256** (`hashlib.sha256(...).hexdigest()`) umgewandelt und nur dieser Hash
+gespeichert. Beim Login wird das eingegebene Passwort gleich wieder gehasht und
+nur die beiden Hash-Werte verglichen (`benutzer_anmelden()` in `daten_logik.py`).
+Ein Blick in die JSON-Datei verrät daher kein Passwort.
+
+### 1.10 Fächer-Auswahl und Suche zeigten unterschiedliche Ergebnisse
+
+**Schwierigkeit:** Die Fächerübersicht zählte z. B. "1 Lehrkraft im Fach Mathe",
+der Button führte aber zur Suche mit dem **kompletten Suchprofil** (Klassenstufe,
+Schultyp, Preis, Umkreis). Dort fiel dieselbe Lehrkraft dann wieder raus
+("keine Treffer") - für den Nutzer inkonsistent.
+
+**Lösungsansatz:** Der Button "Lehrkräfte anzeigen" übergibt jetzt das **Fach**
+(`/suche?fach=Mathe`) und die Suche zeigt dann alle aktiven Lehrkräfte genau
+dieses Fachs (neue Logik-Funktion `suche_lehrkraefte_nach_fach()`). Zusätzlich
+gibt es eine Filterleiste mit zwei Modi: "Zum Profil passend" (volle
+Suchprofil-Prüfung) und "Alle Lehrkräfte" (nur Fach, optional). Beide
+Frontends nutzen dieselben Funktionen.
+
+### 1.11 UnboundLocalError beim Speichern des Tkinter-Kontos
+
+**Schwierigkeit:** Im Tkinter-Konto-Formular hieß die Variable für den Schultyp
+im Schüler-Zweig `schultyp_menu` und im Lehrkraft-Zweig ebenfalls - die innere
+Funktion `speichern()` griff aber außerhalb ihres Gültigkeitsbereichs darauf zu
+(`UnboundLocalError: cannot access local variable 'schultyp_menu'`).
+
+**Lösungsansatz:** Die Variable im Lehrkraft-Zweig umbenannt in
+`schultyp_profil_menu`, so dass beide Zweige unterschiedliche Namen nutzen und
+der Zugriff in `speichern()` eindeutig ist.
+
+### 1.12 Anfragenachricht erschien nicht im Chat
+
+**Schwierigkeit:** Der Schüler kann beim Anfragen eine Nachricht mitschicken -
+nach dem Annehmen stand der Chat aber leer, die Nachricht war "verschwunden".
+
+**Lösungsansatz:** `chat_verlauf()` prüft jetzt: Gibt es noch **keine**
+Chat-Nachrichten zwischen beiden, wird die Nachricht aus der Vermittlungsanfrage
+als erste Nachricht angezeigt (mit dem Hinweis "Anfragenachricht"). Sobald
+echte Chat-Nachrichten existieren, zeigt der Chat nur noch diese.
+
 ---
 
 ## 2. Testszenarien und -ergebnisse

@@ -30,7 +30,8 @@ from gui.logik.daten_logik import (
     nachricht_senden,
     chat_verlauf,
     zahlungsstatus_lehrkraft,
-    suche_lehrkraefte_nach_fach
+    suche_lehrkraefte_nach_fach,
+    alle_aktive_lehrkraefte
 )
 
 # Blueprint erstellen (muss in app.py importiert und registriert werden!)
@@ -188,18 +189,26 @@ def suche():
     nutzer = daten_holen(benutzername)
 
     fach_filter = (request.args.get("fach") or "").strip()
+    modus = request.args.get("modus") or ""  # "profil" = zum Suchprofil passend
+
     if fach_filter:
         treffer = suche_lehrkraefte_nach_fach(fach_filter)
-    else:
+    elif modus == "profil":
         treffer = suche_lehrkraefte(benutzername)
+    else:
+        # Standard: alle aktiven Lehrkraefte aller Fächer
+        treffer = alle_aktive_lehrkraefte()
+
     bezahlt = nutzer.get("kontoBezahlt", False)
 
     umkreis = nutzer.get("suchprofil", {}).get("umkreisKm", 0)
     umkreis_text = f" (Umkreis: {umkreis} km)" if umkreis else ""
     if fach_filter:
         titel_text = f"Lehrkräfte im Fach {fach_filter}"
-    else:
+    elif modus == "profil":
         titel_text = "Passende Lehrkräfte zu deinem Suchprofil"
+    else:
+        titel_text = "Alle Lehrkräfte"
     hinweis_zahlung = None
     if not bezahlt and treffer:
         hinweis_zahlung = ("Die Vermittlung kostet 10 Euro. Nach deiner Zahlung wird dir "
@@ -214,6 +223,8 @@ def suche():
         umkreis_text=umkreis_text,
         titel_text=titel_text,
         fach_filter=fach_filter,
+        modus=modus,
+        faecher_liste=alle_faecher(),
         hinweis_zahlung=hinweis_zahlung
     )
 
