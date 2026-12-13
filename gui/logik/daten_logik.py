@@ -122,7 +122,9 @@ def benutzer_registrieren(form):
             schulname=(form.get("schulname") or "").strip(),
             faecher=faecher,
             preisVon=_zahl(form.get("preisVon")),
-            preisBis=_zahl(form.get("preisBis"))
+            preisBis=_zahl(form.get("preisBis")),
+            umkreisKm=_zahl(form.get("umkreisKm")),
+            plz=(form.get("plz") or "").strip()
         )
         person_objekt = Nachhilfesuchender(
             name=name,
@@ -181,9 +183,20 @@ def benutzer_registrieren(form):
         eintrag["status"] = person.pop("status")
         eintrag["registrierungBezahlt"] = person.pop("registrierungBezahlt", False)
 
-    if _vermittlung.registrieren(benutzername, eintrag):
-        return True, "Account erstellt! Jetzt einloggen."
-    return False, "Dieser Benutzername ist schon vergeben!"
+    if not _vermittlung.registrieren(benutzername, eintrag):
+        return False, "Dieser Benutzername ist schon vergeben!"
+
+    # Lehrkraft zahlt die Registrierungsgebühr von 10 Euro FIKTIV direkt
+    # bei der Registrierung - nur so wird sie bei Suchanfragen gefunden.
+    if rolle == "lehrkraft":
+        erfolg_zahlung, meldung_zahlung = _vermittlung.lehrkraftdienst.bezahleRegistrierung(
+            benutzername)
+        if erfolg_zahlung:
+            return True, "Account erstellt! Die Registrierungsgebühr (10 Euro) wurde fiktiv bezahlt - dein Profil ist ab jetzt auffindbar."
+        # Fehlerfall: Registrierung trotzdem behalten, Zahlung muss nachgeholt werden
+        return True, "Account erstellt! Zahlung konnte nicht verbucht werden - bitte im Konto nachholen."
+
+    return True, "Account erstellt! Jetzt einloggen."
 
 
 def benutzer_anmelden(benutzername, passwort):
@@ -252,20 +265,52 @@ def zahlung_starten(benutzername):
     return _vermittlung.lehrkraftdienst.pruefeZahlung(benutzername)
 
 
-def zahlung_abschliessen(benutzername, betrag=25.0):
+def zahlung_abschliessen(benutzername, betrag=10.0):
     """
-    Führt die Zahlung der Registrierungsgebühr aus und setzt den
-    Status der Lehrkraft auf "aktiv".
+    Führt die Zahlung der Registrierungs- bzw. Jahresgebühr aus und setzt
+    den Status der Lehrkraft auf "aktiv".
 
     Rückgabewert:
         tuple: (erfolg: bool, nachricht: str)
     """
     eintrag = daten_holen(benutzername)
     if eintrag.get("rolle") != "lehrkraft":
-        return False, "Nur Lehrkräfte können die Registrierung bezahlen!"
-    if _vermittlung.lehrkraftdienst.pruefeZahlung(benutzername):
-        return False, "Die Registrierung ist schon bezahlt!"
-    return _vermittlung.lehrkraftdienst.bezahleRegistrierung(benutzername, betrag)
+        return False, "Nur Lehrkräfte können die Gebühr bezahlen!"
+    if not _vermittlung.lehrkraftdienst.pruefeZahlung(benutzername):
+        # Erstregistrierung
+        return _vermittlung.lehrkraftdienst.bezahleRegistrierung(benutzername, betrag)
+    # Bereits bezahlt und aktuell -> Jahresbeitrag nachziehen
+    return _vermittlung.lehrkraftdienst.bezahleJahresbeitrag(benutzername, betrag)
+
+
+def zahlungsstatus_lehrkraft(benutzername):
+    """
+    Gibt den Zahlungsstatus einer Lehrkraft zurück.
+
+    Rückgabewert:
+        dict: bezahlt, aktuell, ablaufdatum_text, status
+    """
+    from datetime import date, timedelta
+
+    eintrag = daten_holen(benutzername)
+    if eintrag.get("rolle") != "lehrkraft":
+        return {}
+    dienst = _vermittlung.lehrkraftdienst
+    zahlung_daten = eintrag.get("zahlung", {}) or {}
+    ablauf_text = "-"
+    datum_text = zahlung_daten.get("datum", "")
+    if datum_text:
+        try:
+            ablauf = date.fromisoformat(datum_text) + timedelta(days=dienst.GUELTIGKEIT_TAGE)
+            ablauf_text = ablauf.strftime("%d.%m.%Y")
+        except ValueError:
+            pass
+    return {
+        "bezahlt": bool(eintrag.get("registrierungBezahlt", False)),
+        "aktuell": dienst.istZahlungAktuell(eintrag) if eintrag.get("registrierungBezahlt") else False,
+        "ablaufdatum": ablauf_text,
+        "status": eintrag.get("status", "")
+    }
 
 
 # ------------------------------------------------------------------
@@ -362,6 +407,13 @@ def suchprofil_faecher_aktualisieren(benutzername, faecher):
     return True, "Suchprofil aktualisiert: keine Fächer ausgewählt"
 
 
+def suchprofil_aktualisieren_gesamt(benutzername, form):
+    """
+    Alias auf profil_aktualisieren - aktualisiert Suchprofil inkl. Umkreis.
+    """
+    return profil_aktualisieren(benutzername, form)
+
+
 def profil_aktualisieren(benutzername, form):
     """
     Aktualisiert die persönlichen Daten (und rollenspezifisch das Such- bzw.
@@ -401,6 +453,8 @@ def profil_aktualisieren(benutzername, form):
         suchprofil["schulname"] = (form.get("schulname") or "").strip()
         suchprofil["preisVon"] = _zahl(form.get("preisVon"))
         suchprofil["preisBis"] = _zahl(form.get("preisBis"))
+        suchprofil["umkreisKm"] = _zahl(form.get("umkreisKm"))
+        suchprofil["plz"] = (form.get("suchplz") or person.get("adresse", {}).get("plz", "") or "").strip()
 
         faecher_roh = form.getlist("faecher") if hasattr(form, "getlist") else [form.get("faecher") or ""]
         faecher = [f.strip() for f in faecher_roh if f and f.strip()]
@@ -428,7 +482,7 @@ def profil_aktualisieren(benutzername, form):
     return True, "Profil erfolgreich aktualisiert!"
 
 
-def schueler_konto_bezahlen(benutzername, betrag=9.99):
+def schueler_konto_bezahlen(benutzername, betrag=10.0):
     """
     Schüler bezahlt die Vermittlungsgebühr und schaltet damit
     Kontaktdaten freischalten.

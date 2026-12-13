@@ -28,7 +28,8 @@ from gui.logik.daten_logik import (
     profil_aktualisieren,
     chat_partner,
     nachricht_senden,
-    chat_verlauf
+    chat_verlauf,
+    zahlungsstatus_lehrkraft
 )
 
 # Blueprint erstellen (muss in app.py importiert und registriert werden!)
@@ -183,14 +184,25 @@ def suche():
     if "aktueller_benutzer" not in session:
         return redirect("/login")
     benutzername = session["aktueller_benutzer"]
+    nutzer = daten_holen(benutzername)
     treffer = suche_lehrkraefte(benutzername)
-    bezahlt = daten_holen(benutzername).get("kontoBezahlt", False)
+    bezahlt = nutzer.get("kontoBezahlt", False)
+
+    umkreis = nutzer.get("suchprofil", {}).get("umkreisKm", 0)
+    umkreis_text = f" (Umkreis: {umkreis} km)" if umkreis else ""
+    hinweis_zahlung = None
+    if not bezahlt and treffer:
+        hinweis_zahlung = ("Die Vermittlung kostet 10 Euro. Nach deiner Zahlung wird dir "
+                           "die Liste potenzieller Lehrkräfte entsprechend deiner "
+                           "Benachrichtigungsart zugestellt.")
     return render_template(
         "suche.html",
         username=benutzername,
         treffer=treffer,
         anzahl=len(treffer),
-        konto_bezahlt=bezahlt
+        konto_bezahlt=bezahlt,
+        umkreis_text=umkreis_text,
+        hinweis_zahlung=hinweis_zahlung
     )
 
 
@@ -311,22 +323,25 @@ def anfrage_entscheidung(anfrage_id, entscheidung):
     )
 
 
-# --- SCREEN 6: Bezahlvorgang der Registrierung (Lehrkraft) ---
+# --- SCREEN 6: Bezahlvorgang der Gebühren (Lehrkraft) ---
 @haupt_bp.route("/zahlung", methods=["GET", "POST"])
 def zahlung():
-    """Simuliert den Bezahlvorgang der Registrierungsgebühr."""
+    """Simuliert den Bezahlvorgang der Registrierungs-/Jahresgebühr."""
     if "aktueller_benutzer" not in session:
         return redirect("/login")
     benutzername = session["aktueller_benutzer"]
 
+    if daten_holen(benutzername).get("rolle") != "lehrkraft":
+        return redirect("/dashboard")
+
     if request.method == "POST":
         erfolg, nachricht = zahlung_abschliessen(benutzername)
         return render_template("zahlung.html", username=benutzername,
-                               erfolg=erfolg, nachricht=nachricht, bezahlt=erfolg)
+                               erfolg=erfolg, nachricht=nachricht,
+                               zahlungsstatus=zahlungsstatus_lehrkraft(benutzername))
 
-    bezahlt = zahlung_starten(benutzername)
     return render_template("zahlung.html", username=benutzername,
-                           bezahlt=bezahlt)
+                           zahlungsstatus=zahlungsstatus_lehrkraft(benutzername))
 
 
 # --- SCREEN 7: Konto (persönliche Daten) ---

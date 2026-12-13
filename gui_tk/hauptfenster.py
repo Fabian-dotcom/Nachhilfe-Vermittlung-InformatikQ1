@@ -233,6 +233,11 @@ class Hauptfenster(ctk.CTk):
         preis_von_feld = self._eingabe(zeile7, "Preis von (Euro/h)", 10)
         preis_bis_feld = self._eingabe(zeile7, "Preis bis (Euro/h)", 20)
 
+        zeile8 = ctk.CTkFrame(schueler_box, fg_color="transparent")
+        zeile8.pack(fill="x")
+        umkreis_feld = self._eingabe(zeile8, "Umkreis in km (0 = egal)", 0)
+        such_plz_feld = self._eingabe(zeile8, "PLZ fuer Umkreissuche", "")
+
         # --- Lehrkraft-Spezifisch: Angebotsprofil ---
         lehrkraft_box = ctk.CTkFrame(form, fg_color="transparent")
         ctk.CTkLabel(lehrkraft_box, text="Angebotsprofil", font=("Arial", 15, "bold")).pack(anchor="w", pady=(8, 0))
@@ -284,7 +289,9 @@ class Hauptfenster(ctk.CTk):
                     "schulname": schulname_feld.get().strip(),
                     "faecher": [fach for fach, var in zip(FAECHER, fach_variablen) if var.get()],
                     "preisVon": preis_von_feld.get().strip(),
-                    "preisBis": preis_bis_feld.get().strip()
+                    "preisBis": preis_bis_feld.get().strip(),
+                    "umkreisKm": umkreis_feld.get().strip(),
+                    "plz": such_plz_feld.get().strip()
                 })
             else:
                 daten.update({
@@ -485,7 +492,7 @@ class Hauptfenster(ctk.CTk):
                         erfolg, meldung = schueler_konto_bezahlen(self.aktueller_benutzer)
                         self._meldung(meldung, erfolg)
                         self.zu_meine_anfragen()
-                    ctk.CTkButton(karte, text="Kontakt freischalten (9,99 Euro)", width=200,
+                    ctk.CTkButton(karte, text="Kontakt freischalten (10 Euro)", width=200,
                                   fg_color="orange", command=bezahlen).pack(side="right", padx=12, pady=8)
 
         if not anfragen:
@@ -497,7 +504,7 @@ class Hauptfenster(ctk.CTk):
                 erfolg, meldung = schueler_konto_bezahlen(self.aktueller_benutzer)
                 self._meldung(meldung, erfolg)
                 self.zu_meine_anfragen()
-            ctk.CTkButton(self.seite, text="Jetzt 9,99 Euro bezahlen (Konto freischalten)",
+            ctk.CTkButton(self.seite, text="Jetzt 10 Euro bezahlen (Konto freischalten)",
                           fg_color="orange", command=bezahlen_alle).pack(pady=10)
 
     # ------------------------------------------------------------------
@@ -651,19 +658,37 @@ class Hauptfenster(ctk.CTk):
     # ------------------------------------------------------------------
 
     def zu_zahlung(self):
-        from gui.logik.daten_logik import zahlung_starten, zahlung_abschliessen
+        from gui.logik.daten_logik import zahlung_starten, zahlung_abschliessen, zahlungsstatus_lehrkraft
 
         self._leeren()
-        self._kopf("Registrierung bezahlen", "Einmalige Registrierungsgebuehr von 25 Euro")
+        self._kopf("Gebuehren bezahlen", "Registrierung 10 Euro (einmalig) - Jahresbeitrag 10 Euro")
+
+        zahlungsstatus = zahlungsstatus_lehrkraft(self.aktueller_benutzer)
 
         karte = ctk.CTkFrame(self.seite)
         karte.pack(padx=20, pady=10, fill="x")
 
-        if zahlung_starten(self.aktueller_benutzer):
-            ctk.CTkLabel(karte, text="Registrierung bereits bezahlt - dein Profil ist aktiv.",
-                         font=("Arial", 15, "bold"), text_color="green").pack(padx=16, pady=16)
+        if zahlung_starten(self.aktueller_benutzer) and zahlungsstatus.get("aktuell"):
+            ctk.CTkLabel(karte, text="Alles bezahlt - dein Profil ist aktiv.",
+                         font=("Arial", 15, "bold"), text_color="green").pack(padx=16, pady=8)
+            ctk.CTkLabel(karte, text=f"Zahlung gueltig bis: {zahlungsstatus.get('ablaufdatum', '-')}",
+                         text_color="gray60").pack(padx=16, pady=(0, 8))
+            ctk.CTkLabel(karte, text="Jahr nach dem letzten Zahlungseingang wird dein Profil\n"
+                                     "automatisch deaktiviert - dann hier 10 Euro Jahresbeitrag zahlen.",
+                         text_color="gray60", justify="left").pack(padx=16, pady=(0, 14))
+            ctk.CTkButton(karte, text="10 Euro Jahresbeitrag im Voraus zahlen",
+                         command=bezahlen).pack(padx=16, pady=(0, 14), fill="x")
+        elif zahlungsstatus.get("bezahlt") and not zahlungsstatus.get("aktuell"):
+            ctk.CTkLabel(karte, text="Jahresbeitrag faellig - Profil deaktiviert!",
+                         font=("Arial", 15, "bold"), text_color="red").pack(padx=16, pady=(14, 6), anchor="w")
+            ctk.CTkLabel(karte, text="Deine letzte Zahlung ist laenger als ein Jahr her.\n"
+                                     "Zahle 10 Euro, um wieder auffindbar zu sein.",
+                         justify="left").pack(padx=16, pady=(0, 14), anchor="w")
+            ctk.CTkButton(karte, text="10 Euro Jahresbeitrag jetzt bezahlen",
+                         command=bezahlen).pack(padx=16, pady=(0, 14), fill="x")
         else:
-            ctk.CTkLabel(karte, text="Bezahle die Registrierungsgebuehr, um dein Angebot zu aktivieren.",
+            ctk.CTkLabel(karte, text="Bezahle die Registrierungsgebuehr von 10 Euro,\n"
+                                     "damit Schueler dich finden koennen.",
                          justify="left").pack(padx=16, pady=(14, 6), anchor="w")
 
             def bezahlen():
@@ -671,7 +696,7 @@ class Hauptfenster(ctk.CTk):
                 self._meldung(nachricht, erfolg)
                 self.zu_zahlung()
 
-            ctk.CTkButton(karte, text="Jetzt 25 Euro bezahlen", command=bezahlen).pack(padx=16, pady=(0, 14), fill="x")
+            ctk.CTkButton(karte, text="Jetzt 10 Euro bezahlen", command=bezahlen).pack(padx=16, pady=(0, 14), fill="x")
 
     # ------------------------------------------------------------------
     # SCREEN 7: Konto mit Profilbearbeitung
@@ -740,6 +765,11 @@ class Hauptfenster(ctk.CTk):
             preis_von_feld = self._eingabe(zeile5, "Preis von (Euro/h)", sp.get("preisVon", 0))
             preis_bis_feld = self._eingabe(zeile5, "Preis bis (Euro/h)", sp.get("preisBis", 0))
 
+            zeile6 = ctk.CTkFrame(form, fg_color="transparent")
+            zeile6.pack(fill="x")
+            umkreis_feld = self._eingabe(zeile6, "Umkreis in km (0 = egal)", sp.get("umkreisKm", 0))
+            such_plz_feld = self._eingabe(zeile6, "PLZ fuer Umkreissuche", sp.get("plz", ""))
+
         # --- Lehrkraft: Angebotsprofile bearbeiten ---
         else:
             ctk.CTkLabel(form, text="Meine Angebotsprofile", font=("Arial", 15, "bold")).pack(anchor="w", pady=(14, 0))
@@ -788,7 +818,9 @@ class Hauptfenster(ctk.CTk):
                     "schulname": schulname_feld.get().strip(),
                     "faecher": [fach for fach, var in zip(FAECHER, fach_variablen) if var.get()],
                     "preisVon": preis_von_feld.get().strip(),
-                    "preisBis": preis_bis_feld.get().strip()
+                    "preisBis": preis_bis_feld.get().strip(),
+                    "umkreisKm": umkreis_feld.get().strip(),
+                    "suchplz": such_plz_feld.get().strip()
                 })
             else:
                 index = 0

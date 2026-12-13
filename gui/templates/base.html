@@ -1,33 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SORGENLOS – Nachhilfe-Plattform</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block titel %}SORGENLOS – Nachhilfe-Vermittlung{% endblock %}
+    </title>
     <!-- Flask bindet so die CSS-Datei aus dem 'static'-Ordner ein -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
 
-<body>
+  <body>
+    <!-- Kopfleiste mit Logo und Navigation (eingeloggt) -->
+    <header class="topbar">
+      <a class="topbar-marke" href="/"
+        >SORGENLOS<span class="topbar-punkt">.</span></a
+      >
+      <nav class="topbar-nav">
+        {% if session.get('aktueller_benutzer') %}
+        <span class="topbar-nutzer"
+          >{{ session.get('aktueller_benutzer') }}</span
+        >
+        <a href="/dashboard">Dashboard</a>
+        <a href="/konto">Mein Konto</a>
+        <a href="/logout" class="topbar-logout">Ausloggen</a>
+        {% else %}
+        <a href="/login">Einloggen</a>
+        <a href="/register" class="topbar-registrieren">Registrieren</a>
+        {% endif %}
+      </nav>
+    </header>
 
-    <div class="container {% block container_class %}{% endblock %}">
-        <div class="logo">SORGENLOS</div>
-        <p class="subtitle">Deine digitale Nachhilfe-Vermittlung</p>
-
+    <main class="seiteninhalt">
+      <div class="container {% block container_class %}{% endblock %}">
         <!-- Automatische Anzeige von Python-Fehlermeldungen oder Erfolgsmeldungen -->
         {% if error %}
         <div class="alert alert-error">{{ error }}</div>
-        {% endif %}
-
-        {% if success %}
+        {% endif %} {% if success %}
         <div class="alert alert-success">{{ success }}</div>
         {% endif %}
 
         <!-- Hier wird der Inhalt des jeweiligen Screens eingefügt -->
         {% block content %}{% endblock %}
-    </div>
+      </div>
+    </main>
 
-</body>
-
+    <footer class="seitenfuss">
+      SORGENLOS &middot; Nachhilfe-Vermittlung &middot; Vermittlung
+      10&nbsp;&euro; &middot; Registrierung Lehrkraft 10&nbsp;&euro;
+    </footer>
+  </body>
 </html>

@@ -9,6 +9,7 @@ mit Angebotsprofilen von Lehrkräften ab.
 
 from fachklassen.suchprofil import Suchprofil
 from fachklassen.angebotsprofil import Angebotsprofil
+from verwaltung.geodienst import GeoDienst
 
 
 class Suchdienst:
@@ -22,6 +23,7 @@ class Suchdienst:
         """
 
         self.datenverwaltung = datenverwaltung
+        self.geodienst = GeoDienst()
 
     def findeTreffer(self, suchprofil: Suchprofil) -> list:
         """
@@ -41,7 +43,7 @@ class Suchdienst:
         for lehrkraft in self.datenverwaltung.alleLehrkraefte():
             for profil_daten in lehrkraft.get("angebotsprofile", []):
                 profil = Angebotsprofil.ausDict(profil_daten)
-                if self.istTreffer(suchprofil, profil):
+                if self.istTreffer(suchprofil, profil) and self.istImUmkreis(suchprofil, lehrkraft):
                     treffer.append({
                         "benutzername": self._findeBenutzername(lehrkraft),
                         "lehrkraft": lehrkraft.get("person", {}).get("vorname", "") + " "
@@ -72,6 +74,22 @@ class Suchdienst:
             if angebot.honorarVon > suchprofil.preisBis or angebot.honorarBis < suchprofil.preisVon:
                 return False
         return True
+
+    def istImUmkreis(self, suchprofil: Suchprofil, lehrkraft_eintrag: dict) -> bool:
+        """
+        Prüft, ob die Lehrkraft innerhalb des gewünschten Umkreises liegt.
+        Kein Umkreis angegeben (0) -> keine Einschränkung.
+        """
+
+        plz_schueler = suchprofil.plz
+        umkreis = suchprofil.umkreisKm
+        if not umkreis:
+            return True
+        if not plz_schueler:
+            # Ohne Schüler-PLZ kann kein Umkreis geprüft werden -> keine Einschränkung
+            return True
+        plz_lehrkraft = lehrkraft_eintrag.get("person", {}).get("adresse", {}).get("plz", "")
+        return self.geodienst.istImUmkreis(plz_schueler, plz_lehrkraft, umkreis)
 
     def _findeBenutzername(self, eintrag: dict) -> str:
         """

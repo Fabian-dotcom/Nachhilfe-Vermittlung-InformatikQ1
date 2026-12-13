@@ -6,16 +6,19 @@
     <div class="dash-header">
         <div>
             <h2>Passende Lehrkr&auml;fte</h2>
-            <span class="hinweis">{{ anzahl }} Treffer basierend auf deinem Suchprofil</span>
+            <span class="hinweis">{{ anzahl }} Treffer basierend auf deinem Suchprofil{{ umkreis_text }}</span>
         </div>
-        <div>
-            <a href="/zahlung" class="btn btn-outline">Zahlung</a>
-            <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck</a>
-        </div>
+        <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck</a>
     </div>
 
     {% if erfolg is defined and meldung is defined %}
         <div class="meldung {{ 'erfolg' if erfolg else 'fehler' }}">{{ meldung }}</div>
+    {% endif %}
+
+    {% if hinweis_zahlung %}
+    <div class="card hinweis-karte">
+        <strong>Zahlungshinweis:</strong> {{ hinweis_zahlung }}
+    </div>
     {% endif %}
 
     {% if treffer %}

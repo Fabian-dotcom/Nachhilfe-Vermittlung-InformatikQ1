@@ -1,16 +1,43 @@
-{% extends "base.html" %}
+{% extends "base.html" %} {% block titel %}SORGENLOS – Deine
+Nachhilfe-Vermittlung{% endblock %} {% block content %}
+<section class="hero">
+  <h1>Nachhilfe finden.<br />Ohne Sorgen.</h1>
+  <p class="hero-text">
+    Schüler/-innen mit Nachhilfebedarf und Lehrkräfte treffen sich hier: Profile
+    anlegen, passende Gegenstelle finden, anfragen, chatten &ndash; fertig.
+  </p>
+  <div class="hero-aktionen">
+    <a href="/register" class="btn btn-primary">Jetzt registrieren</a>
+    <a href="/login" class="btn btn-outline">Einloggen</a>
+  </div>
+</section>
 
-{% block content %}
-    <div style="text-align: center; margin-bottom: 1.5rem;">
-        <h2>Willkommen!</h2>
-        <p style="color: var(--text-muted); margin-top: 0.5rem;">
-            Finde schnell und unkompliziert passende Lernunterstützung.
-        </p>
-    </div>
-
-    <!-- Weiterleitung zu Screen 2A -->
-    <a href="/login" class="btn btn-primary">Einloggen</a>
-
-    <!-- Weiterleitung zu Screen 2B -->
-    <a href="/register" class="btn btn-outline">Registrieren</a>
+<section class="features">
+  <div class="feature">
+    <div class="feature-ikon">&#127891;</div>
+    <h3>F&uuml;r Sch&uuml;ler/-innen</h3>
+    <p>
+      Suchprofil anlegen (F&auml;cher, Klassenstufe, Preis, Umkreis) und
+      passende Lehrkr&auml;fte finden. Registrierung kostenlos &ndash;
+      Vermittlung 10&nbsp;&euro;.
+    </p>
+  </div>
+  <div class="feature">
+    <div class="feature-ikon">&#128218;</div>
+    <h3>F&uuml;r Lehrkr&auml;fte</h3>
+    <p>
+      Angebotsprofile mit Fach, Klassenstufe und Honorar anlegen. Fiktive
+      Registrierungsgeb&uuml;hr 10&nbsp;&euro;, j&auml;hrliche Geb&uuml;hr
+      10&nbsp;&euro;.
+    </p>
+  </div>
+  <div class="feature">
+    <div class="feature-ikon">&#128172;</div>
+    <h3>direkt verbunden</h3>
+    <p>
+      Anfrage senden, Gegenstelle akzeptiert, Chat &ouml;ffnet sich &ndash; so
+      funktioniert das Kennenlernen.
+    </p>
+  </div>
+</section>
 {% endblock %}

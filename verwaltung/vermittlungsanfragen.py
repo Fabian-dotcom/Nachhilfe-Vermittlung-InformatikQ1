@@ -155,10 +155,11 @@ class Vermittlungsanfragen:
                 return True
         return False
 
-    def schuelerBezahltSetzen(self, schuelername: str, betrag: float = 9.99) -> tuple:
+    def schuelerBezahltSetzen(self, schuelername: str, betrag: float = 10.0) -> tuple:
         """
-        Markiert das Schüler-Konto als bezahlt (Vermittlungsgebühr).
-        Erst nach dieser Zahlung werden Kontaktdaten freigeschaltet.
+        Markiert das Schüler-Konto als bezahlt (Vermittlungsgebühr 10 Euro).
+        Erst nach dieser Zahlung werden Kontaktdaten freigeschaltet und
+        die Trefferliste entsprechend der Benachrichtigungsart "zugestellt".
 
         Rückgabewert:
             tuple: (erfolg: bool, nachricht: str)
@@ -177,7 +178,40 @@ class Vermittlungsanfragen:
             "status": "bezahlt"
         }
         self.datenverwaltung.speichern()
-        return True, "Konto freigeschaltet! Kontaktdaten kannst du jetzt einsehen."
+
+        # Benachrichtigungsart: Zustellung der Trefferliste simulieren
+        art = schueler.get("benachrichtigungsart", "E-Mail")
+        self._stelleTrefferlisteZu(schuelername, art)
+        return True, ("Konto freigeschaltet! Die Liste potenzieller Lehrkräfte "
+                      f"wird per {art} zugestellt.")
+
+    def _stelleTrefferlisteZu(self, schuelername: str, art: str):
+        """
+        Zustellung der Trefferliste entsprechend der Benachrichtigungsart
+        (Telefon/Email/Post) - simuliert über das Mail-Programm.
+        """
+
+        from verwaltung.mailprogramm import Mailprogramm
+        schueler = self.datenverwaltung.hole(schuelername)
+        person = schueler.get("person", {})
+        empfaenger = f"{person.get('vorname', '')} {person.get('name', '')}".strip()
+
+        mailprogramm = Mailprogramm()
+        if art in ("E-Mail", "Email", "email"):
+            mailprogramm.sendeMail(
+                person.get("email", ""),
+                "Deine Liste potenzieller Lehrkräfte",
+                (f"Hallo {empfaenger},\n\ndeine Zahlung von 10 Euro ist eingegangen. "
+                 "Deine persönliche Liste mit potenziellen Lehrkräften findest "
+                 "du im Anhang / in deinem Konto auf SORGENLOS.\n\nDein SORGENLOS-Team")
+            )
+        elif art == "Telefon":
+            print(f"[TELEFON] Trefferliste wird {empfaenger} ({person.get('telefonnummer', '')}) "
+                  "telefonisch mitgeteilt.")
+        else:  # Post
+            print(f"[POST] Trefferliste wird an {empfaenger} "
+                  f"({person.get('adresse', {}).get('plz', '')} "
+                  f"{person.get('adresse', {}).get('ort', '')}) per Post geschickt.")
 
     def anfrageMitId(self, anfrage_id: str) -> dict:
         """

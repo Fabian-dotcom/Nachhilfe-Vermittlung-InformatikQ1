@@ -66,8 +66,8 @@ def main():
     # ---------- Registrierung ----------
     schritt("1. Registrierung per Website-Formular")
     antwort = TEST_CLIENT.post("/register", data=FORM_LEHRKRAFT)
-    ergebnisse.append(pruefe("Lehrkraft-Registrierung erfolgreich (Login erreicht)",
-                             antwort.status_code == 200 and b"Jetzt einloggen" in antwort.data))
+    ergebnisse.append(pruefe("Lehrkraft-Registrierung erfolgreich (10 Euro fiktiv bezahlt)",
+                             antwort.status_code == 200 and b"fiktiv bezahlt" in antwort.data))
     antwort = TEST_CLIENT.post("/register", data=FORM_SCHUELER)
     ergebnisse.append(pruefe("Schueler-Registrierung erfolgreich",
                              antwort.status_code == 200 and b"Jetzt einloggen" in antwort.data))

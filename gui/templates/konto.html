@@ -121,6 +121,17 @@
                     <input type="number" id="preisBis" name="preisBis" min="0" value="{{ profil.suchprofil.preisBis }}">
                 </div>
             </div>
+            <div class="form-zeile">
+                <div class="form-group">
+                    <label for="umkreisKm">Umkreis in km (0 = egal)</label>
+                    <input type="number" id="umkreisKm" name="umkreisKm" min="0" value="{{ profil.suchprofil.umkreisKm or 0 }}">
+                </div>
+                <div class="form-group">
+                    <label for="suchplz">PLZ f&uuml;r Umkreissuche</label>
+                    <input type="text" id="suchplz" name="suchplz" maxlength="5"
+                           value="{{ profil.suchprofil.plz or profil.person.adresse.plz }}" placeholder="z.B. 50667">
+                </div>
+            </div>
             {% else %}
             <h3 class="abschnitt-titel" style="margin-top: 1.2rem;">Meine Angebotsprofile</h3>
             {% for angebot in profil.angebotsprofile %}

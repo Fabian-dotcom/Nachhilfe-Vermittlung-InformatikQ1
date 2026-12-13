@@ -22,6 +22,7 @@ class Vermittlung:
         from verwaltung.vermittlungsanfragen import Vermittlungsanfragen
         from verwaltung.fachverwaltung import Fachverwaltung
         from verwaltung.nachrichten import Nachrichten
+        from verwaltung.mailprogramm import Mailprogramm
 
         self.datenverwaltung = Datenverwaltung()
         self.suchdienst = Suchdienst(self.datenverwaltung)
@@ -29,7 +30,10 @@ class Vermittlung:
         self.anfragen = Vermittlungsanfragen(self.datenverwaltung)
         self.nachrichten = Nachrichten(self.datenverwaltung)
         self.fachverwaltung = Fachverwaltung(self.datenverwaltung)
+        self.mailprogramm = Mailprogramm()
         self.laden()
+        # Jahresprüfung: abgelaufene Lehrkräfte automatisch deaktivieren
+        self.lehrkraftdienst.pruefeAlleJaehrlicheZahlung()
 
     def laden(self) -> dict:
         """
@@ -93,7 +97,7 @@ class Vermittlung:
 
         return self.anfragen.istKontaktErlaubt(schuelername, lehrkraftname)
 
-    def schuelerBezahltSetzen(self, schuelername: str, betrag: float = 9.99) -> tuple:
+    def schuelerBezahltSetzen(self, schuelername: str, betrag: float = 10.0) -> tuple:
         """
         Schüler bezahlt die Vermittlungsgebühr (Kontaktfreischaltung).
         """
@@ -120,6 +124,13 @@ class Vermittlung:
         """
 
         return self.nachrichten.chatPartner(benutzername)
+
+    def jahresbeitragBezahlen(self, lehrkraftname: str, betrag: float = 10.0) -> tuple:
+        """
+        Lehrkraft zahlt den jährlichen Beitrag von 10 Euro (fiktiv).
+        """
+
+        return self.lehrkraftdienst.bezahleJahresbeitrag(lehrkraftname, betrag)
 
     def faecherMitAnzahl(self) -> dict:
         """

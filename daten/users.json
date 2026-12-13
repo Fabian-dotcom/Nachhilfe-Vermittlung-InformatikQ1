@@ -1,107 +1,4 @@
 {
-    "testschueler": {
-        "id": "001",
-        "passwort": "23d47445adfb8991789b459b6ba1b974d727d310aa9d80b7c2875b9430c0ba25",
-        "rolle": "schueler",
-        "person": {
-            "name": "Muster",
-            "vorname": "Max",
-            "geburtsdatum": "2010-01-01",
-            "geschlecht": "m",
-            "adresse": {
-                "strasse": "Weg 1",
-                "hausnummer": "1",
-                "plz": "12345",
-                "ort": "Berlin"
-            },
-            "telefonnummer": "0123",
-            "email": "max@test.de",
-            "benachrichtigungsart": "E-Mail"
-        },
-        "benachrichtigungsart": "E-Mail",
-        "suchprofil": {
-            "klassenstufe": 7,
-            "schultyp": "Gymnasium",
-            "schulname": "GS Test",
-            "faecher": [
-                "Mathe",
-                "Physik"
-            ],
-            "preisVon": 10,
-            "preisBis": 25
-        }
-    },
-    "testlehrer": {
-        "id": "002",
-        "passwort": "23d47445adfb8991789b459b6ba1b974d727d310aa9d80b7c2875b9430c0ba25",
-        "rolle": "lehrkraft",
-        "person": {
-            "name": "Lehrer",
-            "vorname": "Erika",
-            "geburtsdatum": "",
-            "geschlecht": "",
-            "adresse": {
-                "strasse": "Str 2",
-                "hausnummer": "2",
-                "plz": "54321",
-                "ort": "Köln"
-            },
-            "telefonnummer": "0456",
-            "email": "erika@test.de"
-        },
-        "benachrichtigungsart": "E-Mail",
-        "angebotsprofile": [
-            {
-                "fach": "Mathe",
-                "klassenstufe": [
-                    5,
-                    6,
-                    7
-                ],
-                "schultyp": "Gymnasium",
-                "honorarVon": 15,
-                "honorarBis": 20
-            }
-        ],
-        "kontaktart": 0,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
-        "zahlung": {
-            "betrag": 25.0,
-            "datum": "2026-12-07",
-            "status": "bezahlt"
-        }
-    },
-    "testschueler2": {
-        "id": "003",
-        "passwort": "30c952fab122c3f9759f02a6d95c3758b246b4fee239957b2d4fee46e26170c4",
-        "rolle": "schueler",
-        "person": {
-            "name": "Zwei",
-            "vorname": "Test",
-            "geburtsdatum": "",
-            "geschlecht": "",
-            "adresse": {
-                "strasse": "S",
-                "hausnummer": "1",
-                "plz": "1",
-                "ort": "O"
-            },
-            "telefonnummer": "",
-            "email": ""
-        },
-        "benachrichtigungsart": "E-Mail",
-        "suchprofil": {
-            "klassenstufe": 7,
-            "schultyp": "",
-            "schulname": "",
-            "faecher": [
-                "Mathe"
-            ],
-            "preisVon": 0,
-            "preisBis": 0
-        }
-    },
     "Jörgen": {
         "id": "004",
         "passwort": "a7819a303502d520f66ee70ebb9c90bd6972d1aa6cb4265c705a8a528857d984",
@@ -156,8 +53,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Biologie",
@@ -213,8 +110,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 1,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Chemie",
@@ -251,8 +148,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -288,8 +185,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Chemie",
@@ -348,8 +245,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Wirtschaft",
@@ -395,8 +292,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Geschichte",
@@ -442,8 +339,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Physik",
@@ -478,8 +375,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Französisch",
@@ -538,8 +435,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 1,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Französisch",
@@ -583,8 +480,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Musik",
@@ -618,8 +515,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Musik",
@@ -666,8 +563,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -704,8 +601,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Informatik",
@@ -762,8 +659,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Geschichte",
@@ -798,8 +695,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 1,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Kunst",
@@ -845,8 +742,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Kunst",
@@ -880,8 +777,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 1,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -915,8 +812,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Spanisch",
@@ -975,8 +872,8 @@
         },
         "benachrichtigungsart": "E-Mail",
         "kontaktart": 1,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Englisch",
@@ -1024,8 +921,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 1,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -1062,8 +959,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -1120,8 +1017,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Chemie",
@@ -1179,8 +1076,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Mathe",
@@ -1226,8 +1123,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Wirtschaft",
@@ -1274,8 +1171,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Geografie",
@@ -1321,8 +1218,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 3,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Geschichte",
@@ -1356,8 +1253,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 1,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Musik",
@@ -1406,8 +1303,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Latein",
@@ -1444,8 +1341,8 @@
         },
         "benachrichtigungsart": "Post",
         "kontaktart": 1,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Geschichte",
@@ -1505,8 +1402,8 @@
         },
         "benachrichtigungsart": "Telefon",
         "kontaktart": 2,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
+        "status": "inaktiv",
+        "registrierungBezahlt": false,
         "angebotsprofile": [
             {
                 "fach": "Sport",
@@ -1577,12 +1474,7 @@
         "aufgaben": [
             "Physik"
         ],
-        "kontoBezahlt": true,
-        "kontoZahlung": {
-            "betrag": 9.99,
-            "datum": "2026-12-07",
-            "status": "bezahlt"
-        }
+        "kontoBezahlt": false
     },
     "schueler02": {
         "id": "036",
@@ -2193,40 +2085,6 @@
             "preisBis": 20
         }
     },
-    "anfragen": [
-        {
-            "id": "0001",
-            "schueler": "lauf_test_schueler",
-            "lehrkraft": "lauf_test_lehrer",
-            "fach": "Mathe",
-            "nachricht": "Hi",
-            "status": "angenommen",
-            "datum": "2026-12-07",
-            "schueler_anzeige": "Lauf Test"
-        },
-        {
-            "id": "0002",
-            "schueler": "schueler01",
-            "lehrkraft": "lehrkraft15",
-            "fach": "Spanisch",
-            "nachricht": "test",
-            "status": "angenommen",
-            "datum": "2026-12-07",
-            "schueler_anzeige": "Ole Winter",
-            "lehrkraft_anzeige": "Nina Schwarz"
-        },
-        {
-            "id": "0003",
-            "schueler": "test_flow_s",
-            "lehrkraft": "testlehrer",
-            "fach": "Mathe",
-            "nachricht": "Hallo, bitte hilf mir",
-            "status": "angenommen",
-            "datum": "2026-12-08",
-            "schueler_anzeige": "Sam Flow",
-            "lehrkraft_anzeige": "Erika Lehrer"
-        }
-    ],
     "neuschueler": {
         "id": "058",
         "passwort": "30c952fab122c3f9759f02a6d95c3758b246b4fee239957b2d4fee46e26170c4",
@@ -2253,161 +2111,6 @@
             "faecher": [],
             "preisVon": 10,
             "preisBis": 30
-        }
-    },
-    "lauf_test_schueler": {
-        "id": "057",
-        "passwort": "30c952fab122c3f9759f02a6d95c3758b246b4fee239957b2d4fee46e26170c4",
-        "rolle": "schueler",
-        "person": {
-            "name": "Test",
-            "vorname": "Lauf",
-            "geburtsdatum": "",
-            "geschlecht": "",
-            "adresse": {
-                "strasse": "S",
-                "hausnummer": "1",
-                "plz": "1",
-                "ort": "O"
-            },
-            "telefonnummer": "",
-            "email": ""
-        },
-        "benachrichtigungsart": "E-Mail",
-        "suchprofil": {
-            "klassenstufe": 8,
-            "schultyp": "Gymnasium",
-            "schulname": "",
-            "faecher": [
-                "Mathe",
-                "Physik"
-            ],
-            "preisVon": 10,
-            "preisBis": 30
-        },
-        "kontoBezahlt": true,
-        "kontoZahlung": {
-            "betrag": 9.99,
-            "datum": "2026-12-07",
-            "status": "bezahlt"
-        }
-    },
-    "lauf_test_lehrer": {
-        "id": "058",
-        "passwort": "30c952fab122c3f9759f02a6d95c3758b246b4fee239957b2d4fee46e26170c4",
-        "rolle": "lehrkraft",
-        "person": {
-            "name": "Test",
-            "vorname": "Lehrer",
-            "geburtsdatum": "",
-            "geschlecht": "",
-            "adresse": {
-                "strasse": "S",
-                "hausnummer": "2",
-                "plz": "2",
-                "ort": "O"
-            },
-            "telefonnummer": "",
-            "email": ""
-        },
-        "benachrichtigungsart": "E-Mail",
-        "angebotsprofile": [
-            {
-                "fach": "Mathe",
-                "klassenstufe": [
-                    7,
-                    8
-                ],
-                "schultyp": "Gymnasium",
-                "honorarVon": 15,
-                "honorarBis": 25
-            }
-        ],
-        "kontaktart": 0,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
-        "zahlung": {
-            "betrag": 25.0,
-            "datum": "2026-12-07",
-            "status": "bezahlt"
-        }
-    },
-    "test_flow_s": {
-        "id": "059",
-        "passwort": "23d47445adfb8991789b459b6ba1b974d727d310aa9d80b7c2875b9430c0ba25",
-        "rolle": "schueler",
-        "person": {
-            "name": "Flow",
-            "vorname": "Sam",
-            "geburtsdatum": "2010-05-05",
-            "geschlecht": "m",
-            "adresse": {
-                "strasse": "A",
-                "hausnummer": "1",
-                "plz": "1",
-                "ort": "B"
-            },
-            "telefonnummer": "0123",
-            "email": "s@flow.de"
-        },
-        "benachrichtigungsart": "E-Mail",
-        "suchprofil": {
-            "klassenstufe": 8,
-            "schultyp": "Gymnasium",
-            "schulname": "Flow-Schule",
-            "faecher": [
-                "Mathe",
-                "Physik"
-            ],
-            "preisVon": 10,
-            "preisBis": 25
-        },
-        "kontoBezahlt": true,
-        "kontoZahlung": {
-            "betrag": 9.99,
-            "datum": "2026-12-08",
-            "status": "bezahlt"
-        }
-    },
-    "test_flow_l": {
-        "id": "060",
-        "passwort": "23d47445adfb8991789b459b6ba1b974d727d310aa9d80b7c2875b9430c0ba25",
-        "rolle": "lehrkraft",
-        "person": {
-            "name": "FlowL",
-            "vorname": "Leo",
-            "geburtsdatum": "",
-            "geschlecht": "",
-            "adresse": {
-                "strasse": "B",
-                "hausnummer": "2",
-                "plz": "2",
-                "ort": "C"
-            },
-            "telefonnummer": "0456",
-            "email": "l@flow.de"
-        },
-        "benachrichtigungsart": "E-Mail",
-        "angebotsprofile": [
-            {
-                "fach": "Informatik",
-                "klassenstufe": [
-                    9,
-                    10,
-                    11
-                ],
-                "schultyp": "Gymnasium",
-                "honorarVon": 18,
-                "honorarBis": 32
-            }
-        ],
-        "kontaktart": 0,
-        "status": "aktiv",
-        "registrierungBezahlt": true,
-        "zahlung": {
-            "betrag": 25.0,
-            "datum": "2026-12-08",
-            "status": "bezahlt"
         }
     }
 }

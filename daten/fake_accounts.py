@@ -6,6 +6,10 @@ Version: 1.0
 Erzeugt eine große Liste an Fake-Accounts (Lehrkräfte und Nachhilfesuchende)
 und fügt sie in die daten/users.json ein. Nützlich zum Testen der Vermittlung.
 
+WICHTIG: Alle Fake-Nutzer haben NICHTS bezahlt - die Lehrkräfte müssen
+ihre 10-Euro-Gebühr erst noch zahlen (registrierungBezahlt = False),
+die Schüler haben kontoBezahlt = False.
+
 Start:  python daten/fake_accounts.py
 """
 
@@ -109,8 +113,8 @@ def erstelle_fake_accounts():
             },
             "benachrichtigungsart": random.choice(["E-Mail", "Telefon", "Post"]),
             "kontaktart": random.choice([1, 2, 3]),
-            "status": "aktiv",
-            "registrierungBezahlt": True,
+            "status": "inaktiv",
+            "registrierungBezahlt": False,
             "angebotsprofile": angebotsprofile
         }
 
@@ -146,7 +150,9 @@ def erstelle_fake_accounts():
                 "schulname": f"{random.choice(SCHULTYPEN)} am {random.choice(['Park', 'Rhein', 'See', 'Markt', 'Berg'])}",
                 "faecher": random.sample(FAECHER_ALLE, random.randint(1, 4)),
                 "preisVon": random.choice([8, 10, 12, 15]),
-                "preisBis": random.choice([20, 25, 30, 35])
+                "preisBis": random.choice([20, 25, 30, 35]),
+                "umkreisKm": random.choice([0, 0, 25, 50, 100, 200]),
+                "plz": plz
             }
         }
 
@@ -155,6 +161,7 @@ def erstelle_fake_accounts():
 
     print(f"{len(nutzer)} Nutzer in {DATEI} gespeichert.")
     print("Alle Fake-Accounts haben das Passwort: test123")
+    print("Alle Fake-Nutzer haben NICHTS bezahlt (Lehrkräfte inaktiv).")
 
 
 if __name__ == "__main__":

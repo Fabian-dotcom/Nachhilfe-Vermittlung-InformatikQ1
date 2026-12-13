@@ -16,10 +16,15 @@ class Suchprofil:
         schulname: str = "",
         faecher: list = None,
         preisVon: int = 0,
-        preisBis: int = 0
+        preisBis: int = 0,
+        umkreisKm: int = 0,
+        plz: str = ""
     ):
         """
         Initialisiert ein Suchprofil.
+
+        umkreisKm: gewünschter Umkreis in km (0 = keine Einschränkung)
+        plz: eigene PLZ des Suchenden als Mittelpunkt der Umkreissuche
         """
 
         self.klassenstufe = klassenstufe
@@ -28,6 +33,8 @@ class Suchprofil:
         self.faecher = faecher or []
         self.preisVon = preisVon
         self.preisBis = preisBis
+        self.umkreisKm = umkreisKm
+        self.plz = plz
 
     def passtFach(self, fach: str) -> bool:
         """
@@ -55,7 +62,9 @@ class Suchprofil:
             "schulname": self.schulname,
             "faecher": self.faecher,
             "preisVon": self.preisVon,
-            "preisBis": self.preisBis
+            "preisBis": self.preisBis,
+            "umkreisKm": self.umkreisKm,
+            "plz": self.plz
         }
 
     @classmethod
@@ -71,5 +80,7 @@ class Suchprofil:
             schulname=daten.get("schulname", ""),
             faecher=daten.get("faecher", []),
             preisVon=daten.get("preisVon", 0),
-            preisBis=daten.get("preisBis", 0)
+            preisBis=daten.get("preisBis", 0),
+            umkreisKm=daten.get("umkreisKm", 0),
+            plz=daten.get("plz", "")
         )
