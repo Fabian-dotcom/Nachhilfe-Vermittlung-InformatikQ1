@@ -5,8 +5,8 @@
 {% block content %}
     <div class="dash-header">
         <div>
-            <h2>Passende Lehrkr&auml;fte</h2>
-            <span class="hinweis">{{ anzahl }} Treffer basierend auf deinem Suchprofil{{ umkreis_text }}</span>
+            <h2>{{ titel_text }}{% if umkreis_text %}{{ umkreis_text }}{% endif %}</h2>
+            <span class="hinweis">{{ anzahl }} Treffer{% if not fach_filter %} basierend auf deinem Suchprofil{% endif %}</span>
         </div>
         <a href="/dashboard" class="btn btn-outline">Zur&uuml;ck</a>
     </div>

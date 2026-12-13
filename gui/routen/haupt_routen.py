@@ -29,7 +29,8 @@ from gui.logik.daten_logik import (
     chat_partner,
     nachricht_senden,
     chat_verlauf,
-    zahlungsstatus_lehrkraft
+    zahlungsstatus_lehrkraft,
+    suche_lehrkraefte_nach_fach
 )
 
 # Blueprint erstellen (muss in app.py importiert und registriert werden!)
@@ -180,16 +181,25 @@ def faecher_uebersicht():
 # --- SCREEN 5a: Suche — passende Lehrkräfte für ein Fach ---
 @haupt_bp.route("/suche")
 def suche():
-    """Zeigt alle aktiven Lehrkräfte an, die zum Suchprofil passen."""
+    """Zeigt passende Lehrkräfte; mit ?fach=... nur zu genau diesem Fach."""
     if "aktueller_benutzer" not in session:
         return redirect("/login")
     benutzername = session["aktueller_benutzer"]
     nutzer = daten_holen(benutzername)
-    treffer = suche_lehrkraefte(benutzername)
+
+    fach_filter = (request.args.get("fach") or "").strip()
+    if fach_filter:
+        treffer = suche_lehrkraefte_nach_fach(fach_filter)
+    else:
+        treffer = suche_lehrkraefte(benutzername)
     bezahlt = nutzer.get("kontoBezahlt", False)
 
     umkreis = nutzer.get("suchprofil", {}).get("umkreisKm", 0)
     umkreis_text = f" (Umkreis: {umkreis} km)" if umkreis else ""
+    if fach_filter:
+        titel_text = f"Lehrkräfte im Fach {fach_filter}"
+    else:
+        titel_text = "Passende Lehrkräfte zu deinem Suchprofil"
     hinweis_zahlung = None
     if not bezahlt and treffer:
         hinweis_zahlung = ("Die Vermittlung kostet 10 Euro. Nach deiner Zahlung wird dir "
@@ -202,6 +212,8 @@ def suche():
         anzahl=len(treffer),
         konto_bezahlt=bezahlt,
         umkreis_text=umkreis_text,
+        titel_text=titel_text,
+        fach_filter=fach_filter,
         hinweis_zahlung=hinweis_zahlung
     )
 

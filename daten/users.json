@@ -88,7 +88,12 @@
                 "honorarVon": 12,
                 "honorarBis": 30
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft02": {
         "id": "006",
@@ -126,7 +131,12 @@
                 "honorarVon": 18,
                 "honorarBis": 35
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft03": {
         "id": "007",
@@ -163,7 +173,12 @@
                 "honorarVon": 15,
                 "honorarBis": 30
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft04": {
         "id": "008",
@@ -223,7 +238,12 @@
                 "honorarVon": 18,
                 "honorarBis": 30
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft05": {
         "id": "009",
@@ -270,7 +290,12 @@
                 "honorarVon": 20,
                 "honorarBis": 20
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft06": {
         "id": "010",
@@ -317,7 +342,12 @@
                 "honorarVon": 12,
                 "honorarBis": 28
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft07": {
         "id": "011",
@@ -353,7 +383,12 @@
                 "honorarVon": 10,
                 "honorarBis": 35
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft08": {
         "id": "012",
@@ -413,7 +448,12 @@
                 "honorarVon": 15,
                 "honorarBis": 20
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft09": {
         "id": "013",
@@ -458,7 +498,12 @@
                 "honorarVon": 15,
                 "honorarBis": 20
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft10": {
         "id": "014",
@@ -493,7 +538,12 @@
                 "honorarVon": 10,
                 "honorarBis": 25
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft11": {
         "id": "015",
@@ -541,7 +591,12 @@
                 "honorarVon": 20,
                 "honorarBis": 30
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft12": {
         "id": "016",
@@ -579,7 +634,12 @@
                 "honorarVon": 18,
                 "honorarBis": 35
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft13": {
         "id": "017",
@@ -637,7 +697,12 @@
                 "honorarVon": 20,
                 "honorarBis": 28
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft14": {
         "id": "018",
@@ -673,7 +738,12 @@
                 "honorarVon": 10,
                 "honorarBis": 20
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft15": {
         "id": "019",
@@ -699,7 +769,7 @@
         "registrierungBezahlt": false,
         "angebotsprofile": [
             {
-                "fach": "Kunst",
+                "fach": "Chemie",
                 "klassenstufe": [
                     5,
                     6
@@ -720,7 +790,12 @@
                 "honorarVon": 15,
                 "honorarBis": 20
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft16": {
         "id": "020",
@@ -755,7 +830,12 @@
                 "honorarVon": 18,
                 "honorarBis": 25
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft17": {
         "id": "021",
@@ -790,7 +870,12 @@
                 "honorarVon": 15,
                 "honorarBis": 20
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft18": {
         "id": "022",
@@ -850,7 +935,12 @@
                 "honorarVon": 10,
                 "honorarBis": 28
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft19": {
         "id": "023",
@@ -899,7 +989,12 @@
                 "honorarVon": 12,
                 "honorarBis": 20
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft20": {
         "id": "024",
@@ -937,7 +1032,12 @@
                 "honorarVon": 18,
                 "honorarBis": 30
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft21": {
         "id": "025",
@@ -995,7 +1095,12 @@
                 "honorarVon": 15,
                 "honorarBis": 35
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft22": {
         "id": "026",
@@ -1054,7 +1159,12 @@
                 "honorarVon": 15,
                 "honorarBis": 28
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft23": {
         "id": "027",
@@ -1101,7 +1211,12 @@
                 "honorarVon": 10,
                 "honorarBis": 30
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft24": {
         "id": "028",
@@ -1149,7 +1264,12 @@
                 "honorarVon": 12,
                 "honorarBis": 25
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft25": {
         "id": "029",
@@ -1196,7 +1316,12 @@
                 "honorarVon": 20,
                 "honorarBis": 25
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft26": {
         "id": "030",
@@ -1231,7 +1356,12 @@
                 "honorarVon": 10,
                 "honorarBis": 30
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft27": {
         "id": "031",
@@ -1281,7 +1411,12 @@
                 "honorarVon": 18,
                 "honorarBis": 25
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft28": {
         "id": "032",
@@ -1319,7 +1454,12 @@
                 "honorarVon": 10,
                 "honorarBis": 20
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft29": {
         "id": "033",
@@ -1380,7 +1520,12 @@
                 "honorarVon": 15,
                 "honorarBis": 25
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "lehrkraft30": {
         "id": "034",
@@ -1439,7 +1584,12 @@
                 "honorarVon": 20,
                 "honorarBis": 28
             }
-        ]
+        ],
+        "zahlung": {
+            "betrag": 10.0,
+            "datum": "2025-11-08",
+            "status": "offen"
+        }
     },
     "schueler01": {
         "id": "035",
@@ -1466,7 +1616,8 @@
             "schulname": "Gymnasium am Rhein",
             "faecher": [
                 "Chemie",
-                "Deutsch"
+                "Deutsch",
+                "Geografie"
             ],
             "preisVon": 8,
             "preisBis": 25

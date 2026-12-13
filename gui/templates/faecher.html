@@ -48,7 +48,7 @@
                 <td>{{ anzahl }}</td>
                 <td>
                     {% if anzahl > 0 %}
-                    <a class="btn btn-primary btn-klein" href="/suche">Lehrkr&auml;fte anzeigen</a>
+                    <a class="btn btn-primary btn-klein" href="/suche?fach={{ fach|urlencode }}">Lehrkr&auml;fte anzeigen</a>
                     {% else %}
                     <span class="hinweis">gerade nicht verf&uuml;gbar</span>
                     {% endif %}

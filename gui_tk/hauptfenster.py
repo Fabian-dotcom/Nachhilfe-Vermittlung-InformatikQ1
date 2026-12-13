@@ -407,7 +407,7 @@ class Hauptfenster(ctk.CTk):
             ctk.CTkLabel(zeile, text=str(count), width=120, anchor="w").pack(side="left")
             if count > 0:
                 ctk.CTkButton(zeile, text="Lehrkraefte anzeigen", width=170, height=26,
-                              command=self.zu_suche).pack(side="left")
+                              command=lambda f=fach: self.zu_suche(f)).pack(side="left")
 
         def speichern():
             ausgewaehlt = [fach for fach, var in variablen.items() if var.get()]
@@ -421,15 +421,29 @@ class Hauptfenster(ctk.CTk):
     # SCREEN 5a: Suche
     # ------------------------------------------------------------------
 
-    def zu_suche(self):
-        treffer = suche_lehrkraefte(self.aktueller_benutzer)
+    def zu_suche(self, fach=None):
+        """
+        Zeigt passende Lehrkraefte. Ohne fach: Treffer zum Suchprofil,
+        mit fach: alle aktiven Lehrkraefte genau dieses Fachs.
+        """
+
+        from gui.logik.daten_logik import suche_lehrkraefte_nach_fach
+
+        if fach:
+            treffer = suche_lehrkraefte_nach_fach(fach)
+            untertitel = f"{len(treffer)} Lehrkraefte im Fach {fach}"
+        else:
+            treffer = suche_lehrkraefte(self.aktueller_benutzer)
+            untertitel = f"{len(treffer)} Treffer basierend auf deinem Suchprofil"
 
         self._leeren()
-        self._kopf("Passende Lehrkraefte", f"{len(treffer)} Treffer basierend auf deinem Suchprofil")
+        self._kopf("Lehrkraefte finden", untertitel)
 
         if not treffer:
-            ctk.CTkLabel(self.seite, text="Leider keine Lehrkraefte gefunden, die zu deinem Suchprofil passen.",
+            ctk.CTkLabel(self.seite, text="Leider keine Lehrkraefte gefunden.",
                          text_color="gray60").pack(pady=20)
+            ctk.CTkButton(self.seite, text="Zurueck zu den Faechern",
+                          command=self.zu_faecher).pack()
             return
 
         liste = ctk.CTkScrollableFrame(self.seite)

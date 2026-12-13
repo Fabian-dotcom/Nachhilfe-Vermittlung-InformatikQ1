@@ -11,7 +11,7 @@
 
 <div class="card zahlung-karte">
   {% if erfolg %}
-  <h3 class="erfolg-farbe">&#9989; Zahlung erfolgreich!</h3>
+  <h3 class="erfolg-farbe">Zahlung erfolgreich!</h3>
   <p>{{ nachricht }}</p>
   {% if zahlungsstatus %}
   <ul class="profil-liste">
@@ -31,7 +31,7 @@
   </p>
   <a href="/dashboard" class="btn btn-primary">Zum Dashboard</a>
   {% else %} {% if zahlungsstatus.bezahlt and not zahlungsstatus.aktuell %}
-  <h3>&#9888;&#65039; Jahresbeitrag f&auml;llig</h3>
+  <h3>Jahresbeitrag f&auml;llig</h3>
   <p>
     Deine letzte Zahlung ist &auml;lter als ein Jahr &ndash; dein Profil ist
     <strong>deaktiviert</strong> und wird von Sch&uuml;lern nicht gefunden.
@@ -42,7 +42,7 @@
     </button>
   </form>
   {% elif zahlungsstatus.bezahlt and zahlungsstatus.aktuell %}
-  <h3>&#9989; Alles bezahlt</h3>
+  <h3>Alles bezahlt</h3>
   <ul class="profil-liste">
     <li><span>Status:</span><strong>{{ zahlungsstatus.status }}</strong></li>
     <li>
@@ -60,7 +60,7 @@
     </button>
   </form>
   {% else %}
-  <h3>&#128181; Registrierung abschlie&szlig;en</h3>
+  <h3>Registrierung abschlie&szlig;en</h3>
   <p>
     Zur Aktivierung deines Profils zahle bitte die einmalige
     Registrierungsgeb&uuml;hr von <strong>10 &euro;</strong>. Erst danach wirst

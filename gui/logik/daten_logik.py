@@ -252,6 +252,33 @@ def suche_lehrkraefte(benutzername):
     return _vermittlung.findeTreffer(suchprofil)
 
 
+def suche_lehrkraefte_nach_fach(fach):
+    """
+    Sucht alle aktiven Lehrkräfte, die genau dieses Fach anbieten
+    (unabhängig vom Suchprofil des Schülers - für die Fächerübersicht).
+
+    Rückgabewert:
+        list: Treffer mit Lehrkraft- und Angebotsdaten
+    """
+    from verwaltung.suchdienst import Suchdienst
+    dienst = _vermittlung.suchdienst
+    treffer = []
+    for lehrkraft in _vermittlung.datenverwaltung.alleLehrkraefte():
+        if not lehrkraft.get("registrierungBezahlt", False):
+            continue
+        for profil_daten in lehrkraft.get("angebotsprofile", []):
+            if profil_daten.get("fach", "") != fach:
+                continue
+            treffer.append({
+                "benutzername": dienst._findeBenutzername(lehrkraft),
+                "lehrkraft": (lehrkraft.get("person", {}).get("vorname", "") + " "
+                              + lehrkraft.get("person", {}).get("name", "")).strip(),
+                "kontaktart": lehrkraft.get("kontaktart", 0),
+                "profil": profil_daten
+            })
+    return treffer
+
+
 def zahlung_starten(benutzername):
     """
     Prüft, ob die Registrierungsgebühr einer Lehrkraft schon bezahlt ist.
