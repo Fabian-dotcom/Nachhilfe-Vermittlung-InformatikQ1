@@ -3,19 +3,17 @@ Dateiname: geodienst.py
 Autor: Fabian Bormeister
 Version: 1.0
 
-Der Geo-Dienst ermöglicht die Umkreissuche: Für Postleitzahlen wird ein
-näherungsweise hinterlegter Koordinatensatz (Plz-Katalog) genutzt, daraus
-berechnet der Dienst die Entfernung zwischen zwei Orten (Luftlinie, km).
+Der Geo-Dienst berechnet die Entfernung zwischen zwei Postleitzahlen.
+Dafür werden gespeicherte Koordinaten verwendet.
+Die Entfernung wird als Luftlinie in Kilometern berechnet.
 
-Fehlt eine PLZ im Katalog, liefert der Dienst None - dann findet die
-Umkreisprüfung für diesen Ort nicht statt (Ort wird nicht ausgeschlossen).
+Wenn eine PLZ nicht bekannt ist, wird None zurückgegeben.
+In diesem Fall wird der Ort bei der Umkreissuche nicht ausgeschlossen.
 """
 
 import math
 
 # Näherungskoordinaten ausgewählter deutscher Städte/Regionen (Lat, Lon)
-# Für das Schulprojekt bewusst klein gehalten und auf die im Katalog
-# enthaltenen Städte beschränkt.
 PLZ_KATALOG = {
     "10115": (52.5323, 13.3847),  # Berlin Mitte
     "20095": (53.5503, 10.0006),  # Hamburg
@@ -39,7 +37,7 @@ PLZ_KATALOG = {
     "50823": (50.9470, 6.9385),   # Köln Ehrenfeld
 }
 
-# Hüllwerte: PLZ-Bereiche regional grob zuordnen (1. Stelle der PLZ)
+#  PLZ-Bereiche regional grob zuordnen (1. Stelle der PLZ)
 # -> Ersatzkoordinaten, wenn die exakte PLZ nicht im Katalog liegt.
 REGIONS_ZENTREN = {
     "1": PLZ_KATALOG["10115"],  # Nord/Ost -> Berlin
@@ -61,10 +59,8 @@ class GeoDienst:
 
     def holeKoordinaten(self, plz: str):
         """
-        Liefert (lat, lon) zu einer PLZ oder None, wenn unbekannt.
-
-        Rückgabewert:
-            tuple | None: (breitengrad, laengengrad)
+        Gibt die Koordinaten einer PLZ zurück.
+        Wenn sie unbekannt ist, wird None zurückgegeben.
         """
 
         plz = (plz or "").strip()
@@ -78,10 +74,8 @@ class GeoDienst:
 
     def entfernungKm(self, plz_a: str, plz_b: str):
         """
-        Berechnet die Luftlinien-Entfernung zweier PLZ (km).
-
-        Rückgabewert:
-            float | None: Entfernung in km oder None (PLZ unbekannt)
+        Berechnet die Entfernung zwischen zwei PLZ in Kilometern.
+        Wenn eine PLZ unbekannt ist, wird None zurückgegeben.
         """
 
         koordinaten_a = self.holeKoordinaten(plz_a)
@@ -92,9 +86,8 @@ class GeoDienst:
 
     def istImUmkreis(self, plz_zentrum: str, plz_ziel: str, umkreis_km: float) -> bool:
         """
-        Prüft, ob plz_ziel innerhalb des Umkreises von plz_zentrum liegt.
-        Liegt eine PLZ außerhalb des Katalogs (kein Koordinatensatz),
-        gilt der Ort als nicht ausschließbar -> True.
+        Prüft, ob eine PLZ innerhalb des angegebenen Umkreises liegt.
+        Wenn die Entfernung unbekannt ist, wird True zurückgegeben.
         """
 
         if not umkreis_km or umkreis_km <= 0:
@@ -105,8 +98,9 @@ class GeoDienst:
         return entfernung <= float(umkreis_km)
 
     def _entfernungKoordinaten(self, a: tuple, b: tuple) -> float:
-        """
-        Entfernung zweier Koordinaten mit der Haversine-Formel (km).
+       """
+        Berechnet die Entfernung zwischen zwei Koordinaten.
+        Dafür wird die Haversine-Formel verwendet "siehe dukumentation".
         """
 
         lat1, lon1 = math.radians(a[0]), math.radians(a[1])
