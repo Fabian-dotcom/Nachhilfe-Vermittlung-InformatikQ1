@@ -1,3 +1,0 @@
-Einigung:
-Anton macht Schüler spezifische implementierungen
-Fabian macht Lehrer spezifische implementierungen
