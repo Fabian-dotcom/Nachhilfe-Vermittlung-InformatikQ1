@@ -3,14 +3,14 @@ Dateiname: lehrkraftdienst.py
 Autor: Fabian Bormeister
 Version: 2.0
 
-Der Lehrkraftdienst verwaltet Lehrkräfte: Angebotsprofile anlegen/löschen,
-Registrierungs- und Jahreszahlung prüfen und den Status verwalten.
+Der Lehrkraftdienst verwaltet die Lehrkräfte.
+Er kann Angebotsprofile hinzufügen und löschen.
+Außerdem prüft er die Zahlungen und aktiviert oder deaktiviert Lehrkräfte.
 
-Zahlungsregeln (laut Projektbeschreibung):
-- Registrierung kostet 10 Euro (fiktiv) -> erst danach ist die Lehrkraft auffindbar
-- Jährlich sind erneut 10 Euro fällig
-- Ein Jahr nach dem letzten Zahlungseingang wird die Lehrkraft automatisch
-  deaktiviert und ein Schreiben mit Zahlungsaufforderung erstellt
+Die Registrierung kostet einmalig 10 Euro.
+Danach muss jedes Jahr erneut bezahlt werden.
+Wird nicht rechtzeitig bezahlt, wird die Lehrkraft deaktiviert
+und erhält eine Zahlungsaufforderung.
 """
 
 from datetime import date, timedelta
@@ -26,10 +26,10 @@ class Lehrkraftdienst:
 
     def __init__(self, datenverwaltung):
         """
-        Initialisiert den Lehrkraftdienst.
+        Erstellt den Lehrkraftdienst.
 
         Parameter:
-            datenverwaltung: Instanz der Klasse Datenverwaltung
+            datenverwaltung: Speichert und verwaltet die Nutzerdaten.
         """
 
         self.datenverwaltung = datenverwaltung
@@ -37,14 +37,14 @@ class Lehrkraftdienst:
 
     def angebotsprofilHinzufuegen(self, benutzername: str, profil: dict) -> tuple:
         """
-        Fügt einer Lehrkraft ein Angebotsprofil hinzu.
+         Fügt einer Lehrkraft ein neues Angebotsprofil hinzu.
 
         Parameter:
-            benutzername: Login-Name der Lehrkraft
-            profil: Dict mit fach, klassenstufe, schultyp, honorarVon, honorarBis
+            benutzername: Benutzername der Lehrkraft
+            profil: Daten des neuen Angebots
 
         Rückgabewert:
-            tuple: (erfolg: bool, nachricht: str)
+            Erfolg oder Fehlermeldung
         """
 
         eintrag = self.datenverwaltung.hole(benutzername)
@@ -66,7 +66,7 @@ class Lehrkraftdienst:
         Löscht ein Angebotsprofil einer Lehrkraft.
 
         Rückgabewert:
-            tuple: (erfolg: bool, nachricht: str)
+            Erfolg oder Fehlermeldung
         """
 
         eintrag = self.datenverwaltung.hole(benutzername)
@@ -82,8 +82,8 @@ class Lehrkraftdienst:
 
     def pruefeZahlung(self, benutzername: str) -> bool:
         """
-        Prüft, ob die Registrierung der Lehrkraft bezahlt ist
-        UND die letzte Zahlung noch gültig ist (max. ein Jahr alt).
+        Prüft, ob die Registrierung bezahlt wurde
+        und die letzte Zahlung noch gültig ist.
         """
 
         eintrag = self.datenverwaltung.hole(benutzername)
@@ -112,11 +112,11 @@ class Lehrkraftdienst:
 
     def bezahleRegistrierung(self, benutzername: str, betrag: float = JAHRHONORAR) -> tuple:
         """
-        Markiert die Registrierungsgebühr (10 Euro, fiktiv) als bezahlt
-        und setzt den Status der Lehrkraft auf "aktiv".
+        Speichert die bezahlte Registrierungsgebühr
+        und aktiviert die Lehrkraft.
 
         Rückgabewert:
-            tuple: (erfolg: bool, nachricht: str)
+            Erfolg oder Fehlermeldung
         """
 
         eintrag = self.datenverwaltung.hole(benutzername)
@@ -130,11 +130,11 @@ class Lehrkraftdienst:
 
     def bezahleJahresbeitrag(self, benutzername: str, betrag: float = JAHRHONORAR) -> tuple:
         """
-        Verbucht die jährliche Zahlung von 10 Euro (fiktiv) und
-        verlängert die Gültigkeit um ein weiteres Jahr.
+        Speichert die jährliche Zahlung und verlängert
+        die Gültigkeit der Lehrkraft um ein weiteres Jahr.
 
         Rückgabewert:
-            tuple: (erfolg: bool, nachricht: str)
+            Erfolg oder Fehlermeldung
         """
 
         eintrag = self.datenverwaltung.hole(benutzername)
@@ -148,8 +148,7 @@ class Lehrkraftdienst:
 
     def _zahlungVerbuchen(self, eintrag: dict, betrag: float, erfolgsmeldung: str) -> tuple:
         """
-        Interne Verbuchung einer Zahlung: setzt Zahlungsdaten,
-        aktiviert die Lehrkraft und speichert.
+        Speichert die Zahlung und aktiviert die Lehrkraft.
         """
 
         zahlung = Zahlung.ausDict(eintrag.get("zahlung", {}))
@@ -164,12 +163,12 @@ class Lehrkraftdienst:
 
     def pruefeAlleJaehrlicheZahlung(self) -> list:
         """
-        Prüft alle Lehrkräfte: Ist ein Jahr nach dem letzten Zahlungseingang
-        vergangen, wird die Lehrkraft automatisch deaktiviert und ein
-        Schreiben mit Zahlungsaufforderung erstellt.
+        Prüft alle Lehrkräfte auf abgelaufene Zahlungen.
+        Nicht bezahlende Lehrkräfte werden deaktiviert und erhalten
+        eine Zahlungsaufforderung.
 
         Rückgabewert:
-            list: Namen der deaktivierten Lehrkräfte
+            Liste der deaktivierten Lehrkräfte
         """
 
         deaktivierte = []
@@ -196,8 +195,7 @@ class Lehrkraftdienst:
 
     def erstelleZahlungsaufforderung(self, benutzername: str, empfaenger: str, email: str):
         """
-        Erstellt ein Schreiben mit Zahlungsaufforderung (fiktiver Postausgang).
-        Wird von pruefeAlleJaehrlicheZahlung automatisch aufgerufen.
+        Erstellt eine Zahlungsaufforderung und speichert sie im Postausgang.
         """
 
         schreiben = {
@@ -219,8 +217,7 @@ class Lehrkraftdienst:
 
     def holeAlleAngebote(self) -> list:
         """
-        Gibt alle Angebotsprofile aller Lehrkräfte zurück
-        (z. B. für eine Übersichtsseite).
+        Gibt alle Angebotsprofile aller Lehrkräfte zurück.
         """
 
         angebote = []
