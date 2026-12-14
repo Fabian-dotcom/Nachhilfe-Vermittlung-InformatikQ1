@@ -21,9 +21,8 @@ class Adresse:
 
     def holeVollstaendigeAdresse(self) -> str:
         """
-        Gibt die Adresse als Textzeile zurÃ¼ck.
 
-        RÃ¼ckgabewert:
+        Rückgabewert:
             str: "Strasse Hausnummer, PLZ Ort"
         """
 
@@ -33,7 +32,7 @@ class Adresse:
 
     def istVollstaendig(self) -> bool:
         """
-        PrÃ¼ft, ob alle Adressfelder ausgefÃ¼llt sind.
+        Prüft, ob alle Adressfelder ausgefüllt sind.
         """
 
         return all(
