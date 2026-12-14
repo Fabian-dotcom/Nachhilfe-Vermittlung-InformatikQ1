@@ -3,14 +3,15 @@ Dateiname: fake_accounts.py
 Autor: Fabian Bormeister
 Version: 1.0
 
-Erzeugt eine große Liste an Fake-Accounts (Lehrkräfte und Nachhilfesuchende)
-und fügt sie in die daten/users.json ein. Nützlich zum Testen der Vermittlung.
+Erstellt Fake-Accounts für Lehrkräfte und Nachhilfesuchende
+und speichert sie in der users.json. Die Daten können zum
+Testen der Vermittlung verwendet werden.
 
-WICHTIG: Alle Fake-Nutzer haben NICHTS bezahlt - die Lehrkräfte müssen
-ihre 10-Euro-Gebühr erst noch zahlen (registrierungBezahlt = False),
-die Schüler haben kontoBezahlt = False.
+Wichtig: Alle Fake-Nutzer haben noch nichts bezahlt.
+Lehrkräfte haben registrierungBezahlt = False und Schüler
+haben kontoBezahlt = False.
 
-Start:  python daten/fake_accounts.py
+Start: python daten/fake_accounts.py
 """
 
 import hashlib
@@ -54,12 +55,10 @@ def _hash(passwort: str) -> str:
 
 
 def erstelle_fake_accounts():
-    """
-    Erstellt alle Fake-Accounts und fügt sie zur users.json hinzu.
-    Existierende Einträge bleiben erhalten.
-    """
+    """Erstellt Fake-Accounts und speichert sie in der users.json."""
 
-    random.seed(42)  # reproduzierbare Daten
+    random.seed(42)  # Sorgt dafür, dass die Testdaten gleich bleiben.
+
     if os.path.exists(DATEI):
         with open(DATEI, "r", encoding="utf-8") as datei:
             inhalt = datei.read().strip()
@@ -75,7 +74,7 @@ def erstelle_fake_accounts():
         nummer += 1
         return id_wert
 
-    # ---------- Lehrkräfte ----------
+    # Fake-Accounts für Lehrkräfte erstellen.
     for index, (name, vorname) in enumerate(LEHRKRAFT_NAMEN):
         benutzername = f"lehrkraft{index + 1:02d}"
         if benutzername in nutzer:
@@ -118,7 +117,7 @@ def erstelle_fake_accounts():
             "angebotsprofile": angebotsprofile
         }
 
-    # ---------- Nachhilfesuchende ----------
+    # Fake-Accounts für Nachhilfesuchende erstellen.
     for index, (name, vorname) in enumerate(SCHUELER_NAMEN):
         benutzername = f"schueler{index + 1:02d}"
         if benutzername in nutzer:
@@ -156,6 +155,7 @@ def erstelle_fake_accounts():
             }
         }
 
+    # Alle Nutzer in der JSON-Datei speichern.
     with open(DATEI, "w", encoding="utf-8") as datei:
         json.dump(nutzer, datei, indent=4, ensure_ascii=False)
 
