@@ -3,8 +3,8 @@ Dateiname: test_websiteserver.py
 Autor: Anton Kruppa (Website-Tests), Fabian Bormeister
 Version: 1.0
 
-Integrationstest der Website (Flask): Registriert SchÃ¼ler und Lehrkraft,
-spielt das komplette Kennenlernen Ã¼ber HTTP durch und prÃ¼ft,
+Integrationstest der Website (Flask): Registriert Schüler und Lehrkraft,
+spielt das komplette Kennenlernen über HTTP durch und prüft,
 dass man sich in beide Rollen einloggen kann.
 
 Start:  python tests/test_websiteserver.py
@@ -118,7 +118,7 @@ def main():
     antwort = TEST_CLIENT.post(f"/anfrage_entscheidung/{anfragen[0]['id']}/annehmen")
     ergebnisse.append(pruefe("Anfrage angenommen", antwort.status_code == 200))
 
-    # ---------- SchÃ¼ler zahlt & Kontakt ----------
+    # ---------- Schüler zahlt & Kontakt ----------
     schritt("7. Schueler zahlt Vermittlungsgebuehr und sieht Kontaktdaten")
     TEST_CLIENT.get("/logout")
     TEST_CLIENT.post("/login", data={"username": "web_schueler", "password": "geheim123"})

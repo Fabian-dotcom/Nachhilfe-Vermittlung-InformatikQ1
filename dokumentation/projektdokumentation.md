@@ -40,7 +40,11 @@ Das Programm besitzt zwei Oberflächen, die auf dieselbe Logik zugreifen:
 
 Beide Oberflächen verwenden das Modul `gui/logik/daten_logik.py`. Dieses greift auf die Verwaltungsschicht (`verwaltung/`) und die Fachklassen (`fachklassen/`) zu. Dadurch müssen Funktionen wie die Suche oder die Anmeldung nicht für jede Oberfläche einzeln programmiert werden.
 
-Die Daten werden in der JSON-Datei `daten/users.json` gespeichert. Beim Start werden sie in den Arbeitsspeicher geladen und nach Änderungen wieder in die Datei geschrieben. Passwörter werden als Hash gespeichert. Andere Profildaten sind dagegen nicht gehasht und können in der JSON-Datei gelesen werden. Für eine echte Anwendung wäre diese Art der Datenspeicherung nicht ausreichend. Für unser Schulprojekt haben wir sie wegen der einfachen Umsetzung gewählt.
+Die einzelnen Schritte von der Planung bis zur fertigen Anwendung haben wir an den üblichen Ablauf des Software-Engineerings angelehnt: Zuerst haben wir die Anforderungen betrachtet, dann die Klassen und die Struktur des Programms geplant. Danach folgte die Umsetzung der einzelnen Funktionen und zum Schluss wurden die Funktionen getestet und Fehler behoben (vgl. IT-Handbuch für Fachinformatiker, Kapitel Software-Engineering).
+
+Für die Benutzeroberfläche der Website verwenden wir Flask. Dadurch konnten wir die einzelnen Seiten über verschiedene Routen aufrufen (siehe `gui/routen/haupt_routen.py`). Die eigentliche Verarbeitung der Daten findet getrennt von den HTML-Dateien statt. So bleibt die Oberfläche übersichtlich und die Programmlogik kann unabhängig davon bearbeitet werden.
+
+Bei der Programmierung haben wir uns für einen objektorientierten Aufbau entschieden. Dabei werden zusammengehörige Daten und Funktionen in Klassen zusammengefasst. So gibt es beispielsweise die Klasse `Person`, von der die Klassen `Lehrkraft` und `Nachhilfesuchender` abgeleitet sind. Dadurch müssen gemeinsame Eigenschaften wie Name, Vorname und Geburtsdatum nicht mehrfach definiert werden.
 
 ---
 
@@ -495,7 +499,7 @@ In der Tkinter-Version gibt es eine kleine Hilfsklasse namens `_Form`. Sie stell
 
 ### 7.3 Benutzungsführung
 
-Wir haben bei der Gestaltung darauf geachtet, dass die Nutzer erkennen können, was gerade passiert.
+Wir haben bei der Gestaltung der Website darauf geachtet, dass die Nutzer erkennen können, was gerade passiert.
 
 - Anfragen werden mit ihrem Status angezeigt: offen, angenommen oder abgelehnt.
 - Nach Aktionen werden Erfolgs- oder Fehlermeldungen angezeigt.
@@ -698,6 +702,7 @@ Auch die Tests waren hilfreich. Durch sie sind Fehler aufgefallen, die wir beim 
 
 **Was schwierig war**
 
+- **Umkreissuche / Geo-Dienst:** Die Umkreissuche mit der Haversine-Formel war der schwierigste Teil des Projekts für mich. Ich habe die Mathe hinter der Formel nicht komplett verstanden und deshalb die Lösung nicht selbst entwickelt. Die Umsetzung stammt aus dem Internet (Erklärungen und Beispiele zur Haversine-Formel, siehe Literatur). Ich habe sie an unser Projekt angepasst und kann die einzelnen Schritte inzwischen nachvollziehen, entwickelt habe ich sie aber nicht selbst.
 - **Datenhaltung ohne Datenbank:** Am Anfang war es nicht immer einfach, die Nutzerdaten und die zusätzlichen Listen für Anfragen und Nachrichten in einer JSON-Datei zu verwalten. Dabei gab es unter anderem Probleme, weil nicht jeder Eintrag in der Datei ein Benutzerkonto ist.
 - **Trennung von GUI und Logik:** Wir mussten darauf achten, dass die Oberflächen nicht direkt auf die JSON-Datei zugreifen. Die gemeinsame Logik und die Fassade haben dabei geholfen.
 - **Unterschiedliche Suchergebnisse:** Zwischen der Fächerübersicht und der eigentlichen Suche gab es zeitweise Unterschiede bei den angezeigten Zahlen. Das lag an unterschiedlichen Filtern. Wir haben die Suchmodi daraufhin vereinheitlicht.
@@ -754,18 +759,20 @@ Außerdem können wir auf Probleme eingehen, die während der Entwicklung aufget
 7. Shiffman, Daniel: *The Nature of Code*.  
    https://natureofcode.com/vectors/  
    (Erklärungen zu Vektoren, Winkeln und Trigonometrie.)
+8. Rheine, Raffael; Kofler, Michael; u. a.: *IT-Handbuch für Fachinformatiker — Der Ausbildungsbegleiter*. Rheinwerk Computing, 10. Auflage. 
+   (Kapitel Software-Engineering: Entwicklungszyklus, Planung, Analyse, Entwurf, Implementierung und Test; UML und objektorientierte Programmierung; Unit-Tests und Testverfahren; Server für Webanwendungen sowie Datei- und Datenformate.)
 
 ### 13.3 Weitere Quellen
 
-8. Mozilla Developer Network: *HTTP cookies / Session management*.  
+9. Mozilla Developer Network: *HTTP cookies / Session management*.  
    https://developer.mozilla.org/en-US/docs/Web/HTTP/Session  
    (Grundlagen zur Verwaltung von Sessions.)
-9. Flask-Dokumentation: *Blueprints* und *Testing*.  
-   https://flask.palletsprojects.com/  
-   (Grundlagen zur Strukturierung der Flask-Anwendung und zum Testclient.)
-
-Die Programmteile, die nicht ausdrücklich mit einer externen Quelle gekennzeichnet sind, wurden von uns selbst entwickelt. Für Standardfunktionen haben wir unter anderem die Python-Bibliotheken `json`, `os`, `math`, `hashlib` und `datetime` verwendet.
+10. Flask-Dokumentation: *Blueprints* und *Testing*.  
+    https://flask.palletsprojects.com/  
+    (Grundlagen zur Strukturierung der Flask-Anwendung und zum Testclient.)
 
 ---
+
+Die Programmteile, die nicht ausdrücklich mit einer externen Quelle gekennzeichnet sind, wurden von uns selbst entwickelt. Für Standardfunktionen haben wir unter anderem die Python-Bibliotheken `json`, `os`, `math`, `hashlib` und `datetime` verwendet.
 
 *Ende der Dokumentation. Die Quelltexte befinden sich im Repository.*

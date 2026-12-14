@@ -93,7 +93,9 @@ class Nachrichten:
     # ---------- private Helfer ----------
 
     def _verbindungVon(self, schuelername: str, lehrkraftname: str):
-        """Sucht eine angenommene Anfrage zwischen beiden Nutzern."""
+        """
+        Sucht eine angenommene Anfrage zwischen beiden Nutzern.
+        """
 
         for anfrage in self.datenverwaltung.nutzer.get("anfragen", []):
             if (anfrage["schueler"] == schuelername

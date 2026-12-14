@@ -3,7 +3,7 @@ Dateiname: adresse.py
 Autor: Anton Kruppa
 Version: 1.0
 
-EnthÃ¤lt die Fachklasse Adresse.
+Enthält die Fachklasse Adresse.
 """
 
 
@@ -11,7 +11,7 @@ class Adresse:
 
     def __init__(self, strasse: str = "", hausnummer: str = "", plz: str = "", ort: str = ""):
         """
-        Initialisiert eine Adresse.
+        Legt die Adresse mit ihren Angaben an.
         """
 
         self.strasse = strasse

@@ -610,7 +610,7 @@ class Hauptfenster(ctk.CTk):
         verlauf = chat_verlauf(self.aktueller_benutzer, partnername)
 
         self._leeren()
-        self._kopf(f"Chat mit {partnername}", "SchÃ¼ler und Lehrkraft schreiben sich hier")
+        self._kopf(f"Chat mit {partnername}", "Schüler und Lehrkraft schreiben sich hier")
 
         anzeige = ctk.CTkTextbox(self.seite, height=280)
         anzeige.pack(fill="both", expand=True, padx=20, pady=10)

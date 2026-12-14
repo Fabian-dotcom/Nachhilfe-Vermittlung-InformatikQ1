@@ -98,9 +98,9 @@ class GeoDienst:
         return entfernung <= float(umkreis_km)
 
     def _entfernungKoordinaten(self, a: tuple, b: tuple) -> float:
-       """
+        """
         Berechnet die Entfernung zwischen zwei Koordinaten.
-        Dafür wird die Haversine-Formel verwendet "siehe dukumentation".
+        Dafür wird die Haversine-Formel verwendet (siehe Dokumentation).
         """
 
         lat1, lon1 = math.radians(a[0]), math.radians(a[1])
