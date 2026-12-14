@@ -3,12 +3,12 @@ Dateiname: haupt_routen.py
 Autor: Anton Kruppa, Fabian Bormeister (Anfragen, Chat, Zahlung)
 Version: 1.0
 
-Verwaltet alle Screens (1 bis 8) und verbindet die HTML-Oberfläche mit der Logik.
+Verwaltet die verschiedenen Screens und verbindet die HTML-Seiten mit der Logik.
 """
 
 from flask import Blueprint, render_template, request, redirect, session
 
-# Hier binden wir die Logik-Funktionen von Person A ein
+# Funktionen aus der Datenlogik importieren
 from gui.logik.daten_logik import (
     benutzer_anmelden,
     benutzer_registrieren,
@@ -37,64 +37,62 @@ from gui.logik.daten_logik import (
     alle_aktive_lehrkraefte
 )
 
-# Blueprint erstellen (muss in app.py importiert und registriert werden!)
+# Blueprint für die Routen erstellen
 haupt_bp = Blueprint("haupt", __name__)
 
 
-# --- SCREEN 1: Startmenü (Willkommens-Screen) ---
+# --- SCREEN 1: Startseite ---
 @haupt_bp.route("/")
 def startseite():
-    # Falls jemand schon eingeloggt ist, direkt ins Dashboard leiten
+    # Eingeloggte Nutzer direkt zum Dashboard weiterleiten
     if "aktueller_benutzer" in session:
         return redirect("/dashboard")
     return render_template("index.html")
 
 
-# --- Kontext: Suche- und Zahlungslinks im Dashboard (separater Handler) ---
-
-
-# --- SCREEN 2B: Registrierungs-Screen ---
+# --- SCREEN 2B: Registrierung ---
 @haupt_bp.route("/register", methods=["GET", "POST"])
 def registrieren():
     faecher_liste = alle_faecher()
+
     if request.method == "POST":
-        # Funktion von Person A aufrufen (prueft Rolle & Namen, hasht Passwort
-        # & speichert Person + Profil in der users.json)
+        # Registrierungsdaten prüfen und speichern
         erfolg, nachricht = benutzer_registrieren(request.form)
 
         if erfolg:
-            # Weiterleitung zu Screen 2A (Login) mit grüner Erfolgsmeldung
             return render_template("login.html", success=nachricht)
         else:
-            # Bleibt auf Screen 2B mit roter Fehlermeldung (z. B. "Name vergeben")
-            return render_template("registrierung.html", error=nachricht, form=request.form, faecher_liste=faecher_liste)
+            return render_template(
+                "registrierung.html",
+                error=nachricht,
+                form=request.form,
+                faecher_liste=faecher_liste
+            )
 
     return render_template("registrierung.html", faecher_liste=faecher_liste)
 
 
-# --- SCREEN 2A: Login-Screen ---
+# --- SCREEN 2A: Login ---
 @haupt_bp.route("/login", methods=["GET", "POST"])
 def anmelden():
     if request.method == "POST":
         benutzername = request.form.get("username")
         passwort = request.form.get("password")
 
-        # Funktion von Person A aufrufen (vergleicht Passwort-Hash im Arbeitsspeicher)
+        # Anmeldedaten überprüfen
         if benutzer_anmelden(benutzername, passwort):
-            # Aktiven Nutzer in der Sitzung speichern
             session["aktueller_benutzer"] = benutzername
             return redirect("/dashboard")
         else:
-            # Bleibt auf Screen 2A mit Fehlermeldung
             return render_template("login.html", error="Falscher Name oder Passwort!")
 
     return render_template("login.html")
 
 
-# --- SCREEN 3: Hauptmenü / Dashboard ---
+# --- SCREEN 3: Dashboard ---
 @haupt_bp.route("/dashboard")
 def dashboard():
-    # Sicherheits-Check: Ist überhaupt jemand eingeloggt?
+    # Prüfen, ob ein Nutzer eingeloggt ist
     if "aktueller_benutzer" not in session:
         return redirect("/login")
 
@@ -110,7 +108,7 @@ def dashboard():
     )
 
 
-# Aktion im Dashboard: Neue Nachhilfe-Anfrage speichern
+# Neue Nachhilfe-Anfrage speichern
 @haupt_bp.route("/add_task", methods=["POST"])
 def neue_aufgabe():
     if "aktueller_benutzer" in session:
@@ -120,7 +118,7 @@ def neue_aufgabe():
     return redirect("/dashboard")
 
 
-# Aktion im Dashboard: Nachhilfe-Anfrage löschen
+# Nachhilfe-Anfrage löschen
 @haupt_bp.route("/delete_task/<int:index>")
 def loesche_aufgabe(index):
     if "aktueller_benutzer" in session:
@@ -128,16 +126,16 @@ def loesche_aufgabe(index):
     return redirect("/dashboard")
 
 
-# Aktion im Dashboard: Passwort ändern
+# Passwort ändern
 @haupt_bp.route("/change_password", methods=["POST"])
 def neues_passwort():
     if "aktueller_benutzer" in session:
         neues_pw = request.form.get("new_password")
         benutzername = session["aktueller_benutzer"]
-        
+
         passwort_aendern(benutzername, neues_pw)
         nutzer_daten = daten_holen(benutzername)
-        
+
         return render_template(
             "dashboard.html",
             username=benutzername,
@@ -149,28 +147,30 @@ def neues_passwort():
     return redirect("/login")
 
 
-# --- SCREEN 5: Fächerübersicht — wie viele Lehrkräfte pro Fach ---
+# --- SCREEN 5: Fächerübersicht ---
 @haupt_bp.route("/faecher", methods=["GET", "POST"])
 def faecher_uebersicht():
-    """
-    Zeigt alle Fächer und wie viele Lehrkräfte sie anbieten.
-    Schüler können hier per Abhaken Fächer in ihr Suchprofil aufnehmen.
-    """
+    """Zeigt alle Fächer und die Anzahl der Lehrkräfte pro Fach."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
     nutzer = daten_holen(benutzername)
     ist_schueler = nutzer.get("rolle") == "schueler"
 
     meldung = None
     erfolg = None
+
     if request.method == "POST" and ist_schueler:
+        # Ausgewählte Fächer im Suchprofil speichern
         ausgewaehlt = request.form.getlist("faecher")
         erfolg, meldung = suchprofil_faecher_aktualisieren(benutzername, ausgewaehlt)
         nutzer = daten_holen(benutzername)
 
     anzahl = faecher_mit_anzahl()
     meine_faecher = nutzer.get("suchprofil", {}).get("faecher", []) if ist_schueler else []
+
     return render_template(
         "faecher.html",
         username=benutzername,
@@ -182,41 +182,46 @@ def faecher_uebersicht():
     )
 
 
-# --- SCREEN 5a: Suche — passende Lehrkräfte für ein Fach ---
+# --- SCREEN 5a: Suche nach Lehrkräften ---
 @haupt_bp.route("/suche")
 def suche():
-    """Zeigt passende Lehrkräfte; mit ?fach=... nur zu genau diesem Fach."""
+    """Zeigt Lehrkräfte passend zur gewählten Suche an."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
     nutzer = daten_holen(benutzername)
 
     fach_filter = (request.args.get("fach") or "").strip()
-    modus = request.args.get("modus") or ""  # "profil" = zum Suchprofil passend
+    modus = request.args.get("modus") or ""
 
+    # Je nach Auswahl die passenden Lehrkräfte suchen
     if fach_filter:
         treffer = suche_lehrkraefte_nach_fach(fach_filter)
     elif modus == "profil":
         treffer = suche_lehrkraefte(benutzername)
     else:
-        # Standard: alle aktiven Lehrkraefte aller Fächer
         treffer = alle_aktive_lehrkraefte()
 
     bezahlt = nutzer.get("kontoBezahlt", False)
 
     umkreis = nutzer.get("suchprofil", {}).get("umkreisKm", 0)
     umkreis_text = f" (Umkreis: {umkreis} km)" if umkreis else ""
+
     if fach_filter:
         titel_text = f"Lehrkräfte im Fach {fach_filter}"
     elif modus == "profil":
         titel_text = "Passende Lehrkräfte zu deinem Suchprofil"
     else:
         titel_text = "Alle Lehrkräfte"
+
     hinweis_zahlung = None
     if not bezahlt and treffer:
         hinweis_zahlung = ("Die Vermittlung kostet 10 Euro. Nach deiner Zahlung wird dir "
                            "die Liste potenzieller Lehrkräfte entsprechend deiner "
                            "Benachrichtigungsart zugestellt.")
+
     return render_template(
         "suche.html",
         username=benutzername,
@@ -235,10 +240,14 @@ def suche():
 # --- SCREEN 5b: Anfrage an eine Lehrkraft senden ---
 @haupt_bp.route("/anfrage/<lehrkraftname>", methods=["POST"])
 def anfrage_senden_route(lehrkraftname):
-    """Schüler sendet eine Anfrage an die gewählte Lehrkraft."""
+    """Sendet eine Anfrage an eine ausgewählte Lehrkraft."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
+
+    # Nur Schüler dürfen Anfragen senden
     if daten_holen(benutzername).get("rolle") != "schueler":
         return redirect("/dashboard")
 
@@ -248,6 +257,7 @@ def anfrage_senden_route(lehrkraftname):
 
     treffer = suche_lehrkraefte(benutzername)
     bezahlt = daten_holen(benutzername).get("kontoBezahlt", False)
+
     return render_template(
         "suche.html",
         username=benutzername,
@@ -259,16 +269,19 @@ def anfrage_senden_route(lehrkraftname):
     )
 
 
-# --- SCREEN 5c: Kontaktdaten einer Lehrkraft einsehen ---
+# --- SCREEN 5c: Kontaktdaten anzeigen ---
 @haupt_bp.route("/kontakt/<lehrkraftname>")
 def kontakt_route(lehrkraftname):
-    """Zeigt Kontaktdaten der Lehrkraft, wenn Anfrage angenommen + bezahlt."""
+    """Zeigt die Kontaktdaten einer Lehrkraft an."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
 
     lehrkraft = daten_holen(lehrkraftname)
     erlaubt = kontakt_daten_sichtbar(benutzername, lehrkraftname)
+
     return render_template(
         "kontakt.html",
         username=benutzername,
@@ -278,16 +291,19 @@ def kontakt_route(lehrkraftname):
     )
 
 
-# --- SCREEN 5d: Schüler bezahlt Vermittlungsgebühr (Kontaktfreischaltung) ---
+# --- SCREEN 5d: Vermittlungsgebühr bezahlen ---
 @haupt_bp.route("/konto_bezahlen", methods=["POST"])
 def konto_bezahlen_route():
-    """Simulierter Bezahlvorgang für den Schüler (Vermittlungsgebühr)."""
+    """Simuliert die Zahlung der Vermittlungsgebühr durch den Schüler."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
     erfolg, meldung = schueler_konto_bezahlen(benutzername)
 
     anfragen = anfragen_des_schuelers(benutzername)
+
     return render_template(
         "anfragen_schueler.html",
         username=benutzername,
@@ -301,12 +317,15 @@ def konto_bezahlen_route():
 # --- SCREEN 5e: Anfragenübersicht des Schülers ---
 @haupt_bp.route("/meine_anfragen")
 def meine_anfragen():
-    """Zeigt dem Schüler den Stand aller seiner Anfragen."""
+    """Zeigt dem Schüler seine gesendeten Anfragen."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
     anfragen = anfragen_des_schuelers(benutzername)
     bezahlt = daten_holen(benutzername).get("kontoBezahlt", False)
+
     return render_template(
         "anfragen_schueler.html",
         username=benutzername,
@@ -318,11 +337,14 @@ def meine_anfragen():
 # --- SCREEN 6a: Anfragenübersicht der Lehrkraft ---
 @haupt_bp.route("/anfragen_lehrkraft")
 def anfragen_lehrkraft_route():
-    """Zeigt der Lehrkraft alle eingegangenen Anfragen."""
+    """Zeigt alle eingegangenen Anfragen der Lehrkraft."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
     anfragen = anfragen_der_lehrkraft(benutzername)
+
     return render_template(
         "anfragen_lehrkraft.html",
         username=benutzername,
@@ -330,18 +352,23 @@ def anfragen_lehrkraft_route():
     )
 
 
-# --- SCREEN 6b: Anfrage annehmen/ablehnen ---
+# --- SCREEN 6b: Anfrage annehmen oder ablehnen ---
 @haupt_bp.route("/anfrage_entscheidung/<anfrage_id>/<entscheidung>", methods=["POST"])
 def anfrage_entscheidung(anfrage_id, entscheidung):
-    """Lehrkraft nimmt Anfrage an oder lehnt sie ab."""
+    """Die Lehrkraft kann eine Anfrage annehmen oder ablehnen."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
+
+    # Nur Lehrkräfte dürfen Anfragen bearbeiten
     if daten_holen(benutzername).get("rolle") != "lehrkraft":
         return redirect("/dashboard")
 
     anfrage_bearbeiten(benutzername, anfrage_id, annehmen=(entscheidung == "annehmen"))
     anfragen = anfragen_der_lehrkraft(benutzername)
+
     return render_template(
         "anfragen_lehrkraft.html",
         username=benutzername,
@@ -349,12 +376,14 @@ def anfrage_entscheidung(anfrage_id, entscheidung):
     )
 
 
-# --- SCREEN 6: Bezahlvorgang der Gebühren (Lehrkraft) ---
+# --- SCREEN 6: Zahlung der Lehrkraft ---
 @haupt_bp.route("/zahlung", methods=["GET", "POST"])
 def zahlung():
-    """Simuliert den Bezahlvorgang der Registrierungs-/Jahresgebühr."""
+    """Simuliert die Zahlung der Registrierungs- oder Jahresgebühr."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
 
     if daten_holen(benutzername).get("rolle") != "lehrkraft":
@@ -362,26 +391,38 @@ def zahlung():
 
     if request.method == "POST":
         erfolg, nachricht = zahlung_abschliessen(benutzername)
-        return render_template("zahlung.html", username=benutzername,
-                               erfolg=erfolg, nachricht=nachricht,
-                               zahlungsstatus=zahlungsstatus_lehrkraft(benutzername))
 
-    return render_template("zahlung.html", username=benutzername,
-                           zahlungsstatus=zahlungsstatus_lehrkraft(benutzername))
+        return render_template(
+            "zahlung.html",
+            username=benutzername,
+            erfolg=erfolg,
+            nachricht=nachricht,
+            zahlungsstatus=zahlungsstatus_lehrkraft(benutzername)
+        )
+
+    return render_template(
+        "zahlung.html",
+        username=benutzername,
+        zahlungsstatus=zahlungsstatus_lehrkraft(benutzername)
+    )
 
 
-# --- SCREEN 7: Konto (persönliche Daten) ---
+# --- SCREEN 7: Konto ---
 @haupt_bp.route("/konto", methods=["GET", "POST"])
 def konto():
-    """Zeigt die persönlichen Daten und erlaubt die Profilbearbeitung."""
+    """Zeigt die persönlichen Daten und ermöglicht Änderungen."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
     nutzer_daten = daten_holen(benutzername)
 
     meldung = None
     erfolg = None
+
     if request.method == "POST":
+        # Änderungen am Profil speichern
         erfolg, meldung = profil_aktualisieren(benutzername, request.form)
         nutzer_daten = daten_holen(benutzername)
 
@@ -399,11 +440,14 @@ def konto():
 # --- SCREEN 8: Chat-Übersicht ---
 @haupt_bp.route("/chat")
 def chat_uebersicht():
-    """Zeigt alle Chat-Partner (verbundene Nutzer)."""
+    """Zeigt alle Chat-Partner an."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
     partner = chat_partner(benutzername)
+
     return render_template(
         "chat.html",
         username=benutzername,
@@ -414,19 +458,23 @@ def chat_uebersicht():
 # --- SCREEN 8a: Chat mit einem Partner ---
 @haupt_bp.route("/chat/<partnername>", methods=["GET", "POST"])
 def chat_mit(partnername):
-    """Zeigt den Verlauf und sendet neue Nachrichten."""
+    """Zeigt den Chatverlauf an und ermöglicht neue Nachrichten."""
+
     if "aktueller_benutzer" not in session:
         return redirect("/login")
+
     benutzername = session["aktueller_benutzer"]
 
     meldung = None
     erfolg = None
+
     if request.method == "POST":
         text = request.form.get("text") or ""
         erfolg, meldung = nachricht_senden(benutzername, partnername, text)
 
     verlauf = chat_verlauf(benutzername, partnername)
     partner = chat_partner(benutzername)
+
     return render_template(
         "chat.html",
         username=benutzername,
@@ -438,9 +486,9 @@ def chat_mit(partnername):
     )
 
 
-# --- SCREEN 4: Logout / Rückkehr ---
+# --- SCREEN 4: Logout ---
 @haupt_bp.route("/logout")
 def abmelden():
-    # Nutzer aus der aktiven Sitzung löschen (JSON-Daten bleiben im Speicher!)
+    # Nutzer aus der Sitzung abmelden
     session.pop("aktueller_benutzer", None)
     return redirect("/")
