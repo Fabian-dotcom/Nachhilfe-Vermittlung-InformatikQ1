@@ -3,9 +3,9 @@ Dateiname: fachverwaltung.py
 Autor: Fabian Bormeister
 Version: 1.0
 
-Lädt die zentrale Fachliste aus daten/fachliste.json und zählt,
-wie viele Lehrkräfte jedes Fach anbieten. Dadurch kann an keiner
-Stelle mehr ein falsches Fach eingegeben werden.
+Lädt die Fächer aus der Datei fachliste.json.
+Prüft, welche Fächer gültig sind und zählt,
+wie viele Lehrkräfte die einzelnen Fächer anbieten.
 """
 
 import json
@@ -22,12 +22,12 @@ class Fachverwaltung:
 
     def __init__(self, datenverwaltung=None):
         """
-        Initialisiert die Fachverwaltung.
+        Erstellt die Fachverwaltung.
 
         Parameter:
-            datenverwaltung: Instanz der Klasse Datenverwaltung
-                             (optional, für die Zählung der Lehrkräfte)
+            datenverwaltung: Wird benötigt, um die Lehrkräfte zu zählen.
         """
+        
 
         self.datenverwaltung = datenverwaltung
         self.faecher = []
@@ -35,10 +35,10 @@ class Fachverwaltung:
 
     def ladeFachliste(self) -> list:
         """
-        Lädt die Fächer aus der zentralen Fachliste.
+        Lädt alle Fächer aus der Datei und sortiert sie.
 
         Rückgabewert:
-            list: Sortierte Liste aller Fächer
+            Liste aller Fächer
         """
 
         with open(FAECHER_DATEI, "r", encoding="utf-8") as datei:
@@ -48,7 +48,7 @@ class Fachverwaltung:
 
     def istGueltigesFach(self, fach: str) -> bool:
         """
-        Prüft, ob ein Fach in der zentralen Liste enthalten ist.
+        Prüft, ob ein Fach in der Fachliste steht.
         """
 
         return fach in self.faecher
@@ -62,10 +62,10 @@ class Fachverwaltung:
 
     def anzahlLehrkraefteProFach(self) -> dict:
         """
-        Zählt, wie viele aktive Lehrkräfte jedes Fach anbieten.
+        Zählt, wie viele angemeldete Lehrkräfte jedes Fach anbieten.
 
         Rückgabewert:
-            dict: {fach: anzahl_lehrkraefte}
+            Dictionary mit Fach und Anzahl der Lehrkräfte
         """
 
         anzahl = {fach: 0 for fach in self.faecher}
