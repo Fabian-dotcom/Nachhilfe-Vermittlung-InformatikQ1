@@ -4,8 +4,6 @@ Autor: Fabian Bormeister
 Version: 1.0
 
 Lädt und speichert alle Nutzerdaten (users.json) im Arbeitsspeicher.
-Die JSON-Struktur bleibt identisch zur bisherigen Struktur, damit die
-bestehende Website ohne Datenmigration weiterarbeitet.
 """
 
 import json
@@ -29,7 +27,7 @@ class Datenverwaltung:
         self.dateipfad = dateipfad or DATEI
         self.nutzer = {}
 
-    # ---------- Persistenz ----------
+
 
     def laden(self) -> dict:
         """
@@ -60,7 +58,7 @@ class Datenverwaltung:
         with open(self.dateipfad, "w", encoding="utf-8") as datei:
             json.dump(self.nutzer, datei, indent=4, ensure_ascii=False)
 
-    # ---------- Arbeitsspeicher-Operationen ----------
+
 
     def hinzufuegen(self, benutzername: str, eintrag: dict) -> bool:
         """
@@ -75,8 +73,8 @@ class Datenverwaltung:
 
     def hole(self, benutzername: str) -> dict:
         """
-        Gibt die Daten eines Nutzers zurück (oder ein leeres dict).
-        Interne Strukturen wie "anfragen" werden nicht als Nutzer betrachtet.
+        Gibt die Daten des Nutzers zurück.
+        Wenn der Nutzer nicht gefunden wird, wird ein leeres Dictionary zurückgegeben.
         """
 
         eintrag = self.nutzer.get(benutzername, {})
