@@ -3,7 +3,7 @@ Dateiname: person.py
 Autor: Anton Kruppa
 Version: 1.0
 
-EnthÃ¤lt die Basisklasse Person.
+Enthält die Basisklasse Person.
 """
 
 from fachklassen.adresse import Adresse
@@ -21,7 +21,7 @@ class Person:
         email: str
     ):
         """
-        Initialisiert eine Person mit ihren
+        Erstellt eine Person mit ihren
         personenbezogenen Daten.
         """
 
@@ -35,9 +35,9 @@ class Person:
 
     def holeVollstaendigenNamen(self) -> str:
         """
-        Gibt den vollstÃ¤ndigen Namen zurÃ¼ck.
+        Gibt den vollständigen Namen des aufgerufenen Objekts zurück.
 
-        RÃ¼ckgabewert:
+        Rückgabewert:
             str: Vorname und Nachname
         """
 
@@ -45,9 +45,9 @@ class Person:
 
     def alsDict(self) -> dict:
         """
-        Wandelt die Person in ein Dictionary um.
+        Wandelt die Person in ein Dictionary für user.json um.
 
-        RÃ¼ckgabewert:
+        Rückgabewert:
             dict: Personenbezogene Daten
         """
 
