@@ -21,9 +21,9 @@ class Suchprofil:
         plz: str = ""
     ):
         """
-        Initialisiert ein Suchprofil.
+        Erstellt ein Suchprofil.
 
-        umkreisKm: gewünschter Umkreis in km (0 = keine Einschränkung)
+        umkreisKm: gewünschter Umkreis in km (0 hat keinen Einfluss)
         plz: eigene PLZ des Suchenden als Mittelpunkt der Umkreissuche
         """
 
@@ -52,8 +52,8 @@ class Suchprofil:
 
     def alsDict(self) -> dict:
         """
-        Wandelt das Suchprofil in ein Dictionary um
-        (gleiche Struktur wie in users.json).
+        Wandelt das Suchprofil in ein Dictionary um,
+        gleiche Struktur wie in users.json.
         """
 
         return {
