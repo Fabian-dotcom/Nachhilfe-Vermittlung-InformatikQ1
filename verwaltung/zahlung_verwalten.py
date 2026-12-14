@@ -3,14 +3,14 @@ Dateiname: zahlung_verwalten.py
 Autor: Fabian Bormeister
 Version: 1.0
 
-Werkzeug fuer die Konsole: setzt den Zahlungsstatus aller Lehrkraefte.
+Ändert den Zahlungsstatus aller Lehrkräfte über die Konsole.
 
-Start (in der Python-Konsole bzw. Terminal):
-    python verwaltung/zahlung_verwalten.py bezahlt      -> alle Lehrkraefte bezahlt
-    python verwaltung/zahlung_verwalten.py unbezahlt    -> alle Lehrkraefte unbezahlt
-    python verwaltung/zahlung_verwalten.py status       -> nur anzeigen
+Aufruf:
+    python verwaltung/zahlung_verwalten.py bezahlt
+    python verwaltung/zahlung_verwalten.py unbezahlt
+    python verwaltung/zahlung_verwalten.py status
 
-Der Gui-Neustart ist danach noetig, damit der Arbeitsspeicher neu laedt.
+Danach muss die Anwendung neu gestartet werden.
 """
 
 import json
@@ -23,9 +23,7 @@ DATEI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def leseNutzer() -> dict:
-    """
-    Laedt die users.json als Dictionary.
-    """
+    """Liest die Nutzerdaten aus der users.json."""
 
     with open(DATEI, "r", encoding="utf-8") as datei:
         inhalt = datei.read().strip()
@@ -33,28 +31,21 @@ def leseNutzer() -> dict:
 
 
 def schreibeNutzer(nutzer: dict):
-    """
-    Sichert das Dictionary zurueck in die users.json.
-    """
+    """Speichert die Nutzerdaten in der users.json."""
 
     with open(DATEI, "w", encoding="utf-8") as datei:
         json.dump(nutzer, datei, indent=4, ensure_ascii=False)
 
 
 def alleLehrkraefte(nutzer: dict) -> dict:
-    """
-    Filtert alle Eintraege mit Rolle "lehrkraft" heraus.
-    """
+    """Sucht alle Nutzer mit der Rolle Lehrkraft heraus."""
 
     return {name: eintrag for name, eintrag in nutzer.items()
             if isinstance(eintrag, dict) and eintrag.get("rolle") == "lehrkraft"}
 
 
 def setzeZahlung(benutzername: str, eintrag: dict, bezahlt: bool):
-    """
-    Setzt den Zahlungsstatus einer Lehrkraft (inkl. Zahlungsdatum, damit
-    die Jahresgueltigkeit passt).
-    """
+    """Ändert den Zahlungsstatus und das dazugehörige Datum."""
 
     if bezahlt:
         eintrag["registrierungBezahlt"] = True
@@ -75,9 +66,7 @@ def setzeZahlung(benutzername: str, eintrag: dict, bezahlt: bool):
 
 
 def main(argv: list) -> int:
-    """
-    Kommandozeilen-Einstieg: bezahlt / unbezahlt / status.
-    """
+    """Verarbeitet den eingegebenen Befehl."""
 
     if not argv:
         print(__doc__)
@@ -102,12 +91,15 @@ def main(argv: list) -> int:
 
     ziel = bezahlt_ist = (befehl == "bezahlt")
     geaendert = 0
+
+    # Zahlungsstatus aller Lehrkräfte prüfen und bei Bedarf ändern
     for name, eintrag in lehrkraefte.items():
         if bool(eintrag.get("registrierungBezahlt")) != ziel:
             setzeZahlung(name, eintrag, ziel)
             geaendert += 1
 
     schreibeNutzer(nutzer)
+
     print(f"{geaendert} Lehrkraefte auf '{befehl}' gesetzt "
           f"(gesamt {len(lehrkraefte)}).")
     print("Hinweis: Gui (Website/Tkinter) neu starten, damit der Arbeitsspeicher neu laedt.")
