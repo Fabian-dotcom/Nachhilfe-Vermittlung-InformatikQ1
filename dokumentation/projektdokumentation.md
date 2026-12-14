@@ -1,3 +1,5 @@
+
+
 # Projektdokumentation — Nachhilfevermittlung SORGENLOS
 
 **Projekt:** SORGENLOS — digitale Nachhilfevermittlung  
@@ -29,7 +31,7 @@
 
 **SORGENLOS** ist ein Programm zur Vermittlung von Nachhilfe. Schüler/-innen, die Nachhilfe suchen, und Lehrkräfte können jeweils ein Profil erstellen. Das Programm vergleicht die Suchprofile der Schüler mit den Angeboten der Lehrkräfte. Wenn beide Seiten Interesse haben, können sie eine Anfrage austauschen und anschließend miteinander chatten.
 
-Das Programm hat zwei Oberflächen, die auf dieselbe Logik zugreifen:
+Das Programm besitzt zwei Oberflächen, die auf dieselbe Logik zugreifen:
 
 | Oberfläche | Technologie | Start |
 |---|---|---|
@@ -38,7 +40,7 @@ Das Programm hat zwei Oberflächen, die auf dieselbe Logik zugreifen:
 
 Beide Oberflächen verwenden das Modul `gui/logik/daten_logik.py`. Dieses greift auf die Verwaltungsschicht (`verwaltung/`) und die Fachklassen (`fachklassen/`) zu. Dadurch müssen Funktionen wie die Suche oder die Anmeldung nicht für jede Oberfläche einzeln programmiert werden.
 
-Die Daten werden in der JSON-Datei `daten/users.json` gespeichert. Beim Start werden sie in den Arbeitsspeicher geladen und nach Änderungen wieder in die Datei geschrieben. Passwörter werden als Hash gespeichert. Andere Profildaten sind dagegen nicht gehasht und können in der JSON-Datei gelesen werden. Für eine echte Anwendung wäre diese Art der Datenspeicherung nicht ausreichend; für unser Schulprojekt haben wir sie wegen der einfachen Umsetzung gewählt.
+Die Daten werden in der JSON-Datei `daten/users.json` gespeichert. Beim Start werden sie in den Arbeitsspeicher geladen und nach Änderungen wieder in die Datei geschrieben. Passwörter werden als Hash gespeichert. Andere Profildaten sind dagegen nicht gehasht und können in der JSON-Datei gelesen werden. Für eine echte Anwendung wäre diese Art der Datenspeicherung nicht ausreichend. Für unser Schulprojekt haben wir sie wegen der einfachen Umsetzung gewählt.
 
 ---
 
@@ -276,9 +278,9 @@ Der Geo-Dienst verwendet einen Katalog mit bekannten Postleitzahlen und deren un
 
 ### 5.2 Passwort-Hashing
 
-Passwörter werden nicht im Klartext gespeichert. Stattdessen wird mit `hashlib` ein SHA-256-Hash berechnet. Beim Login wird der eingegebene Wert ebenfalls gehasht und mit dem gespeicherten Hash verglichen.
+Passwörter werden nicht im Klartext gespeichert. Stattdessen wird mit `hashlib` ein SHA-256-Hash berechnet. Beim Login wird das eingegebene Passwort ebenfalls gehasht und mit dem gespeicherten Hash verglichen.
 
-Ein Hash ist keine Verschlüsselung: Er ist dafür gedacht, dass sich der ursprüngliche Wert nicht einfach wiederherstellen lässt. Unsere Umsetzung verwendet allerdings kein Salt. Für eine echte Anwendung wäre ein speziell für Passwörter entwickeltes Verfahren mit Salt, beispielsweise Argon2 oder bcrypt, besser geeignet.
+Ein Hash ist keine Verschlüsselung. Er ist dafür gedacht, dass sich der ursprüngliche Wert nicht einfach wiederherstellen lässt. Unsere Umsetzung verwendet allerdings kein Salt. Für eine echte Anwendung wäre ein speziell für Passwörter entwickeltes Verfahren mit Salt, beispielsweise Argon2 oder bcrypt, besser geeignet.
 
 ### 5.3 Such- und Matching-Algorithmus
 
@@ -297,7 +299,7 @@ Eine Lehrkraft kann mehrere Angebotsprofile besitzen. Deshalb wird jedes passend
 
 ## 6. Spezifikation der Fachklassen
 
-Die Fachklassen bilden die wichtigsten Objekte des Programms ab. Sie enthalten Daten und Methoden, die zu diesen Objekten gehören.
+Die Fachklassen bilden die wichtigsten Objekte des Programms ab. Sie enthalten die dazugehörigen Daten und Methoden.
 
 ### 6.1 `Person`
 
@@ -613,7 +615,7 @@ Für automatische Tests wird eine separate Testdatei verwendet. Dadurch werden d
 
 ### 10.2 Testprotokoll Logiktests
 
-<text>Ergebnis laut Testlauf: 22 von 22 Tests erfolgreich.</text>
+Ergebnis laut Testlauf: 22 von 22 Tests erfolgreich.
 
 | Nr. | Testfall | Erwartetes Ergebnis | Ergebnis |
 |---|---|---|---|
@@ -634,7 +636,7 @@ Für automatische Tests wird eine separate Testdatei verwendet. Dadurch werden d
 
 ### 10.3 Testprotokoll Website
 
-<text>Ergebnis laut Testlauf: 13 von 13 Tests erfolgreich.</text>
+Ergebnis laut Testlauf: 13 von 13 Tests erfolgreich.
 
 | Nr. | Szenario | Erwartetes Ergebnis | Ergebnis |
 |---|---|---|---|
