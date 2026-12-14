@@ -3,10 +3,10 @@ Dateiname: mailprogramm.py
 Autor: Fabian Bormeister
 Version: 1.0
 
-Eigenes Mail-Programm der Vermittlung: Der gesamte Email-Verkehr wird hier
-abgewickelt, ohne dass ein Email-Client eingebunden werden muss. Die
-"gesendeten" Nachrichten landen in einem Postausgang (Arbeitsspeicher) und
-können z. B. für die Präsentation angezeigt werden.
+Eigenes Mail-Programm der Vermittlung. Der E-Mail-Verkehr wird hier
+verwaltet, ohne dass ein externer Mail-Client benötigt wird.
+Gesendete Nachrichten werden im Arbeitsspeicher gespeichert und können
+zum Beispiel für die Präsentation angezeigt werden.
 """
 
 from datetime import datetime
@@ -15,18 +15,16 @@ from datetime import datetime
 class Mailprogramm:
 
     def __init__(self):
-        """
-        Initialisiert das Mail-Programm mit leerem Postausgang.
-        """
+        """Erstellt einen leeren Postausgang."""
 
         self.postausgang = []
 
     def sendeMail(self, empfaenger: str, betreff: str, text: str):
         """
-        Sendet (fiktiv) eine Email und legt sie in den Postausgang.
+        Erstellt eine fiktive E-Mail und speichert sie im Postausgang.
 
         Rückgabewert:
-            dict: die erstellte Nachricht
+            dict: Die erstellte Nachricht
         """
 
         mail = {
@@ -40,8 +38,6 @@ class Mailprogramm:
         return mail
 
     def alleMails(self) -> list:
-        """
-        Gibt alle gesendeten Mails zurück.
-        """
+        """Gibt alle gespeicherten E-Mails zurück."""
 
         return self.postausgang
