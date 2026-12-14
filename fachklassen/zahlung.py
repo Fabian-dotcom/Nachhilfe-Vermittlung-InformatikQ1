@@ -3,7 +3,7 @@ Dateiname: zahlung.py
 Autor: Anton Kruppa
 Version: 1.0
 
-EnthÃ¤lt die Fachklasse Zahlung (RegistrierungsgebÃ¼hr einer Lehrkraft).
+Enthält die Fachklasse Zahlung (Registrierungsgebähr einer Lehrkraft).
 """
 
 from datetime import date
@@ -16,7 +16,7 @@ class Zahlung:
 
     def __init__(self, betrag: float = 0.0, datum: str = "", status: str = STATUS_OFFEN):
         """
-        Initialisiert eine Zahlung.
+        Erstellt eine Zahlung.
         """
 
         self.betrag = betrag
@@ -33,7 +33,7 @@ class Zahlung:
 
     def istBezahlt(self) -> bool:
         """
-        PrÃ¼ft, ob die Zahlung bezahlt wurde.
+        Prüft, ob die Zahlung bezahlt wurde.
         """
 
         return self.status == self.STATUS_BEZAHLT
