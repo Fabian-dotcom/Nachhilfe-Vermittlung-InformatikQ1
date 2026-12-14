@@ -3,7 +3,7 @@ Dateiname: angebotsprofil.py
 Autor: Anton Kruppa
 Version: 1.0
 
-EnthÃ¤lt die Fachklasse Angebotsprofil (Profil einer Lehrkraft fÃ¼r ein Fach).
+Enthält die Fachklasse Angebotsprofil (Profil einer Lehrkraft für ein Fach).
 """
 
 
@@ -29,22 +29,21 @@ class Angebotsprofil:
 
     def passtKlassenstufe(self, klassenstufe: int) -> bool:
         """
-        PrÃ¼ft, ob eine gesuchte Klassenstufe angeboten wird.
+        Prüft, ob eine gesuchte Klassenstufe angeboten wird.
         """
 
         return klassenstufe in self.klassenstufe
 
     def inPreisspanne(self, preis: int) -> bool:
         """
-        PrÃ¼ft, ob ein Preis zwischen honorarVon und honorarBis liegt.
+        Prüft, ob ein Preis zwischen honorarVon und honorarBis liegt.
         """
 
         return self.honorarVon <= preis <= self.honorarBis
 
     def alsDict(self) -> dict:
         """
-        Wandelt das Angebotsprofil in ein Dictionary um
-        (gleiche Struktur wie in users.json).
+        Wandelt das Angebotsprofil in ein Dictionary für users.json um
         """
 
         return {
