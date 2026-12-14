@@ -29,8 +29,8 @@
 
 **SORGENLOS** ist ein objektorientiert entwickeltes Programm zur Vermittlung von
 Nachhilfe. Schüler/-innen mit Nachhilfebedarf und Lehrkräfte legen Profile an,
-die Vermittlung gleicht beide Seiten ab, Anfragen und ein Chat ermöglichen das
-Kennenlernen.
+die Vermittlung vergleicht beide Seiten, Anfragen und ein Chat ermöglichen das
+Kennenlernen nachdem beide Seiten eingewilligt habnen.
 
 Das Programm existiert in **zwei Oberflächen**, die dieselbe Fachlogik nutzen:
 
@@ -41,11 +41,12 @@ Das Programm existiert in **zwei Oberflächen**, die dieselbe Fachlogik nutzen:
 
 Beide rufen ausschließlich das Logik-Modul `gui/logik/daten_logik.py` auf,
 das wiederum die Verwaltungsschicht (`verwaltung/`) und die Fachklassen
-(`fachklassen/`) benutzt. Dadurch verhalten sich beide Oberflächen identisch.
+(`fachklassen/`) benutzt. Dadurch sind beide Oberflächen von der Verwendung gleich und können die gleichen Dateien nutzen.
 
 Die Datenhaltung erfolgt ohne Datenbankserver in einer JSON-Datei
 (`daten/users.json`), die beim Programmstart komplett in den Arbeitsspeicher
 geladen („Preloading") und nach jeder Änderung zurückgeschrieben wird.
+Der Daten verkehr und Nutzerprofile sind nicht gehasht, dass haben wir nur für die Passwörter gewählt, in einem realen Anwendungsfall würde dass ganze ohnehin nicht über eine json abgewickelt werden.
 
 ---
 
@@ -55,7 +56,7 @@ geladen („Preloading") und nach jeder Änderung zurückgeschrieben wird.
 
 Schüler/-innen suchen individuell passende Nachhilfe (Fach, Klassenstufe,
 Schultyp, Preisrahmen, ggf. Umkreis). Lehrkräfte bieten Nachhilfe an. Beide
-Seiten finden sich ohne Vermittlungsbüro schwer. SORGENLOS automatisiert das
+Seiten finden sich ohne externe Vermittlung schwer. SORGENLOS automatisiert das
 Abgleichen der Profile.
 
 ### 2.2 Benutzerrollen
@@ -135,8 +136,8 @@ flowchart LR
 - Passwörter werden nie im Klartext gespeichert (SHA-256).
 - Sprechende, deutsche Bezeichner; jede Klasse in einer eigenen Datei mit
   Dateikopf (Dateiname, Autor, Version).
-- Kein echter Geldfluss und kein echter Email-Server — Zahlung und Versand
-  sind **fiktiv simuliert** (Schulprojekt).
+- Kein echter Geldfluss und kein echter Email-Server. Zahlung und Versand
+  sind **simuliert**.
 
 ---
 
@@ -411,13 +412,13 @@ sequenceDiagram
 
 | Entscheidung | Begründung |
 |---|---|
-| **Schichtenmodell (Präsentation / Logik / Verwaltung / Fachklassen)** | Beide Frontends (Web + Desktop) sollen exakt gleich funktionieren. Die Trennung verhindert Doppellflexung: GUI-Code enthält keine Vermittlungslogik, die Verwaltung kennt keine HTML/Tkinter-Details. |
-| **Fassade `Vermittlung`** | GUI muss nur eine Klasse kennen. Interne Änderungen (z. B. neuer Dienst) brechen die GUI nicht. |
+| **Schichtenmodell (Präsentation / Logik / Verwaltung / Fachklassen)** | Beide Frontends (Web + Desktop) sollen exakt gleich funktionieren. Die Trennung verhindert Doppellte implementierung von den Inhatlten: GUI-Code enthält keine Vermittlungslogik, die Verwaltung kann widerum nicht auf HTML/Tkinter Details zugreifen. |
+| **Fassade `Vermittlung`** | GUI muss nur eine Klasse kennen. Interne Änderungen (z. B.  ein neuer Dienst) zerstören die GUI nicht. |
 | **Vererbung `Person → Lehrkraft/Nachhilfesuchender`** | Beide Rollen teilen dieselben personenbezogenen Daten (Anforderung 1/2). Gemeinsame Attribute und Methoden stehen genau einmal in `Person`. |
 | **Aggregation Angebotsprofile (1:n)** | Die Aufgabenstellung fordert fachbezogene Angebote: Eine Lehrkraft kann Mathematik für Kl. 1–6 und Englisch für Kl. 7–10 anbieten. Ein einzelnes „Angebot"-Attribut würde das nicht abbilden. |
-| **JSON als Hintergrundspeicher** | Für ein Schulprojekt angemessen: keine Installation eines DB-Servers, die Datei ist gut lesbar/präsentierbar, alle Operationen laufen im Arbeitsspeicher (Preloading) und sind dadurch schnell. Trade-off: keine Nebenläufigkeitssicherung — akzeptabel, da die AnwendungSingle-User-Lokal läuft. |
-| **Hash statt Klartext-Passwort** | Auch in einer Übungsumgebung sollen Passwörter nicht lesbar in Daten liegen. SHA-256 ist standardmäßig in Pythons `hashlib` enthalten (keine externe Abhängigkeit). |
-| **Fiktive Zahlung / fiktives Mailprogramm** | Die Aufgabenstellung verlangt kein echtes Payment und schreibt für den Email-Verkehr ein „eigenes Programm" vor. Simulation hält das Projekt lauffähig ohne Kontexte/Banken/SMTP. |
+| **JSON als Hintergrundspeicher** | Für ein kleines Projet finden  wir das  angemessen: keine Installation eines DB-Servers, die Datei ist gut lesbar und präsentierbar, alle Operationen laufen im Arbeitsspeicher (durch Preloading) und sind dadurch schnell. Nachteil: keine Zwischensicherungen und gleichzeitige Bearbeitung — akzeptabel, da die AnwendungSingle-User-Lokal läuft. |
+| **Hash statt Klartext-Passwort** | Auch in einem Schulprojekt möchten wir und sollten Passwörter nicht lesbar in Daten liegen. SHA-256 ist standardmäßig in Pythons `hashlib` enthalten (keine externe Abhängigkeit). |
+| **Fiktive Zahlung / fiktives Mailprogramm** | Die Aufgabenstellung verlangt kein echtes Bezahlsystem und schreibt für den Email-Verkehr ein „eigenes Programm" vor. Unsere Simulation hält das Projekt lauffähig ohne Kontexte/Banken/SMTP. |
 | **PLZ-Katalog statt Geo-API** | Offline-Fähigkeit und keine Registrierung bei einem externen Dienst. Die grobe Regionalauflösung reicht für die Demonstration der Umkreissuche (siehe Kapitel 5.1). |
 | **Ein Zustellungs-/Chat-Datenmodell in derselben users.json** | Eine Datei pro Projekt macht Backups und Präsentation trivial. Getrennte Schlüssel (`anfragen`, `nachrichten`) innerhalb des Dictionaries halten die Rollen sauber getrennt. |
 | **Honorarprüfung als Spannen-Überlappung** | Schüler gibt „10–20 €" an, Lehrkraft „15–25 €". Passt, wenn sich die Spannen schneiden — strengeres „Wert in Spanne" würde zu viele Treffer verlieren. |
@@ -431,7 +432,7 @@ sequenceDiagram
 **Problem:** Entfernung zwischen zwei Punkten auf einer Kugel (Erde) aus
 Breiten-/Längengraden berechnen.
 
-**Herkunft:** Die Haversine-Formel ist ein klassisches Verfahren der
+**Herkunft:** Die Haversine-Formel ist ein Verfahren der
 Sphärischen Trigonometrie; sie wird in dieser Form u. a. in
 R. W. Sinnott, *Virtues of the Haversine*, Sky and Telescope **68** (1984) 159
 beschrieben und ist in zahlreichen Fachbüchern der Informatik/Geoinformatik
@@ -462,6 +463,9 @@ def _entfernungKoordinaten(self, a: tuple, b: tuple) -> float:
     return 2 * self.ERD_RADIUS_KM * math.asin(math.sqrt(a_wert))
 ```
 
+Wir haben die Mathematik dahinter am Anfang selbst nicht vollständig verstanden, um das Ziel jedoch umzusetzen mussten wir schließlich die Formeln aus dem Internet nutzen.
+Im Nachfolgenden versuchen wir die Formel so zu erklären, wie wir sie verstanden haben.
+
 **Erklärung Schritt für Schritt:**
 1. Grade → Bogenmaß (`math.radians`), da trigonometrische Funktionen mit
    Radianten arbeiten.
@@ -477,7 +481,7 @@ auch bei sehr kleinen Distanzen (kein „Nah-Erdradius-Problem" wie bei
 Kosinus-Formeln) und mit wenigen Zeilen implementiert.
 
 **PLZ-Auflösung:** Der Geo-Dienst hält einen Katalog bekannter PLZ mit
-Näherungskoordinaten (`PLZ_KATALOG`) und regionale Ersatzzentren je
+Näherungskoordinaten (`PLZ_KATALOG`) welche wir von Wikipedia kopiert haben und regionale Ersatzzentren je
 PLZ-Erststelle (`REGIONS_ZENTREN`). Ist eine PLZ unbekannt, liefert
 `holeKoordinaten()` `None` — und `istImUmkreis()` **schließt den Ort nicht
 aus** (keine Benachteiligung durch Datenlücken):
@@ -548,7 +552,7 @@ if angebot.honorarVon > suchprofil.preisBis or angebot.honorarBis < suchprofil.p
 ```
 
 Komplexität: O(k·p) mit k = Anzahl Lehrkräfte, p = Profile pro Lehrkraft —
-für die Größenordnung des Projekts (50 Nutzer, je 1–3 Profile) ungefährlich.
+für die Größenordnung des Projekts (50 Nutzer, je 1–3 Profile) ungefährlich. Auf Leetcode habe ich angefangen zu versuchen die Komplexitäten und Laufzeiten zu optimieren, was ich auch hier fortführen wollte.
 
 ### 5.4 Jahreszahlung / automatische Deaktivierung — `verwaltung/lehrkraftdienst.py`
 
