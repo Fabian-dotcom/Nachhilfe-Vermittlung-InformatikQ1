@@ -926,9 +926,9 @@ damit echte Daten unberührt bleiben.
 | 13 | Dokumentation (UML, Schwierigkeiten, Projekt-Doku, Präsentationsplan) | 6 h |
 | **Σ** | | **≈ 66 h** |
 
-Arbeitsverteilung: Fabian Bormeister vor allem Verwaltungsschicht, Fachklassen
-Kern, Tests, Geodienst/Zahlung; Anton Kruppa vor allem Web-Grundgerüst,
-Templates, Registrierung/Suchprofil-Abschnitte, Desktop-GUI-Abschnitte und
+Arbeitsverteilung: Fabian Bormeister vor allem Web-Grundgerüst, Desktop-GUI-Abschnitte
+Kern, Tests, Geodienst; Anton Kruppa vor allem Verwaltungsschicht, Zahlung,
+Templates, Registrierung/Suchprofil-Abschnitte, Fachklassen und
 Website-Tests. Details: [`praesentation-plan.md`](praesentation-plan.md).
 
 ### 11.2 Lernfortschritt / Reflexion
@@ -947,8 +947,7 @@ Website-Tests. Details: [`praesentation-plan.md`](praesentation-plan.md).
 - **Grenzen zwischen GUI und Logik halten:** Versuchung, direkt auf users.json
   zuzugreifen; sauber wurde es erst mit der `_Form`-Hilfsklasse und der
   Fassade.
-- **Konsistenz GUI-Darstellung:** „Fächer-Seite zählt 1, Suche zeigt 0" war ein
-  echtes Designproblem (unterschiedliche Filter), nicht nur ein Bug — gelöst
+- **Konsistenz GUI-Darstellung:** „Fächer-Seite zählt 1, Suche zeigt 0" war ein Designproblem (unterschiedliche Filter), kein richtiger Fehler — gelöst
   durch explizite Such-Modi.
 - **Tkinter-Scoping-Bug:** Zwei gleichnamige lokale Variablen (`schultyp_menu`)
   in unterschiedlichen GUI-Zweigen erzeugten einen UnboundLocalError beim
@@ -957,7 +956,7 @@ Website-Tests. Details: [`praesentation-plan.md`](praesentation-plan.md).
 
 **Was wir gelernt haben**
 - Hashing vs. Verschlüsselung (Einwegfunktion, warum Hashes reichen).
-- Haversine/Geodaten und die Frage „wie gehe ich mit unbekannten Daten um?".
+- Haversine/Geodaten.
 - Lebenszyklen als Zustandsmaschinen (Anfrage: offen → angenommen/abgelehnt).
 - Test-Isolation durch temporäre Datenfiles.
 - Designentscheidungen **dokumentieren**, bevor man sie vergisst.
