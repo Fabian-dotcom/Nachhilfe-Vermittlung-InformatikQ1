@@ -1,8 +1,8 @@
 # Projektdokumentation — Nachhilfevermittlung SORGENLOS
 
-**Projekt:** SORGENLOS — digitale Nachhilfe-Vermittlung
-**Autoren:** Fabian Bormeister, Anton Kruppa
-**Version:** 1.0
+**Projekt:** SORGENLOS — digitale Nachhilfevermittlung  
+**Autoren:** Fabian Bormeister, Anton Kruppa  
+**Version:** 1.0  
 **Datum:** 14.12.2026
 
 ---
@@ -27,26 +27,18 @@
 
 ## 1. Einleitung
 
-**SORGENLOS** ist ein objektorientiert entwickeltes Programm zur Vermittlung von
-Nachhilfe. Schüler/-innen mit Nachhilfebedarf und Lehrkräfte legen Profile an,
-die Vermittlung vergleicht beide Seiten, Anfragen und ein Chat ermöglichen das
-Kennenlernen nachdem beide Seiten eingewilligt habnen.
+**SORGENLOS** ist ein Programm zur Vermittlung von Nachhilfe. Schüler/-innen, die Nachhilfe suchen, und Lehrkräfte können jeweils ein Profil erstellen. Das Programm vergleicht die Suchprofile der Schüler mit den Angeboten der Lehrkräfte. Wenn beide Seiten Interesse haben, können sie eine Anfrage austauschen und anschließend miteinander chatten.
 
-Das Programm existiert in **zwei Oberflächen**, die dieselbe Fachlogik nutzen:
+Das Programm hat zwei Oberflächen, die auf dieselbe Logik zugreifen:
 
 | Oberfläche | Technologie | Start |
 |---|---|---|
 | Website | Python + Flask (HTML-Templates, CSS) | `python main.py` → http://127.0.0.1:5000 |
 | Desktop | Python + CustomTkinter | `python main_tk.py` |
 
-Beide rufen ausschließlich das Logik-Modul `gui/logik/daten_logik.py` auf,
-das wiederum die Verwaltungsschicht (`verwaltung/`) und die Fachklassen
-(`fachklassen/`) benutzt. Dadurch sind beide Oberflächen von der Verwendung gleich und können die gleichen Dateien nutzen.
+Beide Oberflächen verwenden das Modul `gui/logik/daten_logik.py`. Dieses greift auf die Verwaltungsschicht (`verwaltung/`) und die Fachklassen (`fachklassen/`) zu. Dadurch müssen Funktionen wie die Suche oder die Anmeldung nicht für jede Oberfläche einzeln programmiert werden.
 
-Die Datenhaltung erfolgt ohne Datenbankserver in einer JSON-Datei
-(`daten/users.json`), die beim Programmstart komplett in den Arbeitsspeicher
-geladen („Preloading") und nach jeder Änderung zurückgeschrieben wird.
-Der Daten verkehr und Nutzerprofile sind nicht gehasht, dass haben wir nur für die Passwörter gewählt, in einem realen Anwendungsfall würde dass ganze ohnehin nicht über eine json abgewickelt werden.
+Die Daten werden in der JSON-Datei `daten/users.json` gespeichert. Beim Start werden sie in den Arbeitsspeicher geladen und nach Änderungen wieder in die Datei geschrieben. Passwörter werden als Hash gespeichert. Andere Profildaten sind dagegen nicht gehasht und können in der JSON-Datei gelesen werden. Für eine echte Anwendung wäre diese Art der Datenspeicherung nicht ausreichend; für unser Schulprojekt haben wir sie wegen der einfachen Umsetzung gewählt.
 
 ---
 
@@ -54,90 +46,42 @@ Der Daten verkehr und Nutzerprofile sind nicht gehasht, dass haben wir nur für 
 
 ### 2.1 Ausgangssituation
 
-Schüler/-innen suchen individuell passende Nachhilfe (Fach, Klassenstufe,
-Schultyp, Preisrahmen, ggf. Umkreis). Lehrkräfte bieten Nachhilfe an. Beide
-Seiten finden sich ohne externe Vermittlung schwer. SORGENLOS automatisiert das
-Abgleichen der Profile.
+Schüler/-innen suchen Nachhilfe, die zu ihrem Fach, ihrer Klassenstufe, ihrem Schultyp und ihrem Preisrahmen passt. Lehrkräfte bieten Nachhilfe an. Ohne eine Vermittlungsplattform ist es für beide Seiten schwierig, passende Personen zu finden.
+
+SORGENLOS soll diesen Vorgang vereinfachen, indem die Profile miteinander verglichen werden.
 
 ### 2.2 Benutzerrollen
 
 | Rolle | Ziele | Rechte |
 |---|---|---|
-| Gast | Registrieren oder Einloggen | Startseite, Registrierung, Login |
-| Nachhilfesuchender (Schüler) | Passende Lehrkraft finden, anfragen, chatten | Fächer-/Suchseite, Anfragen, Vermittlungszahlung (10 €), Chat |
-| Lehrkraft | Angebote anlegen, gefunden werden, Schüler annehmen | Angebotsprofile, Gebührenzahlung (10 € Registrierung + 10 €/Jahr), Anfragenübersicht, Chat |
+| Gast | Registrieren oder einloggen | Startseite, Registrierung, Login |
+| Nachhilfesuchender (Schüler) | Passende Lehrkraft finden und Kontakt aufnehmen | Fächerübersicht, Suche, Anfragen, Vermittlungszahlung, Chat |
+| Lehrkraft | Nachhilfeangebote einstellen und Schüler finden | Angebotsprofile, Gebührenzahlung, Anfragenübersicht, Chat |
 
-### 2.3 Anwendungsfälle
+Die einzelnen Rollen haben unterschiedliche Aufgaben:
 
-```mermaid
-flowchart LR
-    subgraph Gast
-        G1([Registrieren])
-        G2([Einloggen])
-    end
-    subgraph Nachhilfesuchender
-        S1([Suchprofil pflegen])
-        S2([Fächerübersicht ansehen])
-        S3([Lehrkräfte suchen\n+ filtern])
-        S4([Vermittlungsanfrage senden])
-        S5([Vermittlung bezahlen 10 €])
-        S6([Kontaktdaten einsehen])
-        S7([Chatten])
-    end
-    subgraph Lehrkraft
-        L1([Angebotsprofile pflegen])
-        L2([Registrierung 10 € / Jahresbeitrag zahlen])
-        L3([Anfragen annehmen/ablehnen])
-        L4([Chatten])
-    end
-    System((SORGENLOS-System))
-    G1 --> System
-    G2 --> System
-    S1 --> System
-    S2 --> System
-    S3 --> System
-    S4 --> System
-    S5 --> System
-    S6 --> System
-    S7 --> System
-    L1 --> System
-    L2 --> System
-    L3 --> System
-    L4 --> System
-```
+- **Gast:** Kann ein Konto erstellen oder sich mit einem vorhandenen Konto anmelden.
+- **Nachhilfesuchender:** Kann ein Suchprofil anlegen, passende Lehrkräfte suchen und Anfragen verschicken. Nach der Annahme einer Anfrage und der erforderlichen Zahlung können die Kontaktdaten freigeschaltet werden.
+- **Lehrkraft:** Kann mehrere Nachhilfeangebote erstellen, Anfragen annehmen oder ablehnen und mit verbundenen Schülern chatten.
 
-### 2.4 Fachliche Anforderungen (aus der Aufgabenstellung)
+### 2.3 Fachliche Anforderungen (aus der Aufgabenstellung)
 
-1. **Registrierung Schüler** mit personenbezogenen Daten (Name, Vorname,
-   Geburtsdatum, Geschlecht, Klassenstufe, Schultyp, Schulname, Adresse,
-   Telefonnummer, Email, Benachrichtigungsart) und Wunschprofil (Fächer,
-   Status, Geschlecht, Kostenspanne von/bis; Geschlecht und Status können
-   „beliebig" sein).
-2. **Registrierung Lehrkraft** mit personenbezogenen Daten, Kontaktart und
-   Status sowie Nachhilfeangeboten (Fächer, Klassenstufe, Schultyp,
-   Geschlecht, Honorar von/bis). Klassenstufe und Schultyp sind **fachbezogen**.
-3. **Zuordnungsfunktion** liefert Liste potenzieller Lehrkräfte inkl. Name,
-   Fach und Kontaktinformationen.
-4. **Zahlungsmodell:** Registrierung der Lehrkraft kostet 10 € — nur bezahlte
-   Lehrkräfte werden gefunden. Vermittlung kostet den Schüler 10 €; nach
-   Zahlungseingang wird die Trefferliste entsprechend der Benachrichtigungsart
-   (Telefon/Email/Post) zugestellt.
-5. **Umkreissuche:** nur Lehrkräfte innerhalb eines angebbaren Umkreises.
-6. **Jährliche Zahlung:** Lehrkräfte zahlen jährlich 10 €; ein Jahr nach dem
-   letzten Zahlungseingang wird die Lehrkraft automatisch deaktiviert und ein
-   Schreiben mit Zahlungsaufforderung erstellt.
-7. **Email-Verkehr über ein eigenes Programm**, ohne Einbindung eines
-   Email-Clients.
-8. **Chat** sobald eine Anfrage angenommen wurde.
+1. **Registrierung Schüler:** Es werden personenbezogene Daten wie Name, Vorname, Geburtsdatum, Geschlecht, Klassenstufe, Schultyp, Schulname, Adresse, Telefonnummer, E-Mail und Benachrichtigungsart gespeichert. Zusätzlich wird ein Suchprofil mit Fächern, Status, Geschlecht und Preisrahmen angelegt. Geschlecht und Status können auch auf „beliebig“ gesetzt werden.
+2. **Registrierung Lehrkraft:** Lehrkräfte geben ihre personenbezogenen Daten, Kontaktart und ihren Status an. Außerdem können sie Nachhilfeangebote mit Fach, Klassenstufe, Schultyp, Geschlecht und Honorar erstellen. Klassenstufe und Schultyp gelten jeweils für das einzelne Angebot.
+3. **Zuordnungsfunktion:** Das Programm soll passende Lehrkräfte finden und unter anderem Name, Fach und Kontaktinformationen anzeigen.
+4. **Zahlungsmodell:** Die Registrierung einer Lehrkraft kostet 10 €. Nur bezahlte Lehrkräfte werden bei der Suche berücksichtigt. Für eine Vermittlung zahlt der Schüler ebenfalls 10 €. Danach wird die Trefferliste entsprechend der gewählten Benachrichtigungsart zugestellt.
+5. **Umkreissuche:** Die Suche soll auf einen angegebenen Umkreis begrenzt werden können.
+6. **Jährliche Zahlung:** Lehrkräfte zahlen jährlich 10 €. Wenn ein Jahr seit der letzten Zahlung vergangen ist, wird die Lehrkraft deaktiviert und eine Zahlungsaufforderung erstellt.
+7. **E-Mail-Verkehr:** Der E-Mail-Verkehr soll über ein eigenes Programm laufen und nicht über einen externen E-Mail-Client.
+8. **Chat:** Ein Chat soll möglich sein, sobald eine Anfrage angenommen wurde.
 
-### 2.5 Nichtfunktionale Anforderungen
+### 2.4 Nichtfunktionale Anforderungen
 
-- Zwei Oberflächen mit **identischer** Logik (keine Doppelimplementierung).
-- Passwörter werden nie im Klartext gespeichert (SHA-256).
-- Sprechende, deutsche Bezeichner; jede Klasse in einer eigenen Datei mit
-  Dateikopf (Dateiname, Autor, Version).
-- Kein echter Geldfluss und kein echter Email-Server. Zahlung und Versand
-  sind **simuliert**.
+- Website und Desktop-Version sollen dieselbe Logik verwenden.
+- Passwörter sollen nicht im Klartext gespeichert werden. Im Projekt verwenden wir dafür SHA-256.
+- Die Bezeichner im Quelltext sollen möglichst verständlich und deutsch sein.
+- Jede Klasse soll in einer eigenen Datei liegen und einen Dateikopf mit Dateiname, Autor und Version besitzen.
+- Es gibt keine echte Zahlungsabwicklung und keinen echten E-Mail-Server. Diese Funktionen werden im Programm simuliert.
 
 ---
 
@@ -145,265 +89,121 @@ flowchart LR
 
 ### 3.1 Architekturübersicht (Schichtenmodell)
 
+Wir haben das Programm in mehrere Schichten aufgeteilt. Die beiden Oberflächen greifen auf dieselbe GUI-Logik zu. Darunter liegen die Verwaltungsdienste und die Fachklassen.
+
+```mermaid
+flowchart TD
+    subgraph P["Präsentation"]
+        W["Website<br/>Flask, HTML und CSS"]
+        T["Desktop<br/>CustomTkinter"]
+    end
+
+    L["GUI-Logik<br/>gui/logik/daten_logik.py"]
+
+    subgraph V["Verwaltungsschicht"]
+        VM["Vermittlung (Fassade)"]
+        DV["Datenverwaltung"]
+        SD["Suchdienst"]
+        LD["Lehrkraftdienst"]
+        VA["Vermittlungsanfragen"]
+        N["Nachrichten"]
+        FV["Fachverwaltung"]
+        G["GeoDienst"]
+        M["Mailprogramm"]
+    end
+
+    subgraph F["Fachklassen"]
+        PERS["Person"]
+        LK["Lehrkraft"]
+        NS["Nachhilfesuchender"]
+        SP["Suchprofil"]
+        AP["Angebotsprofil"]
+        Z["Zahlung"]
+        A["Adresse"]
+    end
+
+    W --> L
+    T --> L
+    L --> VM
+    VM --> DV
+    VM --> SD
+    VM --> LD
+    VM --> VA
+    VM --> N
+    VM --> FV
+    SD --> G
+    LD --> M
+    VA --> M
+    VM --> F
 ```
-+---------------------------------------------------------------+
-|  Präsentation                                                 |
-|  Website (Flask-Templates)      Desktop (CustomTkinter)       |
-|  gui/templates + gui/routen     gui_tk/hauptfenster.py        |
-+---------------------------+-----------------------------------+
-                            |  ruft ausschließlich auf
-                            v
-+---------------------------------------------------------------+
-|  GUI-Logik (Kleberschicht)                                    |
-|  gui/logik/daten_logik.py                                     |
-|  - benutzer_registrieren / benutzer_anmelden                  |
-|  - suche_lehrkraefte / suche_lehrkraefte_nach_fach            |
-|  - anfrage_senden / anfrage_bearbeiten / chat_verlauf         |
-|  - zahlung_abschliessen / zahlungsstatus_lehrkraft            |
-+---------------------------+-----------------------------------+
-                            |
-                            v
-+---------------------------------------------------------------+
-|  Verwaltungsschicht (verwaltung/)                             |
-|  Vermittlung (Fassade)                                        |
-|  +-- Datenverwaltung      (Arbeitsspeicher + users.json)      |
-|  +-- Suchdienst           (Matching + Umkreis)                |
-|  +-- Lehrkraftdienst      (Zahlungen, Status)                 |
-|  +-- Vermittlungsanfragen (Lebenszyklus Anfrage)              |
-|  +-- Nachrichten          (Chat)                              |
-|  +-- Fachverwaltung       (zentrale Fachliste)                |
-|  +-- GeoDienst            (Umkreissuche)                      |
-|  +-- Mailprogramm         (fiktiver Email-Verkehr)            |
-+---------------------------+-----------------------------------+
-                            |  erzeugt/verwendet
-                            v
-+---------------------------------------------------------------+
-|  Fachklassen (fachklassen/)                                   |
-|  Person <- Lehrkraft, Nachhilfesuchender                      |
-|  Adresse, Suchprofil, Angebotsprofil, Zahlung                 |
-+---------------------------------------------------------------+
-```
+
+Die Schichten haben folgende Aufgaben:
+
+- **Präsentation:** Hier befinden sich die Website und die Desktop-Oberfläche. Sie nehmen Eingaben entgegen und zeigen Ergebnisse an.
+- **GUI-Logik:** `daten_logik.py` verbindet die Oberflächen mit der Verwaltungsschicht.
+- **Verwaltungsschicht:** Hier liegen die Funktionen für Suche, Zahlungen, Anfragen, Nachrichten und Datenhaltung.
+- **Fachklassen:** Sie bilden die Objekte und Daten des Programms ab, zum Beispiel Personen, Suchprofile und Zahlungen.
 
 ### 3.2 Klassendiagramm (OOD)
 
-Vollständiges, wartbares Diagramm: [`uml-klassendiagramm.md`](uml-klassendiagramm.md).
-Kern in Kurzform:
+Das vollständige Klassendiagramm liegt in einer eigenen Datei: [`uml-klassendiagramm.md`](uml-klassendiagramm.md).
 
-```mermaid
-classDiagram
-    direction LR
-    class Person {
-        <<abstrakt>>
-        -name : str
-        -vorname : str
-        -geburtsdatum : str
-        -geschlecht : str
-        -adresse : Adresse
-        -telefonnummer : str
-        -email : str
-        +holeVollstaendigenNamen() str
-        +alsDict() dict
-    }
-    class Adresse {
-        -strasse : str
-        -hausnummer : str
-        -plz : str
-        -ort : str
-        +holeVollstaendigeAdresse() str
-        +istVollstaendig() bool
-        +alsDict() dict
-        +ausDict(daten) Adresse$
-    }
-    class Lehrkraft {
-        -kontaktart : int
-        -status : str
-        -angebotsprofile : list~Angebotsprofil~
-        -registrierungBezahlt : bool
-        -zahlung : Zahlung
-        +fuegeAngebotsprofilHinzu(profil)
-        +entferneAngebotsprofil(index) bool
-        +bezahleRegistrierung(betrag)
-        +alsDict() dict
-        +ausDict(daten) Lehrkraft$
-    }
-    class Nachhilfesuchender {
-        -suchprofil : Suchprofil
-        -benachrichtigungsart : str
-        +holeSuchprofil() Suchprofil
-        +alsDict() dict
-    }
-    class Suchprofil {
-        -klassenstufe : int
-        -schultyp : str
-        -schulname : str
-        -faecher : list~str~
-        -preisVon : int
-        -preisBis : int
-        -umkreisKm : int
-        -plz : str
-        +passtFach(fach) bool
-        +enthaeltPreis(honorar) bool
-        +alsDict() dict
-        +ausDict(daten) Suchprofil$
-    }
-    class Angebotsprofil {
-        -fach : str
-        -klassenstufe : list~int~
-        -schultyp : str
-        -honorarVon : int
-        -honorarBis : int
-        +passtKlassenstufe(k) bool
-        +inPreisspanne(preis) bool
-        +alsDict() dict
-        +ausDict(daten) Angebotsprofil$
-    }
-    class Zahlung {
-        -betrag : float
-        -datum : str
-        -status : str
-        +STATUS_OFFEN$
-        +STATUS_BEZAHLT$
-        +bezahlen()
-        +istBezahlt() bool
-        +alsDict() dict
-        +ausDict(daten) Zahlung$
-    }
-    class Vermittlung {
-        -datenverwaltung : Datenverwaltung
-        -suchdienst : Suchdienst
-        -lehrkraftdienst : Lehrkraftdienst
-        -anfragen : Vermittlungsanfragen
-        -nachrichten : Nachrichten
-        -fachverwaltung : Fachverwaltung
-        -mailprogramm : Mailprogramm
-        +registrieren(nutzer, eintrag) bool
-        +findeTreffer(suchprofil) list
-        +anfrageSenden(...) tuple
-        +schuelerBezahltSetzen(...) tuple
-        +jahresbeitragBezahlen(...) tuple
-    }
-    class Datenverwaltung {
-        -dateipfad : str
-        -nutzer : dict
-        +laden() dict
-        +speichern()
-        +hinzufuegen(name, eintrag) bool
-        +existiert(name) bool
-        +alleLehrkraefte() list
-    }
-    class Suchdienst {
-        -geodienst : GeoDienst
-        +findeTreffer(suchprofil) list
-        +istTreffer(suchprofil, angebot) bool
-        +istImUmkreis(suchprofil, lehrkraft) bool
-    }
-    class Lehrkraftdienst {
-        +JAHRHONORAR$ : float
-        +GUELTIGKEIT_TAGE$ : int
-        +pruefeZahlung(name) bool
-        +istZahlungAktuell(eintrag) bool
-        +bezahleRegistrierung(name) tuple
-        +bezahleJahresbeitrag(name) tuple
-        +pruefeAlleJaehrlicheZahlung() list
-        +erstelleZahlungsaufforderung(...)
-    }
-    class Vermittlungsanfragen {
-        +STATUS_OFFEN$
-        +STATUS_ANGENOMMEN$
-        +STATUS_ABGELEHNT$
-        +anfrageSenden(...) tuple
-        +anfrageAnnehmen(...) tuple
-        +anfrageAblehnen(...) tuple
-        +istKontaktErlaubt(...) bool
-        +schuelerBezahltSetzen(...) tuple
-    }
-    class Nachrichten {
-        +nachrichtSenden(a, b, text) tuple
-        +chatVerlauf(a, b) list
-        +chatPartner(name) list
-    }
-    class GeoDienst {
-        -PLZ_KATALOG$ : dict
-        +entfernungKm(plzA, plzB) float
-        +istImUmkreis(zentrum, ziel, km) bool
-    }
-    class Mailprogramm {
-        -postausgang : list
-        +sendeMail(empf, betreff, text) dict
-    }
-    class Fachverwaltung {
-        -faecher : list
-        +istGueltigesFach(fach) bool
-        +filterGueltigeFaecher(faecher) list
-        +anzahlLehrkraefteProFach() dict
-    }
+Die wichtigsten Beziehungen sind:
 
-    Person <|-- Lehrkraft : erbt
-    Person <|-- Nachhilfesuchender : erbt
-    Person "1" *-- "1" Adresse : hat
-    Lehrkraft "1" o-- "*" Angebotsprofil : bietet
-    Lehrkraft "1" *-- "1" Zahlung : leistet
-    Nachhilfesuchender "1" o-- "1" Suchprofil : sucht
-    Vermittlung "1" o-- "1" Datenverwaltung
-    Vermittlung "1" o-- "1" Suchdienst
-    Vermittlung "1" o-- "1" Lehrkraftdienst
-    Vermittlung "1" o-- "1" Vermittlungsanfragen
-    Vermittlung "1" o-- "1" Nachrichten
-    Vermittlung "1" o-- "1" Fachverwaltung
-    Vermittlung "1" o-- "1" Mailprogramm
-    Suchdienst ..> Suchprofil : nutzt
-    Suchdienst ..> Angebotsprofil : nutzt
-    Suchdienst ..> GeoDienst : nutzt
-    Lehrkraftdienst ..> Zahlung : verbucht
-    Lehrkraftdienst ..> Mailprogramm : Aufforderung
-    Vermittlungsanfragen ..> Mailprogramm : Zustellung
-```
+- `Lehrkraft` und `Nachhilfesuchender` erben von der gemeinsamen Klasse `Person`.
+- Eine Person besitzt eine Adresse.
+- Eine Lehrkraft kann mehrere Angebotsprofile besitzen.
+- Ein Nachhilfesuchender besitzt ein Suchprofil.
+- Die Klasse `Vermittlung` verbindet die verschiedenen Verwaltungsdienste miteinander.
+- Der `Suchdienst` verwendet Suchprofile, Angebotsprofile und den `GeoDienst`, um passende Lehrkräfte zu finden.
 
-### 3.3 Sequenzdiagramm: komplettes Kennenlernen
+### 3.3 Sequenzdiagramm: Ablauf einer Vermittlung
+
+Das folgende Diagramm zeigt den grundsätzlichen Ablauf vom Registrieren bis zum Chat.
 
 ```mermaid
 sequenceDiagram
     actor S as Schüler
-    participant W as Website/Tkinter
+    participant W as Website/Desktop
     participant L as daten_logik
     participant V as Vermittlung
     participant D as Datenverwaltung
     actor T as Lehrkraft
-    actor M as Mailprogramm
+    participant M as Mailprogramm
 
-    S->>W: Registrieren (Suchprofil)
+    S->>W: Registrieren und Suchprofil anlegen
     W->>L: benutzer_registrieren(form)
     L->>V: registrieren(eintrag)
-    V->>D: hinzufuegen + speichern (users.json)
-    T->>W: Registrieren (Angebotsprofil)
-    W->>L: benutzer_registrieren(form)
-    L->>V: bezahleRegistrierung (10 € fiktiv)
-    V->>D: status="aktiv"
+    V->>D: Daten speichern
 
-    S->>W: Suche
+    T->>W: Registrieren und Angebotsprofil anlegen
+    W->>L: benutzer_registrieren(form)
+    L->>V: Registrierung verbuchen
+    V->>D: Status speichern
+
+    S->>W: Lehrkräfte suchen
     W->>L: suche_lehrkraefte
     L->>V: findeTreffer(Suchprofil)
-    V->>V: Suchdienst: Fach/Klasse/Schultyp/Honorar/Umkreis
     V-->>W: Trefferliste
 
-    S->>W: Anfrage senden (+ Nachricht)
+    S->>W: Anfrage senden
     W->>L: anfrage_senden
-    L->>V: anfrageSenden → Status "offen"
+    L->>V: anfrageSenden
+    V->>D: Anfrage speichern
 
     T->>W: Anfrage annehmen
     W->>L: anfrage_bearbeiten
-    L->>V: anfrageAnnehmen → Status "angenommen"
+    L->>V: anfrageAnnehmen
 
-    S->>W: Vermittlung bezahlen (10 €)
+    S->>W: Vermittlung bezahlen
     W->>L: schueler_konto_bezahlen
     L->>V: schuelerBezahltSetzen
-    V->>M: Zustellung Trefferliste (E-Mail/Telefon/Post)
+    V->>M: Trefferliste zustellen
 
-    S->>W: Chat schreiben
+    S->>W: Chatnachricht senden
     W->>L: nachricht_senden
-    L->>V: nachrichtSenden (Verbindung geprüft)
-    T->>W: Chat antworten
-    L-->>W: chat_verlauf (inkl. Anfragenachricht)
+    L->>V: nachrichtSenden
+    V->>D: Nachricht speichern
 ```
 
 ---
@@ -412,16 +212,16 @@ sequenceDiagram
 
 | Entscheidung | Begründung |
 |---|---|
-| **Schichtenmodell (Präsentation / Logik / Verwaltung / Fachklassen)** | Beide Frontends (Web + Desktop) sollen exakt gleich funktionieren. Die Trennung verhindert Doppellte implementierung von den Inhatlten: GUI-Code enthält keine Vermittlungslogik, die Verwaltung kann widerum nicht auf HTML/Tkinter Details zugreifen. |
-| **Fassade `Vermittlung`** | GUI muss nur eine Klasse kennen. Interne Änderungen (z. B.  ein neuer Dienst) zerstören die GUI nicht. |
-| **Vererbung `Person → Lehrkraft/Nachhilfesuchender`** | Beide Rollen teilen dieselben personenbezogenen Daten (Anforderung 1/2). Gemeinsame Attribute und Methoden stehen genau einmal in `Person`. |
-| **Aggregation Angebotsprofile (1:n)** | Die Aufgabenstellung fordert fachbezogene Angebote: Eine Lehrkraft kann Mathematik für Kl. 1–6 und Englisch für Kl. 7–10 anbieten. Ein einzelnes „Angebot"-Attribut würde das nicht abbilden. |
-| **JSON als Hintergrundspeicher** | Für ein kleines Projet finden  wir das  angemessen: keine Installation eines DB-Servers, die Datei ist gut lesbar und präsentierbar, alle Operationen laufen im Arbeitsspeicher (durch Preloading) und sind dadurch schnell. Nachteil: keine Zwischensicherungen und gleichzeitige Bearbeitung — akzeptabel, da die AnwendungSingle-User-Lokal läuft. |
-| **Hash statt Klartext-Passwort** | Auch in einem Schulprojekt möchten wir und sollten Passwörter nicht lesbar in Daten liegen. SHA-256 ist standardmäßig in Pythons `hashlib` enthalten (keine externe Abhängigkeit). |
-| **Fiktive Zahlung / fiktives Mailprogramm** | Die Aufgabenstellung verlangt kein echtes Bezahlsystem und schreibt für den Email-Verkehr ein „eigenes Programm" vor. Unsere Simulation hält das Projekt lauffähig ohne Kontexte/Banken/SMTP. |
-| **PLZ-Katalog statt Geo-API** | Offline-Fähigkeit und keine Registrierung bei einem externen Dienst. Die grobe Regionalauflösung reicht für die Demonstration der Umkreissuche (siehe Kapitel 5.1). |
-| **Ein Zustellungs-/Chat-Datenmodell in derselben users.json** | Eine Datei pro Projekt macht Backups und Präsentation trivial. Getrennte Schlüssel (`anfragen`, `nachrichten`) innerhalb des Dictionaries halten die Rollen sauber getrennt. |
-| **Honorarprüfung als Spannen-Überlappung** | Schüler gibt „10–20 €" an, Lehrkraft „15–25 €". Passt, wenn sich die Spannen schneiden — strengeres „Wert in Spanne" würde zu viele Treffer verlieren. |
+| **Schichtenmodell** | Website und Desktop-Version sollen dieselben Funktionen verwenden. Durch die Aufteilung müssen wir die Vermittlungslogik nicht doppelt programmieren. |
+| **Fassade `Vermittlung`** | Die GUI muss nur mit einer zentralen Klasse arbeiten. Die einzelnen Verwaltungsdienste bleiben dadurch voneinander getrennt. |
+| **Vererbung `Person → Lehrkraft/Nachhilfesuchender`** | Beide Rollen haben viele gemeinsame personenbezogene Daten. Diese müssen dadurch nur einmal in `Person` definiert werden. |
+| **Mehrere Angebotsprofile pro Lehrkraft** | Eine Lehrkraft kann verschiedene Fächer und Klassenstufen anbieten. Deshalb reicht ein einzelnes Angebotsattribut nicht aus. |
+| **JSON als Datenspeicher** | Für unser Projekt ist JSON einfach zu verwenden und benötigt keinen zusätzlichen Datenbankserver. Die Daten lassen sich außerdem gut ansehen. Nachteile sind unter anderem die eingeschränkte Eignung für gleichzeitige Zugriffe und fehlende Datenbankfunktionen. |
+| **Hash statt Klartext-Passwort** | Passwörter sollen nicht direkt in der Datei lesbar sein. Dafür verwenden wir die Python-Bibliothek `hashlib`. |
+| **Fiktive Zahlung und E-Mail** | Die Aufgabenstellung verlangt keine echte Zahlungsabwicklung und keinen echten E-Mail-Server. Deshalb simulieren wir diese Funktionen im Programm. |
+| **PLZ-Katalog statt Geo-API** | Der Geo-Dienst soll ohne Internetverbindung funktionieren. Dafür verwenden wir einen eigenen Katalog mit Näherungskoordinaten. |
+| **Eine gemeinsame JSON-Datei** | Die Datenhaltung bleibt dadurch übersichtlich. Nutzer, Anfragen und Nachrichten werden in derselben Datei verwaltet. |
+| **Honorarprüfung über überlappende Spannen** | Wenn ein Schüler 10–20 € angibt und eine Lehrkraft 15–25 € verlangt, passen die beiden Profile zusammen, weil sich die Preisbereiche überschneiden. |
 
 ---
 
@@ -429,26 +229,23 @@ sequenceDiagram
 
 ### 5.1 Haversine-Formel (Umkreissuche) — `verwaltung/geodienst.py`
 
-**Problem:** Entfernung zwischen zwei Punkten auf einer Kugel (Erde) aus
-Breiten-/Längengraden berechnen.
+Für die Umkreissuche müssen wir berechnen, wie weit zwei Orte voneinander entfernt sind. Dafür verwenden wir die Haversine-Formel. Sie berechnet die Entfernung zwischen zwei Punkten auf der Erdoberfläche anhand ihrer geografischen Koordinaten.
 
-**Herkunft:** Die Haversine-Formel ist ein Verfahren der
-Sphärischen Trigonometrie; sie wird in dieser Form u. a. in
-R. W. Sinnott, *Virtues of the Haversine*, Sky and Telescope **68** (1984) 159
-beschrieben und ist in zahlreichen Fachbüchern der Informatik/Geoinformatik
-referenziert (siehe [Literatur](#13-literatur), Abschnitt 13.1 und 13.3).
-Die Implementierung im Projekt folgt der Standardformel wie in
-„Haversine formula" dokumentiert (u. a. [Wikipedia: Haversine formula](https://en.wikipedia.org/wiki/Haversine_formula)).
+Die Formel lautet:
 
-**Idee:** Auf einer Kugel mit Radius R ist der Großkreis-Abstand zweier Punkte
-
-```
+```text
 a = sin²(Δφ/2) + cos(φ1) · cos(φ2) · sin²(Δλ/2)
-c = 2 · atan2(√a, √(1−a))          (alternativ: 2·asin(√a))
+c = 2 · atan2(√a, √(1−a))
 d = R · c
 ```
 
-mit Breitengraden φ (in Bogenmaß), Längengraden λ und Erdradius R ≈ 6371 km.
+Dabei stehen:
+
+- `φ1` und `φ2` für die Breitengrade der beiden Orte.
+- `λ1` und `λ2` für die Längengrade.
+- `Δφ` und `Δλ` für die Unterschiede zwischen den Koordinaten.
+- `R` für den Erdradius, ungefähr 6371 km.
+- `d` für die gesuchte Entfernung.
 
 **Implementierung im Projekt:**
 
@@ -459,255 +256,212 @@ def _entfernungKoordinaten(self, a: tuple, b: tuple) -> float:
     dlat = lat2 - lat1
     dlon = lon2 - lon1
     a_wert = (math.sin(dlat / 2) ** 2
-              + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2)
+              + math.cos(lat1) * math.cos(lat2)
+              * math.sin(dlon / 2) ** 2)
     return 2 * self.ERD_RADIUS_KM * math.asin(math.sqrt(a_wert))
 ```
 
-Wir haben die Mathematik dahinter am Anfang selbst nicht vollständig verstanden, um das Ziel jedoch umzusetzen mussten wir schließlich die Formeln aus dem Internet nutzen.
-Im Nachfolgenden versuchen wir die Formel so zu erklären, wie wir sie verstanden haben.
+Wir haben die Formel nicht selbst entwickelt, sondern uns bei der Umsetzung an vorhandenen Erklärungen und Beispielen orientiert. Die einzelnen Schritte verstehen wir folgendermaßen:
 
-**Erklärung Schritt für Schritt:**
-1. Grade → Bogenmaß (`math.radians`), da trigonometrische Funktionen mit
-   Radianten arbeiten.
-2. `dlat`/`dlon` = Koordinatendifferenzen.
-3. `a_wert` entspricht dem **haversin** des Zentrenwinkels: halbe
-   Breitendifferenz quadriert plus Cosinus-Produkt mal quadrierte
-   Längendifferenz.
-4. `2·R·asin(√a)` = Bogenlänge = gesuchte Distanz in km.
+1. Zuerst werden die Koordinaten mit `math.radians()` von Grad in Bogenmaß umgerechnet. Das ist nötig, weil die trigonometrischen Funktionen in Python mit Bogenmaß arbeiten.
+2. Danach werden die Unterschiede zwischen den Koordinaten berechnet.
+3. Aus diesen Unterschieden wird der Wert `a_wert` berechnet.
+4. Mit `asin()` und dem Erdradius wird daraus die Entfernung in Kilometern berechnet.
 
-**Warum Haversine?** Für kleine Distanzen (Städte innerhalb Deutschlands)
-reichte auch eine planare Näherung, die Haversine ist aber numerisch stabil
-auch bei sehr kleinen Distanzen (kein „Nah-Erdradius-Problem" wie bei
-Kosinus-Formeln) und mit wenigen Zeilen implementiert.
+Wir haben die Haversine-Formel gewählt, weil sie für Entfernungen auf der Erdoberfläche geeignet ist und sich mit wenigen Zeilen umsetzen lässt.
 
-**PLZ-Auflösung:** Der Geo-Dienst hält einen Katalog bekannter PLZ mit
-Näherungskoordinaten (`PLZ_KATALOG`) welche wir von Wikipedia kopiert haben und regionale Ersatzzentren je
-PLZ-Erststelle (`REGIONS_ZENTREN`). Ist eine PLZ unbekannt, liefert
-`holeKoordinaten()` `None` — und `istImUmkreis()` **schließt den Ort nicht
-aus** (keine Benachteiligung durch Datenlücken):
+**Umgang mit Postleitzahlen:**
 
-```python
-def istImUmkreis(self, plz_zentrum, plz_ziel, umkreis_km) -> bool:
-    if not umkreis_km or umkreis_km <= 0:
-        return True
-    entfernung = self.entfernungKm(plz_zentrum, plz_ziel)
-    if entfernung is None:
-        return True
-    return entfernung <= float(umkreis_km)
-```
+Der Geo-Dienst verwendet einen Katalog mit bekannten Postleitzahlen und deren ungefähren Koordinaten (`PLZ_KATALOG`). Zusätzlich gibt es regionale Ersatzzentren (`REGIONS_ZENTREN`). Ist eine Postleitzahl nicht bekannt, kann keine genaue Entfernung berechnet werden. In diesem Fall wird der Ort durch die Umkreissuche nicht automatisch ausgeschlossen.
 
-### 5.2 Passwort-Hashing (SHA-256) — `gui/logik/daten_logik.py`
+### 5.2 Passwort-Hashing
 
-**Problem:** Passwörter dürfen nicht im Klartext in der `users.json` liegen.
+Passwörter werden nicht im Klartext gespeichert. Stattdessen wird mit `hashlib` ein SHA-256-Hash berechnet. Beim Login wird der eingegebene Wert ebenfalls gehasht und mit dem gespeicherten Hash verglichen.
 
-**Verfahren:** SHA-256 (Secure Hash Algorithm, 256 Bit) ist eine
-kryptographische Hashfunktion des US-amerikanischen NIST-Standards FIPS 180-4
-([NIST FIPS 180-4](https://nvlpubs.nist.gov/nvlpubs/FIPS/NIST.FIPS.180-4.pdf)).
-Sie ist eine **Einwegfunktion**: aus dem Hash ist das Passwort praktisch nicht
-rekonstruierbar. Python stellt sie fertig in `hashlib` bereit.
+Ein Hash ist keine Verschlüsselung: Er ist dafür gedacht, dass sich der ursprüngliche Wert nicht einfach wiederherstellen lässt. Unsere Umsetzung verwendet allerdings kein Salt. Für eine echte Anwendung wäre ein speziell für Passwörter entwickeltes Verfahren mit Salt, beispielsweise Argon2 oder bcrypt, besser geeignet.
 
-**Registrieren** (Passwort wird gehasht und nur der Hash gespeichert):
+### 5.3 Such- und Matching-Algorithmus
 
-```python
-def _hash(passwort):
-    return hashlib.sha256((passwort or "").encode("utf-8")).hexdigest()
-```
+Der Suchdienst vergleicht das Suchprofil eines Schülers mit den Angebotsprofilen der Lehrkräfte. Dabei werden mehrere Bedingungen geprüft:
 
-**Login** (eingegebenes Passwort wird wieder gehasht, Hashes verglichen):
+- Das angebotene Fach muss zum Suchprofil passen.
+- Die Klassenstufe muss abgedeckt sein.
+- Der Schultyp muss passen, sofern er eingeschränkt wurde.
+- Die Honorarspanne muss sich mit dem Preisrahmen des Schülers überschneiden.
+- Wenn ein Umkreis angegeben wurde, wird zusätzlich die Entfernung geprüft.
+- Lehrkräfte müssen die erforderlichen Zahlungsbedingungen erfüllen, damit sie bei der Suche berücksichtigt werden.
 
-```python
-def benutzer_anmelden(benutzername, passwort):
-    eintrag = _vermittlung.holeNutzer(benutzername)
-    if not eintrag:
-        return False
-    return eintrag.get("passwort") == _hash(passwort)
-```
-
-**Eigenschaft:** Der Vergleich `gespeicherter_hash == hash(eingabe)` gelingt
-nur bei korrektem Passwort. Ein Blick in die JSON-Datei verrät kein Passwort.
-(Bewusste Vereinfachung des Schulprojekts: kein „Salting"; für produktive
-Systeme würde man salt + bcrypt/argon2 verwenden.)
-
-### 5.3 Matching-Algorithmus (Suchdienst) — `verwaltung/suchdienst.py`
-
-**Ablauf für jeden Lehrkraft-Eintrag:**
-
-```
-für jede aktive Lehrkraft:
-    für jedes Angebotsprofil der Lehrkraft:
-        1. Fach im Suchprofil?            (Fächer-Liste oder leer = egal)
-        2. Klassenstufe angeboten?        (leere Liste = alle)
-        3. Schultyp gleich?               (leer = egal)
-        4. Honorar-Spanne überlappt Suchpreis-Spanne?
-        5. Lehrkraft im Umkreis?
-        → wenn 1–5 erfüllt: Treffer aufnehmen
-```
-
-**Spannen-Überlappung** (Schüler sucht 10–20 €, Lehrkraft bietet 15–25 € →
-Treffer, weil sich 15–20 schneiden):
-
-```python
-if angebot.honorarVon > suchprofil.preisBis or angebot.honorarBis < suchprofil.preisVon:
-    return False   # Spannen überlappen nicht
-```
-
-Komplexität: O(k·p) mit k = Anzahl Lehrkräfte, p = Profile pro Lehrkraft —
-für die Größenordnung des Projekts (50 Nutzer, je 1–3 Profile) ungefährlich. Auf Leetcode habe ich angefangen zu versuchen die Komplexitäten und Laufzeiten zu optimieren, was ich auch hier fortführen wollte.
-
-### 5.4 Jahreszahlung / automatische Deaktivierung — `verwaltung/lehrkraftdienst.py`
-
-```
-beim Programmstart (Vermittlung.__init__):
-    für jede Lehrkraft mit registrierungBezahlt = True:
-        ablaufdatum = letzte Zahrungsdatum + 365 Tage
-        wenn heute > ablaufdatum:
-            status = "inaktiv"
-            registrierungBezahlt = False
-            Zahlungsaufforderung erstellen (Mailprogramm/Postausgang)
-```
-
-Das Prüfen beim Start statt per Timer ist eine bewusste Vereinfachung: Nach
-jedem Neustart ist der Zustand korrekt, ohne dass im Hintergrund ein
-Zeitdienst laufen müsste.
+Eine Lehrkraft kann mehrere Angebotsprofile besitzen. Deshalb wird jedes passende Angebot einzeln geprüft. Die Ergebnisse werden anschließend als Trefferliste zurückgegeben.
 
 ---
 
 ## 6. Spezifikation der Fachklassen
 
-Konvention: Alle Klassen speichern ihren Zustand in Attributen und bieten
-`alsDict()` (Objekt → JSON-Dict) und `ausDict()` (JSON-Dict → Objekt) an.
+Die Fachklassen bilden die wichtigsten Objekte des Programms ab. Sie enthalten Daten und Methoden, die zu diesen Objekten gehören.
 
-### 6.1 Klasse `Person` (`fachklassen/person.py`, AK)
+### 6.1 `Person`
 
-Basisklasse aller Beteiligten.
+`Person` ist die gemeinsame Oberklasse für Lehrkräfte und Nachhilfesuchende. Sie enthält die gemeinsamen personenbezogenen Daten.
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `__init__` | name: str, vorname: str, geburtsdatum: str, geschlecht: str, adresse: Adresse, telefonnummer: str, email: str | — | Initialisiert alle personenbezogenen Attribute |
-| `holeVollstaendigenNamen()` | — | str | „Vorname Nachname" |
-| `alsDict()` | — | dict | Person als JSON-Dictionary (inkl. Adresse) |
+**Wichtige Attribute:**
 
-### 6.2 Klasse `Adresse` (`fachklassen/adresse.py`, AK)
+- `name`
+- `vorname`
+- `geburtsdatum`
+- `geschlecht`
+- `adresse`
+- `telefonnummer`
+- `email`
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `__init__` | strasse, hausnummer, plz, ort (str) | — | Initialisiert die Adressfelder |
-| `holeVollstaendigeAdresse()` | — | str | „Strasse Hausnummer, PLZ Ort" |
-| `istVollstaendig()` | — | bool | True, wenn alle vier Felder gefüllt sind |
-| `alsDict()` | — | dict | Adresse als Dictionary |
-| `ausDict(daten)` **(statisch)** | daten: dict | Adresse | Erzeugt Adresse aus Dictionary (fehlende Felder = `""`) |
+**Wichtige Methoden:**
 
-### 6.3 Klasse `Suchprofil` (`fachklassen/suchprofil.py`, FB, Umkreis: AK)
+- `holeVollstaendigenNamen()`
+- `alsDict()`
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `__init__` | klassenstufe: int = 0, schultyp: str = "", schulname: str = "", faecher: list = None, preisVon: int = 0, preisBis: int = 0, umkreisKm: int = 0, plz: str = "" | — | Initialisiert das Suchprofil; 0/leer = keine Einschränkung |
-| `passtFach(fach)` | fach: str | bool | True, wenn fach in `faecher` |
-| `enthaeltPreis(honorar)` | honorar: int | bool | True, wenn preisVon ≤ honorar ≤ preisBis |
-| `alsDict()` | — | dict | Suchprofil inkl. Umkreis/PLZ als Dictionary |
-| `ausDict(daten)` **(statisch)** | daten: dict | Suchprofil | Erzeugt Suchprofil aus Dictionary |
+### 6.2 `Lehrkraft`
 
-### 6.4 Klasse `Angebotsprofil` (`fachklassen/angebotsprofil.py`, AK)
+Die Klasse `Lehrkraft` erbt von `Person`. Zusätzlich speichert sie die Daten, die für eine Lehrkraft wichtig sind.
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `__init__` | fach: str = "", klassenstufe: list = None, schultyp: str = "", honorarVon: int = 0, honorarBis: int = 0 | — | Initialisiert ein Angebot; Klassenstufen-Liste darf leer (= alle) sein |
-| `passtKlassenstufe(klassenstufe)` | klassenstufe: int | bool | True, wenn Klasse angeboten wird |
-| `inPreisspanne(preis)` | preis: int | bool | True, wenn honorarVon ≤ preis ≤ honorarBis |
-| `alsDict()` | — | dict | Angebot als Dictionary |
-| `ausDict(daten)` **(statisch)** | daten: dict | Angebotsprofil | Erzeugt Angebot aus Dictionary |
+**Wichtige Attribute:**
 
-### 6.5 Klasse `Zahlung` (`fachklassen/zahlung.py`, AK)
+- `kontaktart`
+- `status`
+- `angebotsprofile`
+- `registrierungBezahlt`
+- `zahlung`
 
-Konstanten: `STATUS_OFFEN = "offen"`, `STATUS_BEZAHLT = "bezahlt"`.
+**Wichtige Methoden:**
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `__init__` | betrag: float = 0.0, datum: str = "", status: str = STATUS_OFFEN | — | Initialisiert eine Zahlung im Status „offen" |
-| `bezahlen()` | — | None | Setzt Status auf „bezahlt" und Datum auf heute |
-| `istBezahlt()` | — | bool | True, wenn Status = „bezahlt" |
-| `alsDict()` | — | dict | Zahlung als Dictionary |
-| `ausDict(daten)` **(statisch)** | daten: dict | Zahlung | Erzeugt Zahlung aus Dictionary |
+- `fuegeAngebotsprofilHinzu(profil)`
+- `entferneAngebotsprofil(index)`
+- `bezahleRegistrierung(betrag)`
+- `alsDict()`
+- `ausDict(daten)`
 
-### 6.6 Klasse `Lehrkraft` (`fachklassen/lehrkraft.py`, FB) — erbt `Person`
+### 6.3 `Nachhilfesuchender`
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `__init__` | Personendaten, kontaktart: int (1=E-Mail, 2=Telefon, 3=Post, 0=offen), status: str | — | Ruft `Person.__init__` auf; angebotsprofile = [], registrierungBezahlt = False, zahlung = Zahlung() |
-| `fuegeAngebotsprofilHinzu(profil)` | profil: Angebotsprofil | None | Hängt ein Angebot an |
-| `entferneAngebotsprofil(index)` | index: int | bool | Löscht Angebot am Index; True bei Erfolg |
-| `bezahleRegistrierung(betrag)` | betrag: float | None | Verbucht Zahlung (via Zahlung-Objekt) und setzt registrierungBezahlt = True |
-| `alsDict()` | — | dict | Lehrkraft inkl. Angebote/Zahlung als Dictionary |
-| `ausDict(daten)` **(statisch)** | daten: dict | Lehrkraft | Erzeugt Lehrkraft aus Dictionary (mit allen Angeboten) |
+Auch `Nachhilfesuchender` erbt von `Person`. Die Klasse enthält zusätzlich das Suchprofil und die gewählte Benachrichtigungsart.
 
-### 6.7 Klasse `Nachhilfesuchender` (`fachklassen/nachhilfesuchender.py`, FB) — erbt `Person`
+**Wichtige Attribute:**
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `__init__` | Personendaten, suchprofil: Suchprofil, benachrichtigungsart: str = "E-Mail" | — | Ruft `Person.__init__` auf |
-| `holeSuchprofil()` | — | Suchprofil | Liefert das Suchprofil |
-| `alsDict()` | — | dict | Suchender inkl. Suchprofil als Dictionary |
+- `suchprofil`
+- `benachrichtigungsart`
 
-### 6.8 Verwaltungsklassen (Auswahl, alle FB)
+**Wichtige Methoden:**
 
-**`Datenverwaltung`** — Arbeitsspeicher + Persistenz:
+- `holeSuchprofil()`
+- `alsDict()`
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `laden()` | — | dict | users.json lesen; legt leere Datei an, wenn fehlend |
-| `speichern()` | — | None | Arbeitsspeicher → users.json (UTF-8, pretty-print) |
-| `hinzufuegen(benutzername, eintrag)` | benutzername: str, eintrag: dict | bool | Fügt Nutzer hinzu, wenn Name frei; True bei Erfolg |
-| `hole(benutzername)` | benutzername: str | dict | Nutzerdaten oder leeres dict |
-| `existiert(benutzername)` | benutzername: str | bool | True, wenn Name belegt (nur dict-Einträge zählen) |
-| `alleLehrkraefte()` | — | list | Alle Einträge mit rolle = „lehrkraft" |
+### 6.4 `Adresse`
 
-**`Suchdienst`** — Matching (siehe 5.3):
+Die Klasse `Adresse` speichert die Adresse einer Person.
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `findeTreffer(suchprofil)` | suchprofil: Suchprofil | list | Alle passenden Angebote (inkl. Name, Kontaktart, Profil) |
-| `istTreffer(suchprofil, angebot)` | suchprofil, angebot | bool | Fach/Klassenstufe/Schultyp/Honorar-Prüfung |
-| `istImUmkreis(suchprofil, lehrkraft_eintrag)` | … | bool | Delegiert an GeoDienst (siehe 5.1) |
+**Wichtige Attribute:**
 
-**`Lehrkraftdienst`** — Zahlungen:
+- `strasse`
+- `hausnummer`
+- `plz`
+- `ort`
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `pruefeZahlung(benutzername)` | benutzername: str | bool | Registriert bezahlt **und** aktuell (≤ 1 Jahr) |
-| `istZahlungAktuell(eintrag)` | eintrag: dict | bool | Letzte Zahlung ≤ 365 Tage her |
-| `bezahleRegistrierung(benutzername, betrag=10.0)` | … | (bool, str) | Erstzahlung verbuchen → „aktiv" |
-| `bezahleJahresbeitrag(benutzername, betrag=10.0)` | … | (bool, str) | Jahreszahlung verbuchen → wieder „aktiv" |
-| `pruefeAlleJaehrlicheZahlung()` | — | list | Alle abgelaufenen Lehrkräfte deaktivieren + Aufforderung schreiben |
-| `erstelleZahlungsaufforderung(...)` | benutzername, empfaenger, email | dict | Schreiben in Postausgang |
+**Wichtige Methoden:**
 
-**`Vermittlungsanfragen`** — Lebenszyklus:
+- `holeVollstaendigeAdresse()`
+- `istVollstaendig()`
+- `alsDict()`
+- `ausDict(daten)`
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `anfrageSenden(schuelername, lehrkraftname, fach, nachricht="")` | … | (bool, str) | Anfrage „offen" anlegen (Doppel-Offene verhindert) |
-| `anfrageAnnehmen(lehrkraftname, anfrage_id)` | … | (bool, str) | Status → „angenommen" |
-| `anfrageAblehnen(lehrkraftname, anfrage_id)` | … | (bool, str) | Status → „abgelehnt" |
-| `anfragenFuerLehrkraft(name, status=None)` | … | list | Gefilterte Anfragenliste |
-| `anfragenFuerSchueler(name)` | … | list | Anfragenliste des Schülers |
-| `istKontaktErlaubt(schuelername, lehrkraftname)` | … | bool | Anfrage angenommen **und** Schüler bezahlt |
-| `schuelerBezahltSetzen(name, betrag=10.0)` | … | (bool, str) | Vermittlungsgebühr verbuchen + Trefferliste zustellen |
-| `anfrageMitId(anfrage_id)` | anfrage_id: str | dict | Einzelne Anfrage |
+### 6.5 `Suchprofil`
 
-**`Nachrichten`** — Chat:
+Das Suchprofil beschreibt, welche Nachhilfe ein Schüler sucht.
 
-| Methode | Parameter | Rückgabe | Funktion |
-|---|---|---|---|
-| `nachrichtSenden(absender, empfaenger, text)` | … | (bool, str) | Nachricht speichern, nur bei bestehender Verbindung |
-| `chatVerlauf(a, b)` | a, b: str | list | Alle Nachrichten zwischen beiden |
-| `chatPartner(benutzername)` | benutzername: str | list | Alle Nutzer mit angenommener Anfrage |
+**Wichtige Attribute:**
 
-**`GeoDienst`** — siehe 5.1: `holeKoordinaten(plz)`, `entfernungKm(plzA, plzB)`, `istImUmkreis(zentrum, ziel, km)`.
+- `klassenstufe`
+- `schultyp`
+- `schulname`
+- `faecher`
+- `preisVon`
+- `preisBis`
+- `umkreisKm`
+- `plz`
 
-**`Fachverwaltung`**: `ladeFachliste()`, `istGueltigesFach(fach)`, `filterGueltigeFaecher(faecher)`, `anzahlLehrkraefteProFach()`.
+**Wichtige Methoden:**
 
-**`Mailprogramm`**: `sendeMail(empfaenger, betreff, text) → dict`, `alleMails() → list`.
+- `passtFach(fach)`
+- `enthaeltPreis(honorar)`
+- `alsDict()`
+- `ausDict(daten)`
 
-**`Vermittlung`** (Fassade, FB): `laden()`, `registrieren()`, `holeNutzer()`, `findeTreffer()`, `anfrageSenden()`, `anfrageAnnehmen()`, `anfrageAblehnen()`, `kontaktErlaubt()`, `schuelerBezahltSetzen()`, `jahresbeitragBezahlen()`, `nachrichtSenden()`, `chatVerlauf()`, `chatPartner()`, `faecherMitAnzahl()`.
+### 6.6 `Angebotsprofil`
+
+Ein Angebotsprofil beschreibt ein einzelnes Nachhilfeangebot einer Lehrkraft.
+
+**Wichtige Attribute:**
+
+- `fach`
+- `klassenstufe`
+- `schultyp`
+- `honorarVon`
+- `honorarBis`
+
+**Wichtige Methoden:**
+
+- `passtKlassenstufe(k)`
+- `inPreisspanne(preis)`
+- `alsDict()`
+- `ausDict(daten)`
+
+### 6.7 `Zahlung`
+
+Die Klasse `Zahlung` speichert Informationen zu einer Zahlung.
+
+**Wichtige Attribute:**
+
+- `betrag`
+- `datum`
+- `status`
+
+**Wichtige Methoden:**
+
+- `bezahlen()`
+- `istBezahlt()`
+- `alsDict()`
+- `ausDict(daten)`
+
+### 6.8 Verwaltungsklassen
+
+Neben den Fachklassen gibt es mehrere Klassen in der Verwaltungsschicht:
+
+| Klasse | Aufgabe |
+|---|---|
+| `Vermittlung` | Verbindet die Verwaltungsdienste und stellt der GUI eine zentrale Schnittstelle bereit. |
+| `Datenverwaltung` | Lädt und speichert die Daten in `users.json`. |
+| `Suchdienst` | Vergleicht Such- und Angebotsprofile. |
+| `Lehrkraftdienst` | Verwaltet Registrierung, Jahresbeiträge und Zahlungsstatus. |
+| `Vermittlungsanfragen` | Verwaltet Anfragen und deren Status. |
+| `Nachrichten` | Speichert Nachrichten und stellt Chatverläufe bereit. |
+| `GeoDienst` | Berechnet Entfernungen und prüft den Umkreis. |
+| `Mailprogramm` | Simuliert den E-Mail-Versand und verwaltet den Postausgang. |
+| `Fachverwaltung` | Verwaltet die Fachliste und prüft gültige Fächer. |
+
+**Beispiele wichtiger Methoden:**
+
+| Klasse | Methode | Aufgabe |
+|---|---|---|
+| `Datenverwaltung` | `laden()` | Liest die JSON-Datei ein. |
+| `Datenverwaltung` | `speichern()` | Schreibt die aktuellen Daten in die JSON-Datei. |
+| `Datenverwaltung` | `hinzufuegen(name, eintrag)` | Fügt einen Nutzer hinzu, wenn der Name noch frei ist. |
+| `Suchdienst` | `findeTreffer(suchprofil)` | Sucht passende Angebote. |
+| `Lehrkraftdienst` | `pruefeZahlung(name)` | Prüft, ob die Zahlung gültig ist. |
+| `Lehrkraftdienst` | `pruefeAlleJaehrlicheZahlung()` | Prüft abgelaufene Jahresbeiträge. |
+| `Vermittlungsanfragen` | `anfrageSenden(...)` | Erstellt eine neue Anfrage. |
+| `Vermittlungsanfragen` | `anfrageAnnehmen(...)` | Nimmt eine Anfrage an. |
+| `Vermittlungsanfragen` | `anfrageAblehnen(...)` | Lehnt eine Anfrage ab. |
+| `Nachrichten` | `nachrichtSenden(...)` | Speichert eine Nachricht. |
+| `Nachrichten` | `chatVerlauf(a, b)` | Gibt den Chatverlauf zweier Nutzer zurück. |
+| `GeoDienst` | `entfernungKm(plzA, plzB)` | Berechnet die Entfernung zwischen zwei Postleitzahlen. |
+| `Mailprogramm` | `sendeMail(...)` | Erstellt eine simulierte E-Mail. |
+| `Fachverwaltung` | `istGueltigesFach(fach)` | Prüft, ob ein Fach in der Fachliste enthalten ist. |
 
 ---
 
@@ -715,43 +469,46 @@ Konstanten: `STATUS_OFFEN = "offen"`, `STATUS_BEZAHLT = "bezahlt"`.
 
 ### 7.1 Zwei Oberflächen, eine Logik
 
-Beide Oberflächen nutzen dieselben Logik-Funktionen, deshalb sind Abläufe und
-Meldungen identisch. Die Tkinter-Variante imitiert Flask-Formularobjekte mit
-einer kleinen Helferklasse `_Form` (`get()`/`getlist()`), damit beide GUIs
-denselben Code aufrufen können.
+Wir haben zwei Oberflächen entwickelt: eine Website mit Flask und eine Desktop-Version mit CustomTkinter.
 
-### 7.2 Screens (Website)
+Beide verwenden dieselben Funktionen aus `daten_logik.py`. Dadurch müssen wir Änderungen an der eigentlichen Vermittlungslogik nicht zweimal durchführen.
+
+In der Tkinter-Version gibt es eine kleine Hilfsklasse namens `_Form`. Sie stellt unter anderem die Methoden `get()` und `getlist()` bereit. Damit können die beiden Oberflächen dieselben Logik-Funktionen aufrufen, obwohl sie unterschiedliche GUI-Technologien verwenden.
+
+### 7.2 Screens der Website
 
 | Nr. | Screen | Route | Inhalt |
 |---|---|---|---|
-| 1 | Startseite | `/` | Hero, Feature-Kacheln, Login/Registrierung |
-| 2A | Login | `/login` | Benutzername + Passwort |
-| 2B | Registrierung | `/register` | Rollenauswahl, personenbezogene Daten, rollenspezifisches Profil |
-| 3 | Dashboard | `/dashboard` | Navigationskacheln nach Rolle |
-| 5 | Fächerübersicht | `/faecher` | Fachliste mit Anzahl aktiver Lehrkräfte; Schüler haken Fächer ab |
-| 5a | Suche | `/suche` | Filterleiste (Profil/Alle/Fach), Trefferkarten mit Anfrage-Formular |
-| 5b–d | Anfragen/Kontakt/Zahlung | `/meine_anfragen`, `/kontakt/...`, `/konto_bezahlen` | Statusverfolgung, Freischaltung |
-| 6 | Anfragen Lehrkraft | `/anfragen_lehrkraft` | Offene Anfragen mit Annehmen/Ablehnen |
-| 6z | Gebühren | `/zahlung` | Registrierung/Jahresbeitrag, Gültigkeit bis |
-| 7 | Konto | `/konto` | Profildaten bearbeiten, Passwort ändern |
-| 8 | Chat | `/chat`, `/chat/<name>` | Partnerliste, Verlauf, Eingabe |
+| 1 | Startseite | `/` | Einführung, Funktionen, Login und Registrierung |
+| 2A | Login | `/login` | Benutzername und Passwort |
+| 2B | Registrierung | `/register` | Rollenauswahl und Profildaten |
+| 3 | Dashboard | `/dashboard` | Navigation abhängig von der Rolle |
+| 5 | Fächerübersicht | `/faecher` | Fachliste und Anzahl aktiver Lehrkräfte |
+| 5a | Suche | `/suche` | Suchfilter und Trefferkarten |
+| 5b–d | Anfragen/Kontakt/Zahlung | `/meine_anfragen`, `/kontakt/...`, `/konto_bezahlen` | Anfragen und Freischaltung |
+| 6 | Anfragen Lehrkraft | `/anfragen_lehrkraft` | Anfragen annehmen oder ablehnen |
+| 6z | Gebühren | `/zahlung` | Registrierung und Jahresbeitrag |
+| 7 | Konto | `/konto` | Profildaten bearbeiten und Passwort ändern |
+| 8 | Chat | `/chat`, `/chat/<name>` | Chatpartner und Nachrichtenverlauf |
 
 ### 7.3 Benutzungsführung
 
-- **Status-Badges** (offen/angenommen/abgelehnt) farbcodiert.
-- **Meldungen** (erfolg/fehler) nach jeder Aktion.
-- **Filterleiste** verhindert die Verwirrung „Fächer-Seite zeigt 1 Lehrkraft,
-  Suche 0" (Problemlösung 1.10 der Doku `schwierigkeiten-und-tests.md`).
-- **Chat** zeigt die Anfragenachricht als erste Nachricht, wenn noch nichts
-  geschrieben wurde (Erwartungserwartung des Nutzers).
-- Desktop-GUI folgt denselben Screens (Seitenwechsel statt Routen).
+Wir haben bei der Gestaltung darauf geachtet, dass die Nutzer erkennen können, was gerade passiert.
+
+- Anfragen werden mit ihrem Status angezeigt: offen, angenommen oder abgelehnt.
+- Nach Aktionen werden Erfolgs- oder Fehlermeldungen angezeigt.
+- Die Suche besitzt verschiedene Filtermöglichkeiten.
+- Im Chat wird die ursprüngliche Anfragenachricht angezeigt, wenn noch keine weiteren Nachrichten geschrieben wurden.
+- Die Desktop-Version bietet dieselben grundlegenden Funktionen wie die Website. Dort wechselt man zwischen den einzelnen Seiten, statt verschiedene Web-Routen aufzurufen.
 
 ### 7.4 Bedienungssicherheit
 
-- Anfragen ohne Verbindung blockiert (`„Ihr seid noch nicht verbunden!“`).
-- Zahlung nur nötig, wo die Aufgabenstellung es verlangt; Zustand wird immer
-  angezeigt („Zahlung gültig bis …").
-- Keine Sackgassen: leere Listen erklären, was zu tun ist.
+Bestimmte Aktionen sind nur möglich, wenn die Voraussetzungen erfüllt sind.
+
+- Ohne angenommene Anfrage ist der Chat nicht freigeschaltet.
+- Zahlungen werden nur dort verlangt, wo es die Aufgabenstellung vorsieht.
+- Der Zahlungsstatus wird angezeigt.
+- Wenn eine Liste leer ist, erhält der Nutzer eine entsprechende Meldung.
 
 ---
 
@@ -759,44 +516,43 @@ denselben Code aufrufen können.
 
 ### 8.1 Projektstruktur
 
-```
+```text
 Nachhilfe-Vermittlung-InformatikQ1/
-├── main.py                     (AK) Flask-Start mit Preloading
-├── main_tk.py                  (AK) Desktop-Start
+├── main.py                     Flask-Start
+├── main_tk.py                  Desktop-Start
 ├── gui/
-│   ├── app.py                  (AK) Flask-App, Blueprint, 404
-│   ├── logik/daten_logik.py    (FB+AK) Kleberschicht
-│   ├── routen/haupt_routen.py  (AK+FB) alle Routen
-│   ├── templates/*.html        Screens
-│   └── static/css/style.css    Stylesheet
-├── gui_tk/hauptfenster.py      (FB+AK) Desktop-GUI
-├── verwaltung/                 (FB, 2× mit AK) Dienste
-├── fachklassen/                (AK: 4, FB: 2, gemischt: 1)
-├── daten/users.json            Persistenz
-├── daten/fake_accounts.py      (FB) Testdaten
-└── tests/                      Logik- + Website-Tests
+│   ├── app.py                  Flask-App
+│   ├── logik/
+│   │   └── daten_logik.py      Gemeinsame GUI-Logik
+│   ├── routen/
+│   │   └── haupt_routen.py    Website-Routen
+│   ├── templates/              HTML-Seiten
+│   └── static/css/             Stylesheet
+├── gui_tk/
+│   └── hauptfenster.py        Desktop-GUI
+├── verwaltung/                 Verwaltungsdienste
+├── fachklassen/                Fachklassen
+├── daten/
+│   ├── users.json              Gespeicherte Daten
+│   └── fake_accounts.py        Testdaten
+└── tests/                      Automatisierte Tests
 ```
 
-### 8.2 Dokumentationsregeln im Quelltext (umgesetzt)
+### 8.2 Dokumentationsregeln im Quelltext
 
-- **Dateikopf** in jeder Datei: Dateiname, Autor(en), Version.
-- **Schnittstellenbeschreibung**: Jede öffentliche Methode trägt einen
-  Docstring mit Funktion und Rückgabewert (vgl. Vorlage „istPrimzahl").
-- **Sprechende deutsche Bezeichner**: `benutzer_anmelden`,
-  `anzahlLehrkraefteProFach`, `istZahlungAktuell`, `postausgang`,
-  `ablaufdatum`, `umkreisKm` …
-- Konventionen: Variablen/Methoden klein mit Großbuchstaben pro Wortteil
-  (`holeVollstaendigenNamen`), Klassen groß (`Datenverwaltung`), GUI-Klassen
-  mit Endung GUI (in Tk: `Hauptfenster`).
-- Kommentare nur dort, wo sich der Sinn nicht sofort erschließt (z. B.
-  Haversine-Schritte, Spannen-Überlappung).
+Wir haben bei der Programmierung auf einige Regeln geachtet:
+
+- Jede Datei besitzt einen Dateikopf mit Dateiname, Autor und Version.
+- Öffentliche Methoden haben Docstrings, die ihre Funktion beschreiben.
+- Die Bezeichner sollen möglichst verständlich sein, zum Beispiel `benutzer_anmelden`, `istZahlungAktuell` oder `anzahlLehrkraefteProFach`.
+- Variablen und Methoden beginnen normalerweise mit Kleinbuchstaben. Klassen beginnen mit Großbuchstaben.
+- Kommentare verwenden wir vor allem dort, wo die Funktionsweise nicht direkt aus dem Code hervorgeht, zum Beispiel bei der Haversine-Formel.
 
 ### 8.3 Quelltextanlage
 
-Die Quelltexte liegen vollständig im Repository (digiatale Anlage):
-`main.py`, `main_tk.py`, `gui/`, `gui_tk/`, `verwaltung/`, `fachklassen/`,
-`tests/`, `daten/`. Start: `python main.py` (Website) bzw.
-`python main_tk.py` (Desktop).
+Der vollständige Quelltext liegt im Repository. Dazu gehören `main.py`, `main_tk.py`, die Ordner `gui/`, `gui_tk/`, `verwaltung/`, `fachklassen/`, `tests/` und `daten/`.
+
+Die Website wird mit `python main.py` gestartet. Die Desktop-Version startet mit `python main_tk.py`.
 
 ---
 
@@ -806,184 +562,171 @@ Die Quelltexte liegen vollständig im Repository (digiatale Anlage):
 
 | Anforderung | Umsetzung | Ort |
 |---|---|---|
-| Registrierung Schüler (alle Daten) | Formular → Fachklassen → users.json | daten_logik.py |
-| Registrierung Lehrkraft + fachbezogene Angebote | Angebotsprofile-Liste | daten_logik.py, lehrkraft.py |
-| Zuordnungsfunktion | Suchdienst mit 5 Kriterien + Umkreis | suchdienst.py |
-| Liste mit Name/Fach/Kontakt | Treffer enthalten Name, Fach, Kontaktart, Honorar | suchdienst.py |
-| Registrierung 10 €, nur bezahlt gefunden | Fiktive Zahlung bei Registrierung | lehrkraftdienst.py |
-| Vermittlung 10 € + Zustellung nach Benachrichtigungsart | schuelerBezahltSetzen + Mailprogramm/Telefon/Post-Ausgabe | vermittlungsanfragen.py |
-| Umkreissuche | GeoDienst (Haversine) | geodienst.py |
-| Jährliche Zahlung + Auto-Deaktivierung + Schreiben | pruefeAlleJaehrlicheZahlung + Zahlungsaufforderung | lehrkraftdienst.py |
-| Email-Verkehr eigenes Programm | Mailprogramm (Postausgang) | mailprogramm.py |
-| Chat nach Annahme | Nachrichten-Klasse | nachrichten.py |
+| Registrierung Schüler | Formular, Fachklassen und Speicherung in JSON | `daten_logik.py` |
+| Registrierung Lehrkraft mit Angeboten | Mehrere Angebotsprofile pro Lehrkraft | `daten_logik.py`, `lehrkraft.py` |
+| Zuordnungsfunktion | Suchdienst mit mehreren Matching-Kriterien | `suchdienst.py` |
+| Trefferliste mit Name, Fach und Kontakt | Treffer enthalten die entsprechenden Informationen | `suchdienst.py` |
+| Registrierungskosten von 10 € | Simulierte Zahlung bei Registrierung | `lehrkraftdienst.py` |
+| Vermittlungsgebühr von 10 € | Zahlung und anschließende Zustellung | `vermittlungsanfragen.py` |
+| Umkreissuche | Geo-Dienst mit Haversine-Formel | `geodienst.py` |
+| Jährliche Zahlung | Prüfung und Deaktivierung abgelaufener Zahlungen | `lehrkraftdienst.py` |
+| E-Mail-Verkehr | Eigenes Mailprogramm mit Postausgang | `mailprogramm.py` |
+| Chat nach Annahme | Nachrichtenverwaltung | `nachrichten.py` |
 
-### 9.2 Anspruchsniveau
+### 9.2 Umfang der Umsetzung
 
-- Zwei vollständige Frontends auf **einer** Logikbasis (unüblich in
-  Schulprojekten, erhöht aber Testbarkeit deutlich).
-- Erweiterungen der Aufgabenstellung (Umkreis + Jahreszahlung) voll umgesetzt.
-- Eigene Testsuiten (Logik + HTTP-Integration) mit 35 automatisierten Checks.
+Wir haben zwei Oberflächen entwickelt, die dieselbe Logik verwenden. Zusätzlich zu den grundlegenden Funktionen aus der Aufgabenstellung haben wir eine Umkreissuche, die jährliche Zahlung und einen Chat umgesetzt.
+
+Für die Überprüfung gibt es Tests für die Verwaltungslogik und für die Website. Insgesamt wurden 35 automatisierte Tests dokumentiert.
 
 ### 9.3 Korrektheit
 
-- **Syntax:** Alle Dateien kompilieren (`python -m py_compile`), beide Testsuiten
-  laufen grün (Logik 22/22, Website 13/13).
-- **Semantik:** Regeln aus der Aufgabenstellung sind 1:1 abgebildet (siehe
-  Tabelle 9.1). Randfälle (unbekannte PLZ, leere Spannen, doppelte Anfragen,
-  Chat vor Annahme) werden abgefangen.
-- Bekannte Vereinfachungen (dokumentiert): fiktive Zahlung, fiktiver
-  Email-Verkehr, PLZ-Katalog begrenzt, kein Salting beim Passwort-Hash.
+Bei der Überprüfung haben wir unter anderem Folgendes getestet:
+
+- Die Python-Dateien lassen sich kompilieren.
+- Die Logiktests laufen mit 22 von 22 erfolgreichen Tests durch.
+- Die Website-Tests laufen mit 13 von 13 erfolgreichen Tests durch.
+- Wichtige Randfälle wie unbekannte Postleitzahlen, doppelte Anfragen und Chatversuche vor einer Annahme werden berücksichtigt.
+
+Es gibt außerdem einige Vereinfachungen, die wir bei einer späteren Weiterentwicklung verbessern würden:
+
+- Zahlungen sind nur simuliert.
+- Der E-Mail-Versand ist ebenfalls simuliert.
+- Der Postleitzahlenkatalog ist nicht vollständig.
+- Beim Passwort-Hashing wird kein Salt verwendet.
 
 ---
 
 ## 10. Testdesign und Testprotokoll
 
-### 10.1 Testprozedere (und warum)
+### 10.1 Testverfahren
 
-**Drei Ebenen:**
+Wir haben die Tests in drei Bereiche aufgeteilt.
 
-1. **Logik-Tests** (`tests/test_vermittlung.py`) — testen die Fachlogik direkt,
-   unabhängig von GUI. Begründung: Änderungen an Templates/Tkinter dürfen die
-   Kernregeln nicht brechen; schnelle Ausführung; nutzt eigene
-   Test-JSON-Datei statt der echten Daten.
-2. **Website-Integrationstests** (`tests/test_websiteserver.py`) — testen über
-   den Flask-Testclient echte HTTP-Abläufe inkl. Session. Begründung: deckt
-   Routing, Templates und Formularverarbeitung ab.
-3. **Manuelle Zwei-Frontend-Durchspiele** — Registrierung/Login je Rolle in
-   Website **und** Tkinter, komplettes Kennenlernen bis Chat. Begründung:
-   prüft, dass beide Oberflächen dieselbe Logik aufrufen.
+1. **Logiktests (`tests/test_vermittlung.py`):** Hier wird die Verwaltungslogik direkt getestet, ohne eine GUI zu starten. Dadurch können wir prüfen, ob die Kernfunktionen unabhängig von der Oberfläche funktionieren.
+2. **Website-Integrationstests (`tests/test_websiteserver.py`):** Diese Tests verwenden den Flask-Testclient. Damit prüfen wir unter anderem Routen, Formulare und Sessions.
+3. **Manuelle Tests beider Oberflächen:** Wir haben die Registrierung und Anmeldung für beide Rollen in der Website und in der Desktop-Version ausprobiert. Anschließend haben wir den Ablauf bis zum Chat getestet.
 
-**Testdaten:** `daten/fake_accounts.py` erzeugt 30 Lehrkräfte + 22 Schüler
-(Passwort `test123`), **alle unbezahlt** — so lassen sich Zahlung, Auffindbarkeit
-und Deaktivierung realistisch durchspielen. Für automatische Tests wird die
-users.json durch eine temporäre Datei ersetzt (`daten/test_users_website.json`),
-damit echte Daten unberührt bleiben.
+**Testdaten:** `daten/fake_accounts.py` erzeugt 30 Lehrkräfte und 22 Schüler. Das Testpasswort lautet `test123`. Die Testaccounts sind zunächst unbezahlt, damit sich die Zahlungsfunktionen ebenfalls prüfen lassen.
 
-### 10.2 Testprotokoll Logik-Tests (Auswahl, Ergebnis: 22/22 OK)
+Für automatische Tests wird eine separate Testdatei verwendet. Dadurch werden die normalen Nutzerdaten nicht verändert.
 
-| Nr. | Testfall | Erwartet | Ergebnis |
+### 10.2 Testprotokoll Logiktests
+
+<text>Ergebnis laut Testlauf: 22 von 22 Tests erfolgreich.</text>
+
+| Nr. | Testfall | Erwartetes Ergebnis | Ergebnis |
 |---|---|---|---|
-| 1 | Registrierung Lehrkraft (Web-Formularstruktur) | Account + 10 € fiktiv bezahlt | OK |
-| 2 | Registrierung Schüler (Tkinter-Formularstruktur) | Account + Suchprofil | OK |
-| 3a | Login korrekt (beide Rollen) | True | OK |
-| 3b | Login falsches Passwort | False | OK |
-| 3c | Login unbekannter Name | False | OK |
-| 4 | Zahlungstatus nach Registrierung | pruefeZahlung = True | OK |
-| 5 | Suche mit Suchprofil | Lehrkraft in Trefferliste | OK |
-| 6 | Anfrage senden | Status „offen", Doppelanfrage blockiert | OK |
-| 7 | Chat **vor** Annahme | abgelehnt („nicht verbunden") | OK |
-| 8 | Anfrage annehmen | Status „angenommen" | OK |
-| 9 | Schüler zahlt 10 € | kontoBezahlt + Zustellungs-Mail | OK |
-| 10 | Chat nach Annahme | beide Nachrichten im Verlauf | OK |
-| 11 | Chat-Partnerlisten beider Seiten | korrekt | OK |
-| 12 | Kontodaten (beide Rollen) | Suchprofil/Zahlung, Angebot/Registrierung | OK |
+| 1 | Registrierung Lehrkraft | Account wird angelegt, Zahlung simuliert | OK |
+| 2 | Registrierung Schüler | Account und Suchprofil werden angelegt | OK |
+| 3a | Login mit richtigem Passwort | Anmeldung erfolgreich | OK |
+| 3b | Login mit falschem Passwort | Anmeldung abgelehnt | OK |
+| 3c | Login mit unbekanntem Namen | Anmeldung abgelehnt | OK |
+| 4 | Zahlungsstatus nach Registrierung | Zahlung wird als gültig erkannt | OK |
+| 5 | Suche mit Suchprofil | Passende Lehrkraft wird gefunden | OK |
+| 6 | Anfrage senden | Anfrage wird erstellt, doppelte offene Anfrage verhindert | OK |
+| 7 | Chat vor Annahme | Nachricht wird abgelehnt | OK |
+| 8 | Anfrage annehmen | Status wird geändert | OK |
+| 9 | Schüler zahlt 10 € | Zahlung wird verbucht und Zustellung ausgelöst | OK |
+| 10 | Chat nach Annahme | Nachrichten erscheinen im Verlauf | OK |
+| 11 | Chatpartnerlisten | Richtige Partner werden angezeigt | OK |
+| 12 | Kontodaten beider Rollen | Profildaten werden korrekt geladen | OK |
 
-### 10.3 Testprotokoll Website (Ergebnis: 13/13 OK)
+### 10.3 Testprotokoll Website
 
-| Nr. | Szenario (HTTP) | Erwartet | Ergebnis |
+<text>Ergebnis laut Testlauf: 13 von 13 Tests erfolgreich.</text>
+
+| Nr. | Szenario | Erwartetes Ergebnis | Ergebnis |
 |---|---|---|---|
-| 1 | Registrierung Lehrkraft/Schüler per POST /register | Login-Screen + Meldung „fiktiv bezahlt" | OK |
-| 2 | Login beider Rollen → /dashboard | Rolle angezeigt | OK |
-| 3 | POST /zahlung (Lehrkraft) | 200, Zahlung verbucht | OK |
-| 4 | /suche (Schüler) | Lehrkraftname in Trefferliste | OK |
-| 5 | POST /anfrage/<lehrkraft> | Meldung „Anfrage gesendet!" | OK |
-| 6 | Lehrkraft: /anfragen_lehrkraft + Annahme | Anfrage sichtbar/angenommen | OK |
-| 7 | Schüler zahlt → /kontakt/<lehrkraft> | Kontaktdaten sichtbar | OK |
-| 8 | Chat POST beidseitig | beide Nachrichten im Verlauf | OK |
-| 9 | /suche?modus=profil (Lehrkraft) | 0 Treffer (kein Suchprofil) | OK |
+| 1 | Registrierung per POST `/register` | Account wird erstellt und Meldung angezeigt | OK |
+| 2 | Login beider Rollen | Weiterleitung zum Dashboard | OK |
+| 3 | POST `/zahlung` | Zahlung wird verbucht | OK |
+| 4 | `/suche` als Schüler | Lehrkraft erscheint in Trefferliste | OK |
+| 5 | POST `/anfrage/<lehrkraft>` | Anfrage wird gesendet | OK |
+| 6 | Lehrkraft nimmt Anfrage an | Anfrage wird als angenommen angezeigt | OK |
+| 7 | Schüler bezahlt | Kontaktdaten werden freigeschaltet | OK |
+| 8 | Chatnachrichten senden | Nachrichten erscheinen im Verlauf | OK |
+| 9 | Suche mit Profilmodus als Lehrkraft | Keine Treffer, da kein Suchprofil vorhanden ist | OK |
 
-### 10.4 Manuelle Szenarien
+### 10.4 Manuelle Tests
 
 | Szenario | Beobachtung |
 |---|---|
-| Umkreis 50 km, PLZ 10115 (Berlin) | Nur Berliner/nahe Lehrkräfte in Trefferliste |
-| Umkreis 0 | Umkreisfilter aus, fachliche Treffer ohne Ortsfilter |
-| Jahreszahlung rückdatiert (> 1 Jahr) | Beim Neustart: Lehrkraft „inaktiv", Zahlungsaufforderung im Postausgang/Konsole |
-| Fachfilter aus Fächer-Seite | Anzahl auf Fächer-Seite = Trefferzahl in der Fachsuche |
-| Tkinter Konto speichern | Kein Absturz (Bugfix 1.11), Änderungen in users.json |
-| Anfragenachricht im Chat | Erscheint als erste Nachricht mit Hinweis „Anfragenachricht" |
+| Umkreis 50 km, PLZ 10115 (Berlin) | Es werden Berliner und nahe gelegene Lehrkräfte gefunden. |
+| Umkreis 0 | Der Umkreisfilter ist ausgeschaltet. |
+| Jahreszahlung liegt mehr als ein Jahr zurück | Lehrkraft wird beim Neustart deaktiviert und eine Zahlungsaufforderung erstellt. |
+| Fachfilter auf der Fächerseite | Die angezeigte Anzahl stimmt mit der Fachsuche überein. |
+| Konto in Tkinter speichern | Änderungen werden in `users.json` gespeichert. |
+| Anfragenachricht im Chat | Die ursprüngliche Nachricht erscheint am Anfang des Chatverlaufs. |
 
 ---
 
 ## 11. Prozessdokumentation und Reflexion
 
-### 11.1 Arbeitsschritte (Reihenfolge + Zeitbedarf)
+### 11.1 Arbeitsschritte und Zeitbedarf
 
 | Phase | Arbeitsschritt | Zeitbedarf (ca.) |
 |---|---|---|
-| 1 | Anforderungsanalyse, Aufgabenstellung zerlegen, Requirements-Liste | 3 h |
-| 2 | OOA/OOD: Fachklassen + Verwaltung entwerfen, Klassendiagramm | 4 h |
-| 3 | Fachklassen implementieren (Person-Vererbungshierarchie, alsDict/ausDict) | 5 h |
-| 4 | Verwaltungsschicht (Datenverwaltung, Dienste, Vermittlung-Fassade) | 8 h |
-| 5 | Website (Flask, Templates, CSS) | 10 h |
-| 6 | Desktop-GUI (CustomTkinter) auf derselben Logik | 6 h |
-| 7 | Suchdienst + Matching-Regeln | 3 h |
-| 8 | Zahlungsmodell (Registrierung/Vermittlung/Jahreszahlung) + Mailprogramm | 4 h |
-| 9 | Umkreissuche (GeoDienst, Suchprofil-Erweiterung, GUI-Felder) | 4 h |
-| 10 | Chat (Nachrichten-Klasse, beide GUIs, Anfragenachricht) | 4 h |
-| 11 | Tests (Logik + Website-Integration) schreiben und laufen lassen | 5 h |
-| 12 | Bugfixes aus Tests (Fächer/Suche-Inkonsistenz, UnboundLocalError, Chat-Größe) | 4 h |
-| 13 | Dokumentation (UML, Schwierigkeiten, Projekt-Doku, Präsentationsplan) | 6 h |
-| **Σ** | | **≈ 66 h** |
+| 1 | Aufgabenstellung analysieren und Anforderungen sammeln | 3 h |
+| 2 | Fachklassen und Verwaltung entwerfen, Klassendiagramm erstellen | 4 h |
+| 3 | Fachklassen implementieren | 5 h |
+| 4 | Verwaltungsschicht entwickeln | 8 h |
+| 5 | Website mit Flask, Templates und CSS erstellen | 10 h |
+| 6 | Desktop-GUI mit CustomTkinter erstellen | 6 h |
+| 7 | Suchdienst und Matching-Regeln umsetzen | 3 h |
+| 8 | Zahlungsmodell und Mailprogramm umsetzen | 4 h |
+| 9 | Umkreissuche entwickeln | 4 h |
+| 10 | Chat in beiden Oberflächen umsetzen | 4 h |
+| 11 | Tests schreiben und ausführen | 5 h |
+| 12 | Fehler aus den Tests beheben | 4 h |
+| 13 | Dokumentation erstellen | 6 h |
+| **Gesamt** | | **ca. 66 h** |
 
-Arbeitsverteilung: Fabian Bormeister vor allem Web-Grundgerüst, Desktop-GUI-Abschnitte
-Kern, Tests, Geodienst; Anton Kruppa vor allem Verwaltungsschicht, Zahlung,
-Templates, Registrierung/Suchprofil-Abschnitte, Fachklassen und
-Website-Tests. Details: [`praesentation-plan.md`](praesentation-plan.md).
+Die Arbeit wurde zwischen Fabian Bormeister und Anton Kruppa aufgeteilt. Fabian hat vor allem an der Verwaltungsschicht, den Fachklassen, den Tests, dem Geo-Dienst und den Zahlungsfunktionen gearbeitet. Anton hat vor allem das Web-Grundgerüst, die Templates, Teile der Registrierung, die Desktop-GUI und die Website-Tests bearbeitet.
 
-### 11.2 Lernfortschritt / Reflexion
+Weitere Details stehen im [`praesentation-plan.md`](praesentation-plan.md).
+
+### 11.2 Lernfortschritt und Reflexion
 
 **Was gut lief**
-- Die frühe Entscheidung „eine Logik, zwei Frontends" hat sich mehrfach
-  ausgezahlt: Jede neue Funktion (Umkreis, Chat, Filter) musste nur **einmal**
-  implementiert werden und war sofort in beiden GUIs da.
-- Tests von Anfang an mitzuführen hat mehrere Regressionen sofort sichtbar
-  gemacht (z. B. Zahlungsregeln nach Umbau auf 10 €).
+
+Die Entscheidung, eine gemeinsame Logik für zwei Oberflächen zu verwenden, hat sich im Laufe des Projekts als sinnvoll herausgestellt. Neue Funktionen wie die Umkreissuche oder der Chat mussten nur einmal in der Logik umgesetzt werden.
+
+Auch die Tests waren hilfreich. Durch sie sind Fehler aufgefallen, die wir beim normalen Ausprobieren möglicherweise übersehen hätten.
 
 **Was schwierig war**
-- **Datenhaltung ohne DB:** Das „Nutzer-dict mit eingebetteten Listen"
-  (anfragen/nachrichten) führte anfangs zu Fehlern, weil Listen als
-  „Benutzernamen" galten — gelöst mit Typ-Check in `existiert()`.
-- **Grenzen zwischen GUI und Logik halten:** Versuchung, direkt auf users.json
-  zuzugreifen; sauber wurde es erst mit der `_Form`-Hilfsklasse und der
-  Fassade.
-- **Konsistenz GUI-Darstellung:** „Fächer-Seite zählt 1, Suche zeigt 0" war ein Designproblem (unterschiedliche Filter), kein richtiger Fehler — gelöst
-  durch explizite Such-Modi.
-- **Tkinter-Scoping-Bug:** Zwei gleichnamige lokale Variablen (`schultyp_menu`)
-  in unterschiedlichen GUI-Zweigen erzeugten einen UnboundLocalError beim
-  Speichern — sichtbar erst beim echten Bedienen, deshalb jetzt im Testablauf
-  verankert.
+
+- **Datenhaltung ohne Datenbank:** Am Anfang war es nicht immer einfach, die Nutzerdaten und die zusätzlichen Listen für Anfragen und Nachrichten in einer JSON-Datei zu verwalten. Dabei gab es unter anderem Probleme, weil nicht jeder Eintrag in der Datei ein Benutzerkonto ist.
+- **Trennung von GUI und Logik:** Wir mussten darauf achten, dass die Oberflächen nicht direkt auf die JSON-Datei zugreifen. Die gemeinsame Logik und die Fassade haben dabei geholfen.
+- **Unterschiedliche Suchergebnisse:** Zwischen der Fächerübersicht und der eigentlichen Suche gab es zeitweise Unterschiede bei den angezeigten Zahlen. Das lag an unterschiedlichen Filtern. Wir haben die Suchmodi daraufhin vereinheitlicht.
+- **Fehler in der Tkinter-GUI:** Beim Speichern gab es einen Fehler durch gleichnamige lokale Variablen (`schultyp_menu`). Dieser Fehler ist erst beim tatsächlichen Bedienen der Oberfläche aufgefallen.
 
 **Was wir gelernt haben**
-- Hashing vs. Verschlüsselung (Einwegfunktion, warum Hashes reichen).
-- Haversine/Geodaten.
-- Lebenszyklen als Zustandsmaschinen (Anfrage: offen → angenommen/abgelehnt).
-- Test-Isolation durch temporäre Datenfiles.
-- Designentscheidungen **dokumentieren**, bevor man sie vergisst.
 
-**Was wir anders machen würden**
-- Passwort-Hashing mit Salt von Anfang an (auch wenn es nur Übung ist).
-- Frühzeitig ein kleines Logging statt `print`-Ausgaben.
-- Die GUI-Screens vor der Implementation als Skizze abstimmen (spart
-  Nacharbeiten im CSS/Tkinter-Layout).
+- Der Unterschied zwischen Hashing und Verschlüsselung.
+- Wie geografische Koordinaten und die Haversine-Formel funktionieren.
+- Wie man Zustände verwaltet, zum Beispiel bei einer Anfrage mit den Statuswerten offen, angenommen und abgelehnt.
+- Warum Tests mit getrennten Testdaten sinnvoll sind.
+- Warum es hilfreich ist, wichtige Entwurfsentscheidungen direkt zu dokumentieren.
+
+**Was wir beim nächsten Mal anders machen würden**
+
+- Beim Passwort-Hashing von Anfang an ein Salt beziehungsweise ein geeignetes Passwort-Hashing-Verfahren verwenden.
+- Früher ein Logging einbauen, statt hauptsächlich mit `print`-Ausgaben zu arbeiten.
+- Die GUI-Seiten vor der Umsetzung genauer skizzieren, damit weniger Änderungen am Layout nötig sind.
 
 ---
 
 ## 12. Präsentation des Programms
 
-Aufbereiteter Präsentationsplan mit Sprechanteilen, Abschnittsverweisen und
-Timing: [`praesentation-plan.md`](praesentation-plan.md).
+Der ausführliche Präsentationsplan mit Sprechanteilen und Zeitangaben steht in [`praesentation-plan.md`](praesentation-plan.md).
 
-Kurzüberblick:
-- **Benutzersicht:** Startseite → Registrierung (beide Rollen) → Fächer/Suche
-  mit Filter → Anfrage → Annahme → Zahlung → Chat. Gezeigt werden Website und
-  Desktop parallel (dieselbe Logik, gleiche Meldungen).
-- **Entwicklersicht:** Schichtenmodell, Vererbung Person → Lehrkraft/
-  Nachhilfesuchender, Fassade Vermittlung, Haversine-Ausschnitt, Hashing,
-  Jahreszahlungs-Prüfung — jeweils an der Datei, deren Autor man ist.
-- **Probleme & Lösungen:** JSON-Datenmodell, Fächer/Suche-Inkonsistenz,
-  Tkinter-Scoping-Bug, Anfragenachricht im Chat (siehe
-  [`schwierigkeiten-und-tests.md`](schwierigkeiten-und-tests.md)).
+Für die Präsentation planen wir zwei Teile:
+
+- **Benutzersicht:** Wir zeigen die Startseite, die Registrierung beider Rollen, die Fächerübersicht, die Suche, eine Anfrage, deren Annahme, die Zahlung und anschließend den Chat. Dabei können wir die Website und die Desktop-Version vergleichen.
+- **Entwicklersicht:** Wir erklären den Aufbau mit den verschiedenen Schichten, die Vererbung von `Person`, die Fassade `Vermittlung`, die Umkreissuche und das Passwort-Hashing.
+
+Außerdem können wir auf Probleme eingehen, die während der Entwicklung aufgetreten sind. Dazu gehören die Datenhaltung mit JSON, die unterschiedlichen Suchergebnisse und der Fehler beim Speichern in der Tkinter-Oberfläche. Weitere Informationen stehen in [`schwierigkeiten-und-tests.md`](schwierigkeiten-und-tests.md).
 
 ---
 
@@ -991,49 +734,36 @@ Kurzüberblick:
 
 ### 13.1 Verwendete Algorithmen und Standards
 
-1. Sinnott, R. W.: *Virtues of the Haversine*. Sky and Telescope, Vol. 68,
-   Nr. 2 (1984), S. 159. (Herkunft der Haversine-Formel für Großkreis-Distanzen.)
-2. National Institute of Standards and Technology (NIST): *Secure Hash Standard
-   (SHS)*, FIPS PUB 180-4, August 2015.
-   https://nvlpubs.nist.gov/nvlpubs/FIPS/NIST.FIPS.180-4.pdf (Stand: 14.12.2026).
-   (SHA-256, Grundlage des Passwort-Hashings.)
-3. Wikipedia-Autoren: *Haversine formula*. In: Wikipedia, The Free
-   Encyclopedia. https://en.wikipedia.org/wiki/Haversine_formula
-   (abgerufen am 14.12.2026). (Referenzformulierung der Formel, an der sich die
-   Implementierung orientiert.)
-4. Python Software Foundation: *hashlib — Secure hashes and message digests*.
-   Python 3 Dokumentation. https://docs.python.org/3/library/hashlib.html
-   (abgerufen am 14.12.2026).
+1. Sinnott, R. W.: *Virtues of the Haversine*. Sky and Telescope, Vol. 68, Nr. 2 (1984), S. 159. (Hintergrund zur Berechnung von Großkreis-Distanzen.)
+2. National Institute of Standards and Technology (NIST): *Secure Hash Standard (SHS)*, FIPS PUB 180-4, August 2015.  
+   https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf  
+   (Grundlage für SHA-256.)
+3. Wikipedia-Autoren: *Haversine formula*.  
+   https://en.wikipedia.org/wiki/Haversine_formula  
+   (Erklärung der verwendeten Entfernungsformel.)
+4. Python Software Foundation: *hashlib — Secure hashes and message digests*.  
+   https://docs.python.org/3/library/hashlib.html  
+   (Dokumentation der Python-Bibliothek für Hashfunktionen.)
 
-### 13.2 Fachbücher (Konzept-/Designgrundlagen)
+### 13.2 Fachbücher und weitere Grundlagen
 
-5. Wied, Alexander; Theis, Thomas: *Einstieg in Python* — Rheinwerk Computing,
-   10., aktualisierte und überarbeitete Auflage 2026, Rheinwerk Verlag, Bonn.
-   (Objektorientierung, Vererbung, `hashlib`, JSON-Handling in Python.)
-6. Theis, Thomas: *Python 3 — Das umfassende Handbuch* — Rheinwerk Computing,
-   Rheinwerk Verlag, Bonn. (Flask/Programmstruktur, Exception-Behandlung,
-   Modulorganisation.)
-7. Shiffman, Daniel: *The Nature of Code* — self published
-   (natureofcode.com), Kapitel „Vectors" und „Angles/Trigonometry".
-   https://natureofcode.com/vectors/ (abgerufen am 14.12.2026).
-   (Anschauliche Erklärung von Winkeln, Bogenmaß und Distanzberechnung auf
-   Koordinaten — didaktische Grundlage für die Haversine-Erklärung in 5.1.)
+5. Wied, Alexander; Theis, Thomas: *Einstieg in Python*. Rheinwerk Computing, 10. Auflage, 2026. (Grundlagen zu Python und objektorientierter Programmierung.)
+6. Theis, Thomas: *Python 3 — Das umfassende Handbuch*. Rheinwerk Computing. (Grundlagen zu Python und Programmstruktur.)
+7. Shiffman, Daniel: *The Nature of Code*.  
+   https://natureofcode.com/vectors/  
+   (Erklärungen zu Vektoren, Winkeln und Trigonometrie.)
 
 ### 13.3 Weitere Quellen
 
-8. Mozilla Developer Network: *HTTP cookies / Session management*.
-   https://developer.mozilla.org/en-US/docs/Web/HTTP/Session
-   (abgerufen am 14.12.2026). (Grundlagen für die Flask-Session im Login.)
-9. Flask-Dokumentation: *Blueprints*, *Testing*.
-   https://flask.palletsprojects.com/ (abgerufen am 14.12.2026).
-   (Blueprint-Struktur von `gui/routen/haupt_routen.py`, Testclient der
-   Website-Tests.)
+8. Mozilla Developer Network: *HTTP cookies / Session management*.  
+   https://developer.mozilla.org/en-US/docs/Web/HTTP/Session  
+   (Grundlagen zur Verwaltung von Sessions.)
+9. Flask-Dokumentation: *Blueprints* und *Testing*.  
+   https://flask.palletsprojects.com/  
+   (Grundlagen zur Strukturierung der Flask-Anwendung und zum Testclient.)
 
-Alle nicht explizit als Quelle angegebenen Programmteile (Fachklassen,
-Verwaltungsschicht, GUIs, Tests) wurden von den Autoren selbst entwickelt;
-standardmäßig in Python enthaltene Bibliotheken (`json`, `os`, `math`,
-`hashlib`, `datetime`) wurden unverändert verwendet.
+Die Programmteile, die nicht ausdrücklich mit einer externen Quelle gekennzeichnet sind, wurden von uns selbst entwickelt. Für Standardfunktionen haben wir unter anderem die Python-Bibliotheken `json`, `os`, `math`, `hashlib` und `datetime` verwendet.
 
 ---
 
-*Ende der Dokumentation. Quelltexte in digitaler Form: siehe Repository.*
+*Ende der Dokumentation. Die Quelltexte befinden sich im Repository.*
