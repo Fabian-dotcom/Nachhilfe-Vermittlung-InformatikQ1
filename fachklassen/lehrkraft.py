@@ -70,7 +70,7 @@ class Lehrkraft(Person):
 
     def bezahleRegistrierung(self, betrag: float):
         """
-        Bezahlte die Registrierung und setzt registrierungBezahlt.
+        Bezahlt die Registrierung und setzt registrierungBezahlt auf true.
         """
 
         self.zahlung.betrag = betrag
@@ -79,8 +79,7 @@ class Lehrkraft(Person):
 
     def alsDict(self) -> dict:
         """
-        Wandelt die Lehrkraft in ein Dictionary um
-        (gleiche Struktur wie in users.json).
+        Wandelt die Lehrkraft in ein Dictionary für users.json um.
         """
 
         daten = super().alsDict()
@@ -93,8 +92,7 @@ class Lehrkraft(Person):
     @classmethod
     def ausDict(cls, daten: dict) -> "Lehrkraft":
         """
-        Erstellt eine Lehrkraft aus einem Dictionary
-        (Struktur wie in users.json).
+        Erstellt eine Lehrkraft aus einem Dictionary wie in users.json.
         """
 
         from fachklassen.adresse import Adresse
