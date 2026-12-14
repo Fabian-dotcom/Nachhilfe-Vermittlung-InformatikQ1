@@ -1,24 +1,22 @@
-﻿"""
+"""
 Dateiname: hauptfenster.py
 Autor: Fabian Bormeister, Anton Kruppa
 Version: 1.0
 
-Die Desktop-Gui von SORGENLOS mit CustomTkinter (moderne Variante von
-tkinter). Sie nutzt dieselbe Verwaltungsschicht wie die Web-Version
-(gui/logik/daten_logik.py) und zeigt dieselben Screens:
-
-    1  Startmenue
-    2A Login / 2B Registrierung
-    3  Dashboard
-    5  Faecher / Suche / Anfragen
-    6  Anfragen der Lehrkraft
-    7  Konto mit Profilbearbeitung
+Desktop-GUI von SORGENLOS mit CustomTkinter.
+Sie verwendet dieselbe Verwaltungsschicht wie die Web-Version und bietet
+die wichtigsten Funktionen für Schüler und Lehrkräfte:
+- Startmenü, Login und Registrierung
+- Dashboard und Fächerübersicht
+- Suche nach Lehrkräften und Vermittlungsanfragen
+- Chat und Kontaktdaten
+- Konto und Profilbearbeitung
 """
 
 import sys
 import os
 
-# Verwaltungsschicht finden (liegt im Projektstamm)
+# Projektstamm zur Suche nach der Verwaltungslogik hinzufügen
 PROJEKT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJEKT_ROOT not in sys.path:
     sys.path.insert(0, PROJEKT_ROOT)
@@ -54,7 +52,7 @@ SCHULTYPEN = ["Gymnasium", "Realschule", "Hauptschule", "Gesamtschule"]
 
 
 class Hauptfenster(ctk.CTk):
-    """Hauptfenster mit Seitenwechsel wie in der Web-Version."""
+    """Hauptfenster der Desktop-Version mit den verschiedenen Seiten."""
 
     def __init__(self):
         super().__init__()
@@ -77,11 +75,12 @@ class Hauptfenster(ctk.CTk):
     # ------------------------------------------------------------------
 
     def _leeren(self):
+        # Alle Elemente der aktuellen Seite entfernen
         for kind in self.seite.winfo_children():
             kind.destroy()
 
     def _kopf(self, titel, hinweis=""):
-        """Kopfzeile einer Seite mit Zurueck-Button zum Dashboard."""
+        """Erstellt die Kopfzeile einer Seite."""
         kopf = ctk.CTkFrame(self.seite, fg_color="transparent")
         kopf.pack(fill="x", padx=20, pady=(18, 8))
 
@@ -96,11 +95,13 @@ class Hauptfenster(ctk.CTk):
                           command=self.zu_dashboard).pack(side="right")
 
     def _meldung(self, text, erfolg=True):
+        """Zeigt eine Erfolgs- oder Fehlermeldung an."""
         farbe = "green" if erfolg else "red"
         ctk.CTkLabel(self.seite, text=text, text_color=farbe,
                      font=("Arial", 13, "bold")).pack(pady=6)
 
     def _eingabe(self, eltern, beschriftung, wert=""):
+        """Erstellt ein Eingabefeld mit Beschriftung."""
         ctk.CTkLabel(eltern, text=beschriftung, anchor="w").pack(fill="x", pady=(8, 0))
         feld = ctk.CTkEntry(eltern)
         feld.pack(fill="x", pady=2)
@@ -206,7 +207,7 @@ class Hauptfenster(ctk.CTk):
         tel_feld = self._eingabe(zeile5, "Telefonnummer")
         mail_feld = self._eingabe(zeile5, "E-Mail")
 
-        # --- Schueler-Spezifisch: Suchprofil ---
+        # Felder für das Suchprofil von Schülern
         schueler_box = ctk.CTkFrame(form, fg_color="transparent")
 
         zeile6 = ctk.CTkFrame(schueler_box, fg_color="transparent")
@@ -238,7 +239,7 @@ class Hauptfenster(ctk.CTk):
         umkreis_feld = self._eingabe(zeile8, "Umkreis in km (0 = egal)", 0)
         such_plz_feld = self._eingabe(zeile8, "PLZ fuer Umkreissuche", "")
 
-        # --- Lehrkraft-Spezifisch: Angebotsprofil ---
+        # Felder für das Angebotsprofil von Lehrkräften
         lehrkraft_box = ctk.CTkFrame(form, fg_color="transparent")
         ctk.CTkLabel(lehrkraft_box, text="Angebotsprofil", font=("Arial", 15, "bold")).pack(anchor="w", pady=(8, 0))
         fach_menu = ctk.CTkOptionMenu(lehrkraft_box, values=FAECHER)
@@ -348,7 +349,7 @@ class Hauptfenster(ctk.CTk):
             ctk.CTkButton(kacheln, text="Chat", height=60,
                           command=self.zu_chat).pack(side="left", padx=4, expand=True, fill="x")
 
-        # Profilvorschau
+        # Vorschau des aktuellen Profils anzeigen
         vorschau = ctk.CTkFrame(self.seite)
         vorschau.pack(fill="both", expand=True, padx=20, pady=(0, 10))
         if rolle == "schueler":
@@ -422,12 +423,7 @@ class Hauptfenster(ctk.CTk):
     # ------------------------------------------------------------------
 
     def zu_suche(self, fach=None, zum_profil_passend=False):
-        """
-        Zeigt passende Lehrkraefte. Modi:
-        - fach: alle aktiven Lehrkraefte genau dieses Fachs
-        - zum_profil_passend: Treffer zum Suchprofil des Schuelers
-        - sonst: alle aktiven Lehrkraefte
-        """
+        """Zeigt Lehrkräfte passend zum gewählten Suchfilter an."""
 
         from gui.logik.daten_logik import (suche_lehrkraefte_nach_fach,
                                            alle_aktive_lehrkraefte)
@@ -445,7 +441,7 @@ class Hauptfenster(ctk.CTk):
         self._leeren()
         self._kopf("Lehrkraefte finden", untertitel)
 
-        # Filterleiste: Anzeigemodus umschalten
+        # Filter für die Lehrkraftsuche
         filterleiste = ctk.CTkFrame(self.seite, fg_color="transparent")
         filterleiste.pack(fill="x", padx=20, pady=(0, 6))
         ctk.CTkButton(filterleiste, text="Zum Profil passend", width=170,
@@ -586,10 +582,7 @@ class Hauptfenster(ctk.CTk):
     # ------------------------------------------------------------------
 
     def zu_chat(self, partnername=None):
-        """
-        Zeigt die Chat-Seite. Ohne partnername: Partnerauswahl,
-        mit partnername: Verlauf und Eingabefeld.
-        """
+        """Zeigt die Partnerauswahl oder einen einzelnen Chat an."""
 
         self._leeren()
 
@@ -613,7 +606,7 @@ class Hauptfenster(ctk.CTk):
                               command=lambda n=p["benutzername"]: self.zu_chat(n)).pack(side="right", padx=12, pady=6)
             return
 
-        # --- Chat mit einem bestimmten Partner ---
+        # Nachrichten des ausgewählten Chat-Partners laden
         verlauf = chat_verlauf(self.aktueller_benutzer, partnername)
 
         self._leeren()
@@ -639,7 +632,7 @@ class Hauptfenster(ctk.CTk):
         def senden():
             erfolg, meldung = nachricht_senden(self.aktueller_benutzer, partnername, eingabe.get())
             if erfolg:
-                self.zu_chat(partnername)  # Seite mit neuem Verlauf neu aufbauen
+                self.zu_chat(partnername)  # Chat mit dem aktualisierten Verlauf neu anzeigen
             else:
                 self._meldung(meldung, erfolg=False)
 
@@ -783,7 +776,7 @@ class Hauptfenster(ctk.CTk):
         tel_feld = self._eingabe(zeile4, "Telefonnummer", person.get("telefonnummer", ""))
         mail_feld = self._eingabe(zeile4, "E-Mail", person.get("email", ""))
 
-        # --- Schueler: Suchprofil bearbeiten ---
+        # Suchprofil des Schülers bearbeiten
         if rolle == "schueler":
             sp = nutzer.get("suchprofil", {})
             ctk.CTkLabel(form, text="Mein Suchprofil", font=("Arial", 15, "bold")).pack(anchor="w", pady=(14, 0))
@@ -814,7 +807,7 @@ class Hauptfenster(ctk.CTk):
             umkreis_feld = self._eingabe(zeile6, "Umkreis in km (0 = egal)", sp.get("umkreisKm", 0))
             such_plz_feld = self._eingabe(zeile6, "PLZ fuer Umkreissuche", sp.get("plz", ""))
 
-        # --- Lehrkraft: Angebotsprofile bearbeiten ---
+        # Angebotsprofile der Lehrkraft bearbeiten
         else:
             ctk.CTkLabel(form, text="Meine Angebotsprofile", font=("Arial", 15, "bold")).pack(anchor="w", pady=(14, 0))
             profil_felder = []
@@ -836,7 +829,7 @@ class Hauptfenster(ctk.CTk):
                 bis_feld = self._eingabe(zeile_h, "Honorar bis (Euro/h)", angebot.get("honorarBis", 0))
                 profil_felder.append((fach_menu, klassen_feld, schultyp_profil_menu, von_feld, bis_feld))
 
-        # --- Passwort aendern ---
+        # Neues Passwort eingeben, falls es geändert werden soll
         ctk.CTkLabel(form, text="Passwort aendern", font=("Arial", 15, "bold")).pack(anchor="w", pady=(14, 0))
         pw_feld = ctk.CTkEntry(form, show="*", placeholder_text="Neues Passwort (leer = nicht aendern)")
         pw_feld.pack(fill="x", pady=2)
@@ -890,11 +883,7 @@ class Hauptfenster(ctk.CTk):
 
 
 class _Form:
-    """
-    Kleiner Helfer, der ein Dictionary wie ein Flask-Formular-Objekt
-    bereitstellt (get und getlist), damit die Logik-Funktionen der
-    Web-Version direkt weiterverwendet werden koennen.
-    """
+    """Stellt die wichtigsten Methoden eines Flask-Formulars bereit."""
 
     def __init__(self, daten):
         self._daten = daten
