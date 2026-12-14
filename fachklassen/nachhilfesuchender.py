@@ -27,7 +27,7 @@ class Nachhilfesuchender(Person):
         Initialisiert einen Nachhilfesuchenden.
 
         Die personenbezogenen Daten werden an die
-        Elternklasse Person übergeben.
+        Oberklasse Person übergeben.
         """
 
         super().__init__(
